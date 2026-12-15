@@ -361,6 +361,8 @@ class TestCLI(Ortak):
         self.assertEqual(kod, 3)
         kod, cikti = sessiz(main, ["--renksiz", "analiz", self.yol("temiz"), "--json", "-", "-s"])
         self.assertEqual(json.loads(cikti)["karar"], "GÜVENLİ")
+        kod, cikti = sessiz(main, ["--renksiz", "analiz", self.yol("temiz"), self.yol("casus"), "--json", "-", "-s"])
+        self.assertEqual([x["karar"] for x in json.loads(cikti)], ["GÜVENLİ", "TEHLİKELİ"])
         kod, cikti = sessiz(main, ["--renksiz", "karsilastir", self.yol("temiz"), self.yol("banka")])
         self.assertEqual(kod, 0)
         self.assertIn("KARŞILAŞTIRMA", cikti)

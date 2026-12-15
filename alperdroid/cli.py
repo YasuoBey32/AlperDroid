@@ -105,8 +105,12 @@ def komut_analiz(a):
         sonuclar.append(s)
         if not a.sessiz:
             rapor.analiz_raporu(s, ayrinti=a.ayrinti, afis=(i == 0))
-        if a.json == "-" and not coklu:
-            print(rapor.analiz_json(s, manifest=a.manifest))
+        if a.json == "-":
+            if not coklu:
+                print(rapor.analiz_json(s, manifest=a.manifest))
+            a_json, a.json = a.json, None
+            _raporlari_yaz(s, a, coklu)
+            a.json = a_json
         else:
             if a.json and a.manifest and not coklu:
                 rapor.yaz(a.json, rapor.analiz_json(s, manifest=True))
@@ -116,7 +120,10 @@ def komut_analiz(a):
                 R.basari("Rapor yazıldı: %s" % a_json)
             else:
                 _raporlari_yaz(s, a, coklu)
-    if coklu:
+    if coklu and a.json == "-":
+        import json as _json
+        print(_json.dumps([s.sozluk() for s in sonuclar], ensure_ascii=False, indent=2, default=str))
+    elif coklu:
         rapor.ozet_tablosu(sonuclar, hatalar)
     if not sonuclar:
         return CIKIS_HATA
