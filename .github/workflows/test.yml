@@ -1,0 +1,29 @@
+name: testler
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Birim testleri (ağsız)
+        run: python -m unittest discover -s testler -v
+      - name: Kurulum ve CLI duman testi
+        run: |
+          pip install .
+          alperdroid --surum
+          alperdroid veritabani
+          alperdroid ornek-apk hepsi -o /tmp/ornek --tohum 1
+          alperdroid analiz /tmp/ornek/*.apk -s -o /tmp/rapor
+          alperdroid karsilastir /tmp/ornek/alperdroid_ornek_temiz.apk /tmp/ornek/alperdroid_ornek_casus.apk -s --html /tmp/k.html
+          ls -la /tmp/rapor /tmp/k.html

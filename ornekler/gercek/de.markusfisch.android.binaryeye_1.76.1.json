@@ -1,0 +1,388 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "de.markusfisch.android.binaryeye.apk",
+  "tarih": "2026-12-15T14:37:41",
+  "sure_sn": 0.27,
+  "uygulama": {
+    "dosya_adi": "de.markusfisch.android.binaryeye.apk",
+    "boyut": 7541752,
+    "md5": "e6ad116ed0f479f34a1191565ce237a4",
+    "sha1": "8b8c678fe04f53cf10ede53d02ba941d9687f6fc",
+    "sha256": "6995b9a4242ea54141ac0a31a8b933a764c84d64e45d6082a33d7d808fdabedb",
+    "paket": "de.markusfisch.android.binaryeye",
+    "ad": "Binary Eye",
+    "ad_tr": "Binary Eye",
+    "surum_adi": "1.76.1",
+    "surum_kodu": 184,
+    "min_sdk": 21,
+    "min_android": "Android 5.0",
+    "hedef_sdk": 37,
+    "hedef_android": "Android 17",
+    "derleme_sdk": 37,
+    "uygulama_sinifi": "de.markusfisch.android.binaryeye.app.BinaryEyeApp",
+    "izin_sayisi": 12,
+    "bilesen_sayisi": 19,
+    "dex_sayisi": 1,
+    "sinif_sayisi": 3041,
+    "dize_sayisi": 16622,
+    "yerel_mimariler": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "yerel_kutuphane_sayisi": 3,
+    "dil_sayisi": 86,
+    "dosya_sayisi": 926,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/6995b9a4242ea54141ac0a31a8b933a764c84d64e45d6082a33d7d808fdabedb",
+    "yetenekler": [
+      "internet"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": false,
+      "sifresiz_trafik": true,
+      "sifresiz_alanlar": [],
+      "kullanici_sertifikalarina_guven": false,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "GÜVENLİ",
+  "karar_nedeni": "Ciddi bir zararlı/casus göstergesi bulunmadı.",
+  "puan": {
+    "gizlilik": {
+      "puan": 92,
+      "harf": "AA",
+      "yorum": "Örnek davranış. Gizliliğine ve güvenliğine saygılı."
+    },
+    "guvenlik": {
+      "puan": 94,
+      "harf": "AA",
+      "yorum": "Örnek davranış. Gizliliğine ve güvenliğine saygılı."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 0,
+    "YÜKSEK": 0,
+    "ORTA": 1,
+    "DÜŞÜK": 4,
+    "BİLGİ": 3
+  },
+  "bulgular": [
+    {
+      "seviye": "ORTA",
+      "baslik": "Şifresiz (HTTP) trafiğe izin veriliyor",
+      "aciklama": "Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.",
+      "oneri": "Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.",
+      "kategori": "ag",
+      "kanit": [
+        "android:usesCleartextTraffic=true"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:cleartext"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (2)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://markusfisch.de/BinaryEye",
+        "http://markusfisch.de/encode"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bileşen/simge açıp kapatma",
+      "aciklama": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:simge_gizleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kamera izni",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "oneri": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CAMERA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CAMERA"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Dışa açık etkinlik (6)",
+      "aciklama": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.",
+      "oneri": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".activity.CameraActivity",
+        ".activity.PickActivity",
+        ".activity.WelcomeActivity",
+        ".activity.PreferencesActivity",
+        ".activity.HistoryActivity",
+        ".activity.EncodeActivity"
+      ],
+      "etki": "yok",
+      "kimlik": "bilesen:activity"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Hassas konum (GPS) izni",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir. (Yalnızca Android API 28 ve altında istenir.)",
+      "oneri": "Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.ACCESS_FINE_LOCATION"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Depolamaya yazma izni",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir. (Yalnızca Android API 28 ve altında istenir.)",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.WRITE_EXTERNAL_STORAGE"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.ACCESS_FINE_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Konum",
+      "baslik": "Hassas konum (GPS)",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir.",
+      "bilinen": true,
+      "azami_sdk": 28,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.CAMERA",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Kamera",
+      "baslik": "Kamera",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamaya yazma",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "bilinen": true,
+      "azami_sdk": 28,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.ACCESS_LOCAL_NETWORK",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Ağ",
+      "baslik": "Yerel ağ erişimi",
+      "aciklama": "Ev/ofis ağındaki diğer cihazlara bağlanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_CONNECT",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth bağlantısı",
+      "aciklama": "Eşleşmiş cihazlara bağlanır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_ADMIN",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth yönetimi",
+      "aciklama": "Bluetooth taraması ve eşleştirme yapabilir.",
+      "bilinen": true,
+      "azami_sdk": 30,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.CHANGE_WIFI_STATE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi'yi değiştirme",
+      "aciklama": "Wi-Fi'yi açıp kapatabilir, ağlara bağlanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.ACCESS_WIFI_STATE",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi bilgisi",
+      "aciklama": "Bağlı olduğun Wi-Fi ağını görür (konum çıkarımı için kullanılabilir).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth",
+      "aciklama": "Eşleşmiş Bluetooth cihazlarıyla iletişim kurar.",
+      "bilinen": true,
+      "azami_sdk": 30,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.VIBRATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Cihaz",
+      "baslik": "Titreşim",
+      "aciklama": "Telefonu titretebilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "de.markusfisch.android.binaryeye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "koruma": "imza",
+      "risk": 0,
+      "kategori": "Diğer",
+      "baslik": "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "aciklama": "Uygulamanın kendi iç izni (zararsız).",
+      "bilinen": true,
+      "koruma_tr": "İmza/Bağlama"
+    }
+  ],
+  "izleyiciler": [],
+  "sirlar": [],
+  "ag": {
+    "url": [
+      "http://markusfisch.de/BinaryEye",
+      "http://markusfisch.de/encode",
+      "https://github.com/markusfisch/BinaryEye",
+      "https://markusfisch.de/BinaryEye",
+      "https://markusfisch.de/encode",
+      "https://www.deutschepost.de/de/s/sendungsverfolgung.html?piececode=",
+      "https://www.google.com/search?q="
+    ],
+    "url_sayisi": 7,
+    "acik_url": [
+      "http://markusfisch.de/BinaryEye",
+      "http://markusfisch.de/encode"
+    ],
+    "ip": [],
+    "eposta": [],
+    "alan_adlari": [
+      "github.com",
+      "markusfisch.de",
+      "www.deutschepost.de",
+      "www.google.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "v1_dosyalari": [
+      "META-INF/A0AA2912.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid",
+        "yayinci": "C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid",
+        "sahip_cn": "FDroid",
+        "yayinci_cn": "FDroid",
+        "seri_no": "0x53a88cce",
+        "surum": 3,
+        "imza_algoritmasi": "SHA256withRSA",
+        "anahtar": "RSA 2048 bit",
+        "gecerlilik_baslangic": "2019-02-21T18:14:46Z",
+        "gecerlilik_bitis": "2046-07-09T18:14:46Z",
+        "sha256": "9ecdbf0677dd50609c76c2ba05dbe362232327b10a1c37cd58722993d9fe5d57",
+        "sha1": "487ba7fdc9efd00306d58cea54ff1d1ab1b5a4ae",
+        "md5": "ce4de39f2e2e89db0d84542bb2ae506e",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/6995b9a4242ea54141ac0a31a8b933a764c84d64e45d6082a33d7d808fdabedb"
+  },
+  "bilesenler": {
+    "toplam": 19,
+    "tur_sayilari": {
+      "activity": 13,
+      "activity-alias": 1,
+      "service": 2,
+      "receiver": 1,
+      "provider": 2
+    },
+    "disa_acik_korumasiz": {
+      "activity": [
+        "de.markusfisch.android.binaryeye.activity.CameraActivity",
+        "de.markusfisch.android.binaryeye.activity.PickActivity",
+        "de.markusfisch.android.binaryeye.activity.WelcomeActivity",
+        "de.markusfisch.android.binaryeye.activity.PreferencesActivity",
+        "de.markusfisch.android.binaryeye.activity.HistoryActivity",
+        "de.markusfisch.android.binaryeye.activity.EncodeActivity"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

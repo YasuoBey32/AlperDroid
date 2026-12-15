@@ -1,0 +1,547 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "alperdroid_ornek_banka.apk",
+  "tarih": "2026-12-15T14:37:49",
+  "sure_sn": 0.01,
+  "uygulama": {
+    "dosya_adi": "alperdroid_ornek_banka.apk",
+    "boyut": 3879,
+    "md5": "b7f0f01cf9f1feb2bf348edee47ad567",
+    "sha1": "05c7639118312c950de4d941c66cd3781dd6371e",
+    "sha256": "ecbc76247a14efa7f05a75e12a5ba6d79894fcafcd972fddf5dd5cc918f82ceb",
+    "paket": "com.guncelleme.mobil.k7",
+    "ad": "Ziraat Mobil Güncelleme",
+    "ad_tr": null,
+    "surum_adi": "3.1",
+    "surum_kodu": 3,
+    "min_sdk": 24,
+    "min_android": "Android 7.0",
+    "hedef_sdk": 30,
+    "hedef_android": "Android 11",
+    "derleme_sdk": null,
+    "uygulama_sinifi": null,
+    "izin_sayisi": 10,
+    "bilesen_sayisi": 4,
+    "dex_sayisi": 1,
+    "sinif_sayisi": 4,
+    "dize_sayisi": 24,
+    "yerel_mimariler": [],
+    "yerel_kutuphane_sayisi": 0,
+    "dil_sayisi": 0,
+    "dosya_sayisi": 5,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v1"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/ecbc76247a14efa7f05a75e12a5ba6d79894fcafcd972fddf5dd5cc918f82ceb",
+    "yetenekler": [
+      "erisilebilirlik",
+      "internet",
+      "overlay",
+      "sms_alici",
+      "sms_gonderme",
+      "sms_okuma",
+      "tum_paketler"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": false,
+      "sifresiz_trafik": false,
+      "sifresiz_alanlar": [],
+      "kullanici_sertifikalarina_guven": false,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "TEHLİKELİ",
+  "karar_nedeni": "Kritik bulgular: Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet; Banka uygulamalarını hedefleyen overlay listesi (9 hedef)",
+  "puan": {
+    "gizlilik": {
+      "puan": 34,
+      "harf": "FF",
+      "yorum": "Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor."
+    },
+    "guvenlik": {
+      "puan": 21,
+      "harf": "FF",
+      "yorum": "Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 2,
+    "YÜKSEK": 11,
+    "ORTA": 4,
+    "DÜŞÜK": 7,
+    "BİLGİ": 0
+  },
+  "bulgular": [
+    {
+      "seviye": "KRİTİK",
+      "baslik": "Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet",
+      "aciklama": "Uygulama hem ekrandaki her şeyi okuyup kontrol edebiliyor, hem SMS doğrulama kodlarını görebiliyor, hem de internete veri gönderebiliyor. Anatsa, Cerberus, Hook, Ermac gibi bankacılık trojanlarının birebir izin profili.",
+      "oneri": "Bu uygulamayı derhal kaldırın; kaldırılmıyorsa Güvenli Mod'da başlatıp kaldırın, sonra banka şifrelerinizi değiştirin.",
+      "kategori": "bankaci",
+      "kanit": [
+        "erisilebilirlik",
+        "internet",
+        "sms_okuma"
+      ],
+      "etki": "ikisi",
+      "kimlik": "kombinasyon:Bankacılık trojanı kalıbı: Eri"
+    },
+    {
+      "seviye": "KRİTİK",
+      "baslik": "Banka uygulamalarını hedefleyen overlay listesi (9 hedef)",
+      "aciklama": "Kodun içinde 9 banka/kripto/ödeme uygulamasının paket adı var (9 Türk bankası) ve uygulama erişilebilirlik/overlay yetkisi istiyor. Bu, bankacılık trojanlarının 'hedef listesi' kalıbıdır: banka uygulamanız açıldığında üstüne sahte giriş ekranı koyarak şifrenizi çalar.",
+      "oneri": "Uygulamayı hemen kaldırın. Bu uygulama yüklüyken bankacılık işlemi yaptıysanız bankanızı arayıp şifrelerinizi değiştirin, kartlarınızı kontrol ettirin.",
+      "kategori": "bankaci",
+      "kanit": [
+        "Ziraat Mobil (com.ziraat.ziraatmobil)",
+        "Bankkart Mobil (Ziraat) (com.bankkart.mobil)",
+        "Ziraat Katılım (com.ziraatkatilim.mobilebanking)",
+        "Garanti BBVA Mobil (com.garanti.cepsubesi)",
+        "Akbank (com.akbank.android.apps.akbank_direkt)",
+        "Yapı Kredi Mobil (com.ykb.android)",
+        "İşCep (İş Bankası) (com.pozitron.iscep)",
+        "VakıfBank Mobil (com.vakifbank.mobile)",
+        "Vakıf Katılım Mobil (com.vakifkatilim.mobil)"
+      ],
+      "etki": "ikisi",
+      "kimlik": "bankaci:hedef"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik + Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Bu ikili, banka uygulaması açıldığında üstüne sahte giriş ekranı koyup yazdıklarınızı çalmak için kullanılır.",
+      "oneri": "Uygulamanın bu iki yetkiye gerçekten ihtiyacı olup olmadığını sorgulayın; yoksa kaldırın.",
+      "kategori": "bankaci",
+      "kanit": [
+        "erisilebilirlik",
+        "overlay"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:Erişilebilirlik + Diğer uygula"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Şüpheli sunucu altyapısı: Dinamik DNS (No-IP vb.)",
+      "aciklama": "Dinamik DNS / port yönlendirme servisi adresi; ev bağlantısından çalışan C2 sunucularının tipik işareti.",
+      "oneri": "Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden bağlandığını sorgulayın.",
+      "kategori": "c2",
+      "kanit": [
+        "panel-ornek.hopto.org"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "c2:Dinamik DNS (No-IP vb.)"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Şüpheli sunucu altyapısı: Zararlı panel yolu",
+      "aciklama": "Bilinen bot/panel uç noktası adı (gate.php, inject.php). Bankacılık trojanı panellerinin klasik deseni.",
+      "oneri": "Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden bağlandığını sorgulayın.",
+      "kategori": "c2",
+      "kanit": [
+        "/inject.php"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "c2:Zararlı panel yolu"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS'leri okuma izni",
+      "aciklama": "Tüm SMS'lerini okuyabilir. Bankaların gönderdiği tek kullanımlık doğrulama kodları (OTP) dahil. Bankacılık trojanlarının 1 numaralı istediği izindir.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_SMS"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS okuma + İnternet: doğrulama kodları dışarı aktarılabilir",
+      "aciklama": "Uygulama SMS'lerini okuyabiliyor ve internete erişebiliyor. Bankaların gönderdiği OTP kodları sunucuya iletilebilir.",
+      "oneri": "Bu bir SMS uygulaması değilse SMS izinlerini kaldırın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "internet",
+        "sms_okuma"
+      ],
+      "etki": "ikisi",
+      "kimlik": "kombinasyon:SMS okuma + İnternet: doğrulam"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik servisi tanımlıyor",
+      "aciklama": "Uygulama bir erişilebilirlik servisi içeriyor. Etkinleştirilirse ekrandaki her şeyi okuyabilir, sizin yerinize dokunabilir ve kendine izin verebilir. Android'in en güçlü ve en çok kötüye kullanılan yetkisidir.",
+      "oneri": "Erişilebilirlik iznini YALNIZCA gerçekten engelli erişimi aracı olan, güvendiğiniz uygulamalara verin. Ayarlar > Erişilebilirlik > İndirilen uygulamalar'dan kapatın.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.guncelleme.mobil.k7.Erisim"
+      ],
+      "etki": "ikisi",
+      "kimlik": "yetenek:erisilebilirlik"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS'leri varsayılan uygulamadan ÖNCE yakalıyor (öncelik ≥ 999)",
+      "aciklama": "Gelen SMS alıcısı en yüksek öncelikle kaydedilmiş: mesajları mesajlaşma uygulamasından önce görüp eski Android'lerde gizleyebilir. Banka OTP kodlarını çalan zararlıların klasik yöntemi.",
+      "oneri": "Bu bir SMS/güvenlik uygulaması değilse kaldırın.",
+      "kategori": "zararli",
+      "kanit": [
+        ".Sms (öncelik 1000)"
+      ],
+      "etki": "ikisi",
+      "kimlik": "sms:oncelik"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Marka taklidi: 'Ziraat Mobil Güncelleme' adlı ama resmi paket değil",
+      "aciklama": "Uygulama adı 'ziraat' markasını içeriyor fakat paket adı (com.guncelleme.mobil.k7) markanın resmi paketlerinden biri değil. Sahte banka/e-Devlet/kargo uygulamaları ve 'Chrome güncellemesi' kılığındaki trojanlar bu yöntemle yayılır.",
+      "oneri": "Uygulamayı yalnızca resmi mağazadan, resmi geliştiricinin sayfasından indirin. SMS/WhatsApp ile gelen linkten kurulan 'banka' uygulamalarını hemen silin.",
+      "kategori": "zararli",
+      "kanit": [
+        "etiket: Ziraat Mobil Güncelleme",
+        "paket: com.guncelleme.mobil.k7",
+        "resmi önek: com.ziraat., com.bankkart., com.ziraatkatilim."
+      ],
+      "etki": "guvenlik",
+      "kimlik": "taklit:marka"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Çalışma anında kod yükleme",
+      "aciklama": "Kodu diske yazmadan bellekten yüklüyor (InMemoryDexClassLoader): şifreli yük (packer) işareti.",
+      "oneri": "Mağaza dışından gelen ve sonradan kod indiren uygulamalara güvenmeyin.",
+      "kategori": "zararli",
+      "kanit": [
+        "Ldalvik/system/InMemoryDexClassLoader;.<init>"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:dinamik_kod"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik ile otomatik eylem/dokunma",
+      "aciklama": "Erişilebilirlik ile GERİ/ANA EKRAN/BİLDİRİMLER gibi küresel eylemleri kendisi tetikliyor (kullanıcıyı ayarlardan uzaklaştırma, kaldırmayı engelleme). Erişilebilirlik ile ekrana sahte dokunma/kaydırma hareketleri gönderiyor (uzaktan kontrol / ATS).",
+      "oneri": "Erişilebilirlik iznini bu uygulamaya vermeyin.",
+      "kategori": "zararli",
+      "kanit": [
+        "Landroid/accessibilityservice/AccessibilityService;.dispatchGesture",
+        "Landroid/accessibilityservice/AccessibilityService;.performGlobalAction"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:erisilebilirlik_kotuye"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Arama yönlendirme (USSD) kodları",
+      "aciklama": "Kodda gelen aramaları başka numaraya yönlendiren USSD kodları (*21*...) var. Bankacılık trojanları bankanın doğrulama aramalarını saldırgana yönlendirmek için kullanır.",
+      "oneri": "Telefonunuzda ##002# tuşlayarak tüm yönlendirmeleri iptal edin ve uygulamayı kaldırın.",
+      "kategori": "zararli",
+      "kanit": [
+        "*21*905001112233"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "dize:ussd"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Kod içinden SMS gönderimi",
+      "aciklama": "Kod içinden SMS gönderiyor.",
+      "oneri": "SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/SmsManager;.sendTextMessage"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:sms_gonderme"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Gelen SMS'leri yakalama izni",
+      "aciklama": "Telefona gelen her SMS'i anında görebilir; doğrulama kodlarını çalmak için kullanılır.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.RECEIVE_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.RECEIVE_SMS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "SMS gönderme izni",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SEND_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.SEND_SMS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay) izni",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.SYSTEM_ALERT_WINDOW"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (1)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://panel-ornek.hopto.org/inject.php"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "İzinsiz dışa açık yayın alıcısı (1)",
+      "aciklama": "Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir.",
+      "oneri": "Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=\"false\" yapın.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".Sms"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:receiver"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Çok yeni oluşturulmuş imza sertifikası",
+      "aciklama": "Sertifika son 30 gün içinde oluşturulmuş. Yeni geliştiricilerde normaldir; zararlı kampanyalarda her dalga için yeni sertifika üretilir.",
+      "oneri": "",
+      "kategori": "imza",
+      "kanit": [
+        "2026-12-12 14:37 UTC"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:yeni"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Doğrudan arama yapma izni",
+      "aciklama": "Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).",
+      "oneri": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CALL_PHONE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CALL_PHONE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama yükleme isteği izni",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "oneri": "Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Tüm uygulamaları listeleme izni",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.QUERY_ALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.QUERY_ALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama verisi ADB ile yedeklenebilir (allowBackup)",
+      "aciklama": "allowBackup açık ve hedef SDK 31'in altında: telefona fiziksel erişimi olan biri 'adb backup' ile uygulamanın özel verilerini (oturum jetonları dahil) kopyalayabilir.",
+      "oneri": "Geliştiriciyseniz android:allowBackup=\"false\" yapın veya hassas dosyaları yedekten hariç tutun.",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "android:allowBackup=true"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "manifest:allowBackup"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.READ_SMS",
+      "koruma": "tehlikeli",
+      "risk": 9,
+      "kategori": "SMS",
+      "baslik": "SMS'leri okuma",
+      "aciklama": "Tüm SMS'lerini okuyabilir. Bankaların gönderdiği tek kullanımlık doğrulama kodları (OTP) dahil. Bankacılık trojanlarının 1 numaralı istediği izindir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECEIVE_SMS",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "SMS",
+      "baslik": "Gelen SMS'leri yakalama",
+      "aciklama": "Telefona gelen her SMS'i anında görebilir; doğrulama kodlarını çalmak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SEND_SMS",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "SMS",
+      "baslik": "SMS gönderme",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SYSTEM_ALERT_WINDOW",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Sistem",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.CALL_PHONE",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Arama",
+      "baslik": "Doğrudan arama yapma",
+      "aciklama": "Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_INSTALL_PACKAGES",
+      "koruma": "ozel",
+      "risk": 7,
+      "kategori": "Kurulum",
+      "baslik": "Uygulama yükleme isteği",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.QUERY_ALL_PACKAGES",
+      "koruma": "normal",
+      "risk": 6,
+      "kategori": "Sistem",
+      "baslik": "Tüm uygulamaları listeleme",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.READ_PHONE_STATE",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Arama",
+      "baslik": "Telefon durumu ve kimliği",
+      "aciklama": "Telefon numarası, operatör, arama durumu ve (eski sürümlerde) IMEI gibi cihaz kimliklerine erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Sistem",
+      "baslik": "Açılışta başlama",
+      "aciklama": "Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    }
+  ],
+  "izleyiciler": [],
+  "sirlar": [],
+  "ag": {
+    "url": [
+      "http://panel-ornek.hopto.org/inject.php"
+    ],
+    "url_sayisi": 1,
+    "acik_url": [
+      "http://panel-ornek.hopto.org/inject.php"
+    ],
+    "ip": [],
+    "eposta": [],
+    "alan_adlari": [
+      "panel-ornek.hopto.org"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1"
+    ],
+    "v1_dosyalari": [
+      "META-INF/CERT.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "CN=Unknown",
+        "yayinci": "CN=Unknown",
+        "sahip_cn": "Unknown",
+        "yayinci_cn": "Unknown",
+        "seri_no": "0x1420e522331ebe0f",
+        "surum": 3,
+        "imza_algoritmasi": "SHA256withRSA",
+        "anahtar": "RSA 2048 bit",
+        "gecerlilik_baslangic": "2026-12-12T14:37:49Z",
+        "gecerlilik_bitis": "2051-12-06T14:37:49Z",
+        "sha256": "0fd363157633a75429879600a6d29ba2d34eeb5a1716a3633b1524ce68cfb9b1",
+        "sha1": "963c2dd22bc29dae23f3c25e5fef059c08f19c45",
+        "md5": "f44fc2270081082a7d90f74bfcdafbeb",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/ecbc76247a14efa7f05a75e12a5ba6d79894fcafcd972fddf5dd5cc918f82ceb"
+  },
+  "bilesenler": {
+    "toplam": 4,
+    "tur_sayilari": {
+      "activity": 2,
+      "activity-alias": 0,
+      "service": 1,
+      "receiver": 1,
+      "provider": 0
+    },
+    "disa_acik_korumasiz": {
+      "receiver": [
+        "com.guncelleme.mobil.k7.Sms"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

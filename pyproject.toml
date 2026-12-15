@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alperdroid"
+version = "1.0.0"
+description = "Android APK güvenlik ve gizlilik analizörü: stalkerware, bankacılık trojanı, izleyici ve izin denetimi (saf Python, sıfır bağımlılık)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Eren Yılmaz", email = "extremelynaya@gmail.com"}]
+requires-python = ">=3.8"
+keywords = ["android", "apk", "security", "privacy", "stalkerware", "malware", "tracker", "termux", "türkçe"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Security",
+    "Natural Language :: Turkish",
+]
+
+[project.urls]
+Homepage = "https://github.com/YasuoBey32/AlperDroid"
+Issues = "https://github.com/YasuoBey32/AlperDroid/issues"
+
+[project.scripts]
+alperdroid = "alperdroid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["alperdroid*"]

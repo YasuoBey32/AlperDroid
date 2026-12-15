@@ -1,0 +1,671 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "bitwarden.apk",
+  "tarih": "2026-12-15T14:37:33",
+  "sure_sn": 2.14,
+  "uygulama": {
+    "dosya_adi": "bitwarden.apk",
+    "boyut": 147087500,
+    "md5": "aacd7b939c1c1790cc02aa9e9f39f1e7",
+    "sha1": "69c1867731a094b2d69fd41ae35de9c3ee8a1f27",
+    "sha256": "0656d28820c101f5b2fbce56623a42eda8237ba3c06d5011f59226fedc69b48e",
+    "paket": "com.x8bit.bitwarden",
+    "ad": "Bitwarden",
+    "ad_tr": "Bitwarden",
+    "surum_adi": "2026.12.0",
+    "surum_kodu": 22118,
+    "min_sdk": 29,
+    "min_android": "Android 10",
+    "hedef_sdk": 37,
+    "hedef_android": "Android 17",
+    "derleme_sdk": 37,
+    "uygulama_sinifi": "com.x8bit.bitwarden.BitwardenApplication",
+    "izin_sayisi": 16,
+    "bilesen_sayisi": 43,
+    "dex_sayisi": 2,
+    "sinif_sayisi": 22184,
+    "dize_sayisi": 78878,
+    "yerel_mimariler": [
+      "arm64-v8a",
+      "armeabi",
+      "armeabi-v7a",
+      "mips",
+      "mips64",
+      "x86",
+      "x86_64"
+    ],
+    "yerel_kutuphane_sayisi": 7,
+    "dil_sayisi": 141,
+    "dosya_sayisi": 697,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v2"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/0656d28820c101f5b2fbce56623a42eda8237ba3c06d5011f59226fedc69b48e",
+    "yetenekler": [
+      "acilista_baslama",
+      "erisilebilirlik",
+      "internet",
+      "otomatik_doldurma"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": true,
+      "sifresiz_trafik": false,
+      "sifresiz_alanlar": [
+        "c.lencr.org",
+        "c.pki.goog",
+        "crls.certainly.com",
+        "o.pki.goog",
+        "ocsp.sectigo.com"
+      ],
+      "kullanici_sertifikalarina_guven": true,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "DİKKAT",
+  "karar_nedeni": "Erişilebilirlik servisi tanımlıyor",
+  "puan": {
+    "gizlilik": {
+      "puan": 83,
+      "harf": "BB",
+      "yorum": "İyi. Birkaç noktaya dikkat."
+    },
+    "guvenlik": {
+      "puan": 77,
+      "harf": "CB",
+      "yorum": "Orta üstü. Bazı izinler/izleyiciler gözden geçirilmeli."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 0,
+    "YÜKSEK": 1,
+    "ORTA": 3,
+    "DÜŞÜK": 9,
+    "BİLGİ": 6
+  },
+  "bulgular": [
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik servisi tanımlıyor",
+      "aciklama": "Uygulama bir erişilebilirlik servisi içeriyor. Etkinleştirilirse ekrandaki her şeyi okuyabilir, sizin yerinize dokunabilir ve kendine izin verebilir. Android'in en güçlü ve en çok kötüye kullanılan yetkisidir.",
+      "oneri": "Erişilebilirlik iznini YALNIZCA gerçekten engelli erişimi aracı olan, güvendiğiniz uygulamalara verin. Ayarlar > Erişilebilirlik > İndirilen uygulamalar'dan kapatın.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.x8bit.bitwarden.Accessibility.AccessibilityService"
+      ],
+      "etki": "ikisi",
+      "kimlik": "yetenek:erisilebilirlik"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Kullanıcının yüklediği sertifikalara güveniliyor",
+      "aciklama": "Uygulama, kullanıcı tarafından yüklenen kök sertifikalara güveniyor; cihaza sahte sertifika yükletilirse (ör. kurumsal/kötü niyetli profil) HTTPS trafiği okunabilir.",
+      "oneri": "Geliştiriciyseniz <certificates src=\"user\"/> satırını yalnızca debug-overrides içinde kullanın.",
+      "kategori": "ag",
+      "kanit": [
+        "<certificates src=\"user\"/>"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "ag:userca"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Erişilebilirlik ile otomatik eylem/dokunma",
+      "aciklama": "Erişilebilirlik ile başka uygulamaların düğmelerine tıklıyor/metin yazıyor.",
+      "oneri": "Erişilebilirlik iznini bu uygulamaya vermeyin.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/view/accessibility/AccessibilityNodeInfo;.performAction"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:erisilebilirlik_kotuye"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Otomatik doldurma servisi tanımlıyor",
+      "aciklama": "Parola yöneticisi gibi formlara erişir; güvenilmeyen bir uygulamada şifreleriniz risk altındadır.",
+      "oneri": "Klavye/otomatik doldurma uygulamalarını yalnızca güvenilir geliştiricilerden seçin.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.x8bit.bitwarden.Autofill.AutofillService"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "yetenek:otomatik_doldurma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bazı alan adları için şifresiz trafik serbest",
+      "aciklama": "Ağ güvenlik yapılandırması belirli alan adlarına HTTP izni veriyor.",
+      "oneri": "Bu alan adlarının HTTPS'e taşınması önerilir.",
+      "kategori": "ag",
+      "kanit": [
+        "c.lencr.org",
+        "c.pki.goog",
+        "crls.certainly.com",
+        "o.pki.goog",
+        "ocsp.sectigo.com"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "ag:cleartext-alan"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (2)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://bitwarden.com/help/fingerprint-phrase",
+        "http://domain.com"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kabuk komutu çalıştırma",
+      "aciklama": "Kabuk (shell) komutu çalıştırıyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Ljava/lang/Runtime;.exec"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:komut_calistirma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bileşen/simge açıp kapatma",
+      "aciklama": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:simge_gizleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Hata ayıklayıcı tespiti",
+      "aciklama": "Hata ayıklayıcı bağlı mı diye kontrol ediyor (analiz karşıtı).",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/os/Debug;.isDebuggerConnected"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:analiz_karsiti"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kamera izni",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "oneri": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CAMERA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CAMERA"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "1 izleyici SDK tespit edildi (0 reklam)",
+      "aciklama": "Uygulamaya gömülü üçüncü taraf izleme kütüphaneleri, ne yaptığını, cihaz kimliklerini ve bazen konumunu bu şirketlerin sunucularına gönderir.",
+      "oneri": "Ayarlar > Google > Reklamlar > 'Reklam kimliğini sil' yapın; mümkünse izleyicisiz alternatif (F-Droid) uygulamaları tercih edin. Özel DNS (ör. dns.adguard-dns.com) izleyicileri azaltır.",
+      "kategori": "izleyici_ozet",
+      "kanit": [
+        "Google CrashLytics"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izleyici:ozet"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Gömülü sır: Google API anahtarı (1)",
+      "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+      "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın.",
+      "kategori": "sir",
+      "kanit": [
+        "AIza••••••••••••KN_w  [resources.arsc]"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "sir:Google API anahtarı"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Firebase Realtime Database adresi",
+      "aciklama": "Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa ('.read': true) tüm kullanıcı verisi herkese açık olabilir.",
+      "oneri": "Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın.",
+      "kategori": "ag",
+      "kanit": [
+        "bitwarden-c2b35.firebaseio.com"
+      ],
+      "etki": "yok",
+      "kimlik": "ag:firebase"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Root tespiti yapıyor",
+      "aciklama": "Uygulama cihazın root'lu olup olmadığını kontrol ediyor. Bankacılık uygulamalarında koruma amaçlı normaldir; zararlılar ise root'lu cihazlarda yetki yükseltmek veya analizden kaçmak için kullanır.",
+      "oneri": "",
+      "kategori": "analiz_karsiti",
+      "kanit": [
+        "/system/xbin/su",
+        "/system/app/superuser.apk",
+        "test-keys"
+      ],
+      "etki": "yok",
+      "kimlik": "dize:root-tespit"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Finans uygulaması adları geçiyor (1)",
+      "aciklama": "Kodda birkaç banka/finans uygulamasının paket adı var (paylaşım, yönlendirme veya uyumluluk için olabilir).",
+      "oneri": "",
+      "kategori": "bankaci",
+      "kanit": [
+        "Binance (com.binance.dev)"
+      ],
+      "etki": "yok",
+      "kimlik": "bankaci:hedef"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Dışa açık etkinlik (2)",
+      "aciklama": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.",
+      "oneri": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".AutofillCallbackActivity",
+        ".AuthCallbackActivity"
+      ],
+      "etki": "yok",
+      "kimlik": "bilesen:activity"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "İzleyici: Google CrashLytics",
+      "aciklama": "Kategori: Çökme raporlama. Uygulama kullanımını ölçer.",
+      "oneri": "",
+      "kategori": "izleyici",
+      "kanit": [
+        "com.google.firebase.crashlytics.CrashlyticsRegistrar"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izleyici:Google CrashLytics"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Telefon açılınca otomatik başlıyor",
+      "aciklama": "Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.",
+      "oneri": "",
+      "kategori": "kalicilik",
+      "kanit": [
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver"
+      ],
+      "etki": "yok",
+      "kimlik": "kalicilik:boot"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.CAMERA",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Kamera",
+      "baslik": "Kamera",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_USER_DICTIONARY",
+      "koruma": "sistem",
+      "risk": 4,
+      "kategori": "Sistem",
+      "baslik": "READ_USER_DICTIONARY",
+      "aciklama": "Veritabanında olmayan Android sistem izni.",
+      "bilinen": false,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.ACCESS_LOCAL_NETWORK",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Ağ",
+      "baslik": "Yerel ağ erişimi",
+      "aciklama": "Ev/ofis ağındaki diğer cihazlara bağlanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Sistem",
+      "baslik": "Açılışta başlama",
+      "aciklama": "Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ön plan servisi",
+      "aciklama": "Bildirimle sürekli çalışan servis başlatabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.NFC",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Cihaz",
+      "baslik": "NFC",
+      "aciklama": "NFC ile temassız iletişim kurar.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.POST_NOTIFICATIONS",
+      "koruma": "tehlikeli",
+      "risk": 1,
+      "kategori": "Bildirim",
+      "baslik": "Bildirim gösterme",
+      "aciklama": "Bildirim gönderebilir (Android 13+ sorulur).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.USE_BIOMETRIC",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Kimlik",
+      "baslik": "Biyometrik doğrulama",
+      "aciklama": "Parmak izi/yüz ile doğrulama ister (veriyi görmez).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.USE_FINGERPRINT",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Kimlik",
+      "baslik": "Parmak izi (eski)",
+      "aciklama": "Parmak izi ile doğrulama ister.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.WAKE_LOCK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Sistem",
+      "baslik": "Uykuyu engelleme",
+      "aciklama": "Ekran kapalıyken işlemciyi uyanık tutabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.android.vending.BILLING",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "Uygulama içi satın alma",
+      "aciklama": "Google Play üzerinden ödeme alır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.google.android.c2dm.permission.RECEIVE",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Bildirim",
+      "baslik": "Push bildirimi (FCM)",
+      "aciklama": "Firebase Cloud Messaging ile anlık bildirim alır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "horizons.permission.HEADSET_CAMERA",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "HEADSET_CAMERA",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "android.permission.ACCESS_NETWORK_STATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Ağ",
+      "baslik": "Ağ durumunu görme",
+      "aciklama": "Bağlantı olup olmadığını görür.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.x8bit.bitwarden.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "koruma": "imza",
+      "risk": 0,
+      "kategori": "Diğer",
+      "baslik": "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "aciklama": "Uygulamanın kendi iç izni (zararsız).",
+      "bilinen": true,
+      "koruma_tr": "İmza/Bağlama"
+    }
+  ],
+  "izleyiciler": [
+    {
+      "ad": "Google CrashLytics",
+      "kategoriler": [
+        "Çökme raporlama"
+      ],
+      "web": "http://crashlytics.com",
+      "eslesen": "com.google.firebase.crashlytics.CrashlyticsRegistrar"
+    }
+  ],
+  "sirlar": [
+    {
+      "tur": "Google API anahtarı",
+      "deger_maskeli": "AIza••••••••••••KN_w",
+      "seviye": "DÜŞÜK",
+      "kaynak": "resources.arsc",
+      "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+      "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın."
+    }
+  ],
+  "ag": {
+    "url": [
+      "http://bitwarden.com/help/fingerprint-phrase",
+      "http://domain.com",
+      "https://api.bitwarden-gov.com",
+      "https://api.bitwarden.com",
+      "https://api.bitwarden.eu",
+      "https://api.pwnedpasswords.com",
+      "https://app.addy.io",
+      "https://app.simplelogin.io",
+      "https://bitwarden-c2b35.firebaseio.com",
+      "https://bitwarden.com/email-preferences/",
+      "https://bitwarden.com/help",
+      "https://bitwarden.com/help/about-organizations",
+      "https://bitwarden.com/help/auto-fill-android-troubleshooting/",
+      "https://bitwarden.com/help/auto-fill-android/#browser-integrations/",
+      "https://bitwarden.com/help/fill-assist/",
+      "https://bitwarden.com/help/flight-recorder",
+      "https://bitwarden.com/help/generator/#username-types",
+      "https://bitwarden.com/help/import-data/",
+      "https://bitwarden.com/help/integrated-authenticator",
+      "https://bitwarden.com/help/managing-items/#protect-individual-items",
+      "https://bitwarden.com/help/password-manager-plans/",
+      "https://bitwarden.com/help/server-geographies/",
+      "https://bitwarden.com/help/transfer-ownership/",
+      "https://bitwarden.com/help/uri-match-detection/",
+      "https://bitwarden.com/help/website-icons/",
+      "https://bitwarden.com/privacy",
+      "https://bitwarden.com/privacy/",
+      "https://bitwarden.com/products/send",
+      "https://bitwarden.com/terms/",
+      "https://bitwarden.company.com",
+      "https://digitalassetlinks.googleapis.com/",
+      "https://events.bitwarden-gov.com",
+      "https://events.bitwarden.com",
+      "https://events.bitwarden.eu",
+      "https://fcmregistrations.googleapis.com/v1/projects/",
+      "https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/",
+      "https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin",
+      "https://firebase.google.com/support/privacy/init-options",
+      "https://firebaseinstallations.googleapis.com/v1/",
+      "https://goo.gle/compose-feedback",
+      "https://gw.dev.bitwarden.pw",
+      "https://gw.stg.bitwarden.pw",
+      "https://icons.bitwarden-gov.com",
+      "https://icons.bitwarden.eu",
+      "https://icons.bitwarden.net",
+      "https://identity.bitwarden-gov.com",
+      "https://identity.bitwarden.com",
+      "https://identity.bitwarden.eu",
+      "https://notifications.bitwarden.com",
+      "https://notifications.bitwarden.eu",
+      "https://play.google.com/store/apps/details",
+      "https://qa-team.sh.bitwarden.pw",
+      "https://send.bitwarden-gov.com/#",
+      "https://send.bitwarden.com/#",
+      "https://vault.bitwarden-gov.com",
+      "https://vault.bitwarden.com",
+      "https://vault.bitwarden.eu",
+      "https://vault.fedramp.usdev.bitwarden.pw",
+      "https://vault.qa.bitwarden.pw",
+      "https://vault.usdev.bitwarden.pw",
+      "https://youtrack.jetbrains.com/issue/KT-55980"
+    ],
+    "url_sayisi": 61,
+    "acik_url": [
+      "http://bitwarden.com/help/fingerprint-phrase",
+      "http://domain.com"
+    ],
+    "ip": [],
+    "eposta": [
+      "an***@android.com",
+      "co***@gmail.com"
+    ],
+    "alan_adlari": [
+      "api.bitwarden-gov.com",
+      "api.bitwarden.com",
+      "api.bitwarden.eu",
+      "api.pwnedpasswords.com",
+      "app.addy.io",
+      "app.simplelogin.io",
+      "bitwarden-c2b35.firebaseio.com",
+      "bitwarden.com",
+      "bitwarden.company.com",
+      "digitalassetlinks.googleapis.com",
+      "domain.com",
+      "events.bitwarden-gov.com",
+      "events.bitwarden.com",
+      "events.bitwarden.eu",
+      "fcmregistrations.googleapis.com",
+      "firebase-settings.crashlytics.com",
+      "firebase.google.com",
+      "firebaseinstallations.googleapis.com",
+      "goo.gle",
+      "gw.dev.bitwarden.pw",
+      "gw.stg.bitwarden.pw",
+      "icons.bitwarden-gov.com",
+      "icons.bitwarden.eu",
+      "icons.bitwarden.net",
+      "identity.bitwarden-gov.com",
+      "identity.bitwarden.com",
+      "identity.bitwarden.eu",
+      "notifications.bitwarden.com",
+      "notifications.bitwarden.eu",
+      "play.google.com",
+      "qa-team.sh.bitwarden.pw",
+      "send.bitwarden-gov.com",
+      "send.bitwarden.com",
+      "vault.bitwarden-gov.com",
+      "vault.bitwarden.com",
+      "vault.bitwarden.eu",
+      "vault.fedramp.usdev.bitwarden.pw",
+      "vault.qa.bitwarden.pw",
+      "vault.usdev.bitwarden.pw",
+      "youtrack.jetbrains.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v2"
+    ],
+    "v1_dosyalari": [],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "C=US, ST=Florida, L=Jacksonville, O=8bit Solutions LLC, OU=Engineering, CN=Unknown",
+        "yayinci": "C=US, ST=Florida, L=Jacksonville, O=8bit Solutions LLC, OU=Engineering, CN=Unknown",
+        "sahip_cn": "Unknown",
+        "yayinci_cn": "Unknown",
+        "seri_no": "0x1f6cb1be",
+        "surum": 3,
+        "imza_algoritmasi": "SHA256withRSA",
+        "anahtar": "RSA 2048 bit",
+        "gecerlilik_baslangic": "2016-08-27T02:57:00Z",
+        "gecerlilik_bitis": "2044-01-13T02:57:00Z",
+        "sha256": "24e06c04c208048f19f1c993b4dda4430ea8b06db8375ea0e37b834696b9ac3a",
+        "sha1": "754185cd4cdfde598748b043048bfe59a17264c2",
+        "md5": "be9ec31af72b4e1b0f69a07d4c60ecbd",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/0656d28820c101f5b2fbce56623a42eda8237ba3c06d5011f59226fedc69b48e"
+  },
+  "bilesenler": {
+    "toplam": 43,
+    "tur_sayilari": {
+      "activity": 10,
+      "activity-alias": 0,
+      "service": 21,
+      "receiver": 6,
+      "provider": 6
+    },
+    "disa_acik_korumasiz": {
+      "activity": [
+        "com.x8bit.bitwarden.AutofillCallbackActivity",
+        "com.x8bit.bitwarden.AuthCallbackActivity"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

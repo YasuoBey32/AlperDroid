@@ -1,0 +1,388 @@
+[*] Analiz ediliyor: alperdroid_ornek_casus.apk
+    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | '_ \ / _ \ '__| | | | '__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|
+  Android APK güvenlik & gizlilik analizörü  ·  v1.0.0  ·  Eren Yılmaz (@YasuoBey32)
+  "Bu uygulama casus mu, beni takip ediyor mu?"
+
+
+┌─ UYGULAMA ────────────────────────────────────────────────────────────────────────────────────────
+  Ad                     System Service
+  Paket                  com.systemservice
+  Sürüm                  7.0 (kod 7)
+  Android                min Android 4.4 (API 19)  ·  hedef Android 5.1 (API 22)
+  Dosya                  alperdroid_ornek_casus.apk  ·  4.4 KB
+  SHA-256                f84df258281eac9d4cbb5782fab62f0169925c4ea4899f3e159d7deb5e6a1b63
+  İçerik                 19 izin · 8 bileşen · 1 DEX · 9 sınıf · 0 yerel kütüphane
+  İmza                   v1
+  Sertifika              Android Debug · RSA 1024 bit · SHA256withRSA
+  Yetenekler             acilista_baslama, arama_dinleyici, bildirim_dinleyici, cihaz_yoneticisi, erisilebilirlik, internet, overlay, sms_alici, sms_gonderme, sms_okuma, tum_paketler
+
+┌─ KARNE ───────────────────────────────────────────────────────────────────────────────────────────
+  Gizlilik   █████░░░░░░░░░░░░░░░░░░░  19/100  FF  Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor.
+  Güvenlik   ██░░░░░░░░░░░░░░░░░░░░░░   7/100  FF  Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor.
+   KRİTİK 2    YÜKSEK 20    ORTA 19    DÜŞÜK 15    BİLGİ 3 
+
+    KARAR: TEHLİKELİ    Kritik bulgular: Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet; Bilinen stalkerware: TheTruthSpy
+
+┌─ BULGULAR (59) ───────────────────────────────────────────────────────────────────────────────────
+  ☠ KRİTİK Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet
+           Uygulama hem ekrandaki her şeyi okuyup kontrol edebiliyor, hem SMS doğrulama kodlarını
+           görebiliyor, hem de internete veri gönderebiliyor. Anatsa, Cerberus, Hook, Ermac gibi
+           bankacılık trojanlarının birebir izin profili.
+           ➜ Bu uygulamayı derhal kaldırın; kaldırılmıyorsa Güvenli Mod'da başlatıp kaldırın,
+           sonra banka şifrelerinizi değiştirin.
+           · erisilebilirlik
+           · internet
+           · sms_okuma
+  ☠ KRİTİK Bilinen stalkerware: TheTruthSpy
+           Bu uygulama, kişileri gizlice izlemek için kullanılan 'TheTruthSpy' stalkerware
+           ailesiyle eşleşiyor (diğer adları: Copy9, InoSPy, ExactSpy, FoneTracker, GuestSpy).
+           Mesajlarınızı, aramalarınızı, konumunuzu ve fotoğraflarınızı üçüncü bir kişiye
+           gönderebilir.
+           ➜ Kaldırmadan önce güvenliğinizi düşünün: kaldırma işlemi kuran kişiye bildirilebilir.
+           Güvendiğiniz biriyle veya destek hattıyla (ALO 183, KADES uygulaması, acil durumda 112)
+           planlayın; sonra uygulamayı kaldırın, Google hesabı ve iCloud şifrelerinizi değiştirin.
+           · paket adı: com.systemservice
+           · protocol-a.thetruthspy.com
+  ✖ YÜKSEK Erişilebilirlik + Diğer uygulamaların üzerinde gösterme (overlay)
+           Bu ikili, banka uygulaması açıldığında üstüne sahte giriş ekranı koyup yazdıklarınızı
+           çalmak için kullanılır.
+           ➜ Uygulamanın bu iki yetkiye gerçekten ihtiyacı olup olmadığını sorgulayın; yoksa
+           kaldırın.
+           · erisilebilirlik
+           · overlay
+  ✖ YÜKSEK Şüpheli sunucu altyapısı: Telegram Bot API
+           Uygulama Telegram Bot API'sine istek atıyor. Bankacılık trojanları ve casus yazılımlar
+           çalınan SMS, kod ve ekran görüntülerini Telegram botuna gönderir.
+           ➜ Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden
+           bağlandığını sorgulayın.
+           · api.telegram.org/bot
+  ✖ YÜKSEK Şüpheli sunucu altyapısı: Dinamik DNS (DuckDNS)
+           DuckDNS dinamik DNS adresi. Ucuz/ücretsiz dinamik DNS'ler RAT ve trojan C2
+           sunucularında çok yaygındır.
+           ➜ Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden
+           bağlandığını sorgulayın.
+           · casus-ornek.duckdns.org
+  ✖ YÜKSEK Şüpheli sunucu altyapısı: Zararlı panel yolu
+           Bilinen bot/panel uç noktası adı (gate.php, inject.php). Bankacılık trojanı
+           panellerinin klasik deseni.
+           ➜ Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden
+           bağlandığını sorgulayın.
+           · /gate.php
+  ✖ YÜKSEK Sistem uygulaması kılığı: 'System Service'
+           Uygulama kendini bir sistem bileşeni gibi adlandırıyor ama üretici/Google paketi değil.
+           Stalkerware uygulamaları fark edilmemek için 'System Service', 'Sync Services', 'Wi-Fi'
+           gibi adlar kullanır.
+           ➜ Ayarlar > Uygulamalar'da bu uygulamayı bulun; siz kurmadıysanız kaldırın.
+           · etiket: System Service
+           · paket: com.systemservice
+  ✖ YÜKSEK Debug sertifikasıyla imzalı
+           APK, Android SDK'nın herkese açık 'Android Debug' anahtarıyla imzalanmış. Resmi mağaza
+           sürümleri böyle imzalanmaz; bu APK yeniden paketlenmiş (repack) veya resmi olmayan bir
+           derleme olabilir.
+           ➜ Uygulamayı resmi mağazadan kurun.
+           · CN=Android Debug
+  ✖ YÜKSEK Arka planda konum izni
+           Uygulama kapalıyken bile 7/24 konumunu takip edebilir. Gizli takip (stalkerware)
+           uygulamalarının temel izinlerindendir.
+           ➜ Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan
+           konumunu reddedin.
+           · android.permission.ACCESS_BACKGROUND_LOCATION
+  ✖ YÜKSEK SMS'leri okuma izni
+           Tüm SMS'lerini okuyabilir. Bankaların gönderdiği tek kullanımlık doğrulama kodları
+           (OTP) dahil. Bankacılık trojanlarının 1 numaralı istediği izindir.
+           ➜ Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar >
+           İzinler'den kaldırın.
+           · android.permission.READ_SMS
+  ✖ YÜKSEK SMS okuma + İnternet: doğrulama kodları dışarı aktarılabilir
+           Uygulama SMS'lerini okuyabiliyor ve internete erişebiliyor. Bankaların gönderdiği OTP
+           kodları sunucuya iletilebilir.
+           ➜ Bu bir SMS uygulaması değilse SMS izinlerini kaldırın.
+           · internet
+           · sms_okuma
+  ✖ YÜKSEK Gözetim profili: konum + mikrofon + arama/SMS + rehber kombinasyonu
+           İzin profili, bir kişiyi gizlice izlemeye yarayan 'stalkerware' uygulamalarıyla
+           örtüşüyor: arka planda konum, ortam dinleme, arama ve mesaj kayıtları.
+           ➜ Bu uygulamayı siz kurmadıysanız birisi telefonunuza erişip kurmuş olabilir. Kanıt
+           için ekran görüntüsü alın, güvenilir birine danışın (Türkiye: ALO 183 / KADES), sonra
+           kaldırın.
+           · acilista_baslama
+           · ACCESS_BACKGROUND_LOCATION
+           · CAMERA
+           · READ_CALL_LOG
+           · READ_CONTACTS
+  ✖ YÜKSEK Uygulama hata ayıklanabilir (debuggable=true)
+           Üretim sürümünde debuggable açık bırakılmış. USB/ADB erişimi olan biri uygulamanın
+           içine girip verilerini okuyabilir, kodunu çalışırken değiştirebilir. Mağazadan gelen
+           bir uygulamada olmamalı.
+           ➜ Geliştiriciyseniz release derlemesinde android:debuggable kaldırın. Kullanıcıysanız
+           bu APK'nın resmi sürüm olduğundan emin olun.
+           · android:debuggable=true
+  ✖ YÜKSEK Çok eski hedef SDK (22): çalışma zamanı izin sistemini atlıyor
+           targetSdkVersion 23'ün altında olduğu için Android, 'tehlikeli' izinlerin TAMAMINI
+           kurulumda tek seferde verir; kullanıcıya tek tek sorulmaz. Zararlılar bu yüzden bilerek
+           eski SDK hedefler. Android 14+ bu uygulamaların kurulmasını engeller.
+           ➜ Bu APK'yı kurmayın; güncel sürümünü resmi mağazadan arayın.
+           · targetSdkVersion=22 (Android 5.1)
+  ✖ YÜKSEK Erişilebilirlik servisi tanımlıyor
+           Uygulama bir erişilebilirlik servisi içeriyor. Etkinleştirilirse ekrandaki her şeyi
+           okuyabilir, sizin yerinize dokunabilir ve kendine izin verebilir. Android'in en güçlü
+           ve en çok kötüye kullanılan yetkisidir.
+           ➜ Erişilebilirlik iznini YALNIZCA gerçekten engelli erişimi aracı olan, güvendiğiniz
+           uygulamalara verin. Ayarlar > Erişilebilirlik > İndirilen uygulamalar'dan kapatın.
+           · com.systemservice.Erisim
+  ✖ YÜKSEK Cihaz yöneticisi alıcısı tanımlıyor
+           Etkinleştirilirse ekranı kilitleyebilir, şifreyi değiştirebilir, cihazı sıfırlayabilir
+           ve kaldırılmayı zorlaştırabilir.
+           ➜ Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan yetkiyi kaldırın.
+           · com.systemservice.Yonetici
+  ✖ YÜKSEK SMS'leri varsayılan uygulamadan ÖNCE yakalıyor (öncelik ≥ 999)
+           Gelen SMS alıcısı en yüksek öncelikle kaydedilmiş: mesajları mesajlaşma uygulamasından
+           önce görüp eski Android'lerde gizleyebilir. Banka OTP kodlarını çalan zararlıların
+           klasik yöntemi.
+           ➜ Bu bir SMS/güvenlik uygulaması değilse kaldırın.
+           · .SmsAlici (öncelik 999)
+  ✖ YÜKSEK Cihaz yöneticisi + Erişilebilirlik: kaldırılması zor zararlı kalıbı
+           Cihaz yöneticisi yetkisi uygulamanın kaldırılmasını engeller; erişilebilirlik ise
+           kullanıcı ayarlara gidince ekranı geri atabilir. Fidye yazılımları ve trojanlar bu
+           ikiliyi kullanır.
+           ➜ Güvenli Mod'da başlatın, cihaz yöneticisi yetkisini kaldırın ve uygulamayı silin.
+           · cihaz_yoneticisi
+           · erisilebilirlik
+  ✖ YÜKSEK Gelen SMS'i gizleme (abortBroadcast)
+           Yayın iptali: eski Android'lerde gelen SMS'i kullanıcıdan gizlemek için kullanılır.
+           · Landroid/content/BroadcastReceiver;.abortBroadcast
+  ✖ YÜKSEK Erişilebilirlik ile otomatik eylem/dokunma
+           Erişilebilirlik ile GERİ/ANA EKRAN/BİLDİRİMLER gibi küresel eylemleri kendisi
+           tetikliyor (kullanıcıyı ayarlardan uzaklaştırma, kaldırmayı engelleme).
+           ➜ Erişilebilirlik iznini bu uygulamaya vermeyin.
+           · Landroid/accessibilityservice/AccessibilityService;.performGlobalAction
+  ✖ YÜKSEK Güvenli sistem ayarlarını yazma
+           Güvenli sistem ayarlarını değiştirmeye çalışıyor (ör. erişilebilirliği kendi kendine
+           açma).
+           ➜ WRITE_SECURE_SETTINGS iznini ADB ile vermeyin.
+           · Landroid/provider/Settings$Secure;.putString
+  ✖ YÜKSEK Ayrıcalıklı kabuk komutları (2)
+           Kodda root/ADB yetkisiyle çalıştırılan sistem komutları var: Kendine/başkasına izin
+           verme (pm grant), Root yetkisiyle komut çalıştırma.
+           ➜ Root'lu cihazlarda bu uygulamaya süper kullanıcı (su) yetkisi vermeyin.
+           · su -c
+           · pm grant 
+  ▲ ORTA   Şifresiz (HTTP) trafiğe izin veriliyor
+           Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel,
+           okul) trafiği okuyup değiştirebilir.
+           ➜ Geliştiriciyseniz usesCleartextTraffic="false" yapın, gerekiyorsa yalnızca belirli
+           alan adlarına domain-config ile izin verin.
+           · android:usesCleartextTraffic=true
+  ▲ ORTA   Kod içinden SMS gönderimi
+           Kod içinden SMS gönderiyor.
+           ➜ SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.
+           · Landroid/telephony/SmsManager;.sendTextMessage
+  ▲ ORTA   Çalışma anında kod yükleme
+           Çalışma anında harici DEX/JAR kodu yüklüyor (DexClassLoader). Mağaza denetiminden sonra
+           zararlı kod indirmenin klasik yolu.
+           ➜ Mağaza dışından gelen ve sonradan kod indiren uygulamalara güvenmeyin.
+           · Ldalvik/system/DexClassLoader;.<init>
+  ▲ ORTA   Cihazı kilitleme / şifre değiştirme
+           Cihaz ekranını kilitleyebiliyor.
+           ➜ Cihaz yöneticisi yetkisini vermeyin.
+           · Landroid/app/admin/DevicePolicyManager;.lockNow
+  ▲ ORTA   Başka uygulamaların bildirimlerini silme
+           Başka uygulamaların bildirimlerini siliyor (banka bildirimlerini gizleme).
+           · Landroid/service/notification/NotificationListenerService;.cancelNotification
+  ▲ ORTA   Hassas veritabanlarına doğrudan erişim
+           Kodda şu sistem içerik adreslerine doğrudan sorgu var: SMS veritabanına doğrudan
+           erişim, Arama geçmişine doğrudan erişim.
+           ➜ Uygulamanın bu verilere neden eriştiğini sorgulayın.
+           · content://sms
+           · content://call_log
+  ▲ ORTA   İzinsiz dışa açık içerik sağlayıcı (1)
+           Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL
+           enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür.
+           ➜ Geliştiriciyseniz android:exported="false" yapın veya readPermission/writePermission
+           ile imza seviyesinde koruyun.
+           · .Veri
+  ▲ ORTA   Son kullanılanlar listesinden gizlenen ekranlar
+           Bazı ekranlar 'son kullanılan uygulamalar' listesinde görünmeyecek şekilde ayarlanmış
+           ve uygulamanın başlatıcı simgesi yok: kullanıcıdan saklanma davranışı.
+           ➜ Uygulamayı tanımıyorsanız kaldırın.
+           · .Kurulum
+  ▲ ORTA   Başlatıcı (ana ekran) simgesi yok
+           Uygulamanın ana ekranda/uygulama çekmecesinde görünen bir simgesi yok. Eklenti, tema
+           veya kütüphane olabilir; ancak stalkerware ve trojanlar da kurulduktan sonra görünmez
+           olmak için simgesiz gelir.
+           ➜ Ayarlar > Uygulamalar listesinden bu uygulamayı bulup ne olduğunu doğrulayın.
+           · com.systemservice
+  ▲ ORTA   Yalnızca v1 (JAR) imzası: Janus açığına açık (CVE-2017-13156)
+           Uygulama yalnızca eski v1 şemasıyla imzalanmış ve Android 5.0-8.0 cihazlara
+           kurulabiliyor. Janus açığı sayesinde saldırgan imzayı bozmadan APK'ya kod ekleyebilir.
+           ➜ Geliştiriciyseniz v2/v3 imza şemalarını etkinleştirin (apksigner varsayılanı).
+           · şemalar: v1
+           · minSdk=19
+  ▲ ORTA   Arama geçmişini okuma izni
+           Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel
+           izinlerindendir.
+           ➜ Arama uygulaması değilse arama/telefon izinlerini kapatın.
+           · android.permission.READ_CALL_LOG
+  ▲ ORTA   Gelen SMS'leri yakalama izni
+           Telefona gelen her SMS'i anında görebilir; doğrulama kodlarını çalmak için kullanılır.
+           ➜ Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar >
+           İzinler'den kaldırın.
+           · android.permission.RECEIVE_SMS
+  ▲ ORTA   Mikrofonla ses kaydı izni
+           Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için
+           kullanır.
+           ➜ Mikrofonu 'Her seferinde sor' olarak ayarlayın; Android'in yeşil gösterge noktasını
+           takip edin.
+           · android.permission.RECORD_AUDIO
+  ▲ ORTA   SMS gönderme izni
+           Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura
+           şişirmek veya rehberine zararlı link yaymak için kullanılır.
+           ➜ Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar >
+           İzinler'den kaldırın.
+           · android.permission.SEND_SMS
+  ▲ ORTA   Diğer uygulamaların üzerinde gösterme (overlay) izni
+           Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının
+           üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.
+           ➜ Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.
+           · android.permission.SYSTEM_ALERT_WINDOW
+  ▲ ORTA   SMS gönderme + İnternet + Açılışta başlama
+           Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili.
+           ➜ SMS gönderme izninin gerekçesini sorgulayın.
+           · acilista_baslama
+           · internet
+           · sms_gonderme
+  ▲ ORTA   Bildirim erişimi + İnternet: bildirim içerikleri dışarı aktarılabilir
+           Tüm bildirimlerinizi (WhatsApp mesajları, banka kodları) okuyabilir ve internete
+           gönderebilir.
+           ➜ Bildirim erişimini yalnızca akıllı saat/otomasyon gibi gerçekten ihtiyaç duyan
+           uygulamalara verin.
+           · bildirim_dinleyici
+           · internet
+  ▲ ORTA   Casus yazılım terimleri (4)
+           Kodda gizli izleme yazılımlarında sık görülen terimler var (tuş kaydı, arama kaydı,
+           simge gizleme...).
+           ➜ Uygulamayı siz kurmadıysanız kaldırın.
+           · keylogger
+           · call_recording
+           · hide_app_icon
+           · upload_sms
+  ▲ ORTA   Bildirim dinleyici servisi tanımlıyor
+           Etkinleştirilirse tüm bildirimlerinizi (mesaj içerikleri, banka kodları) okuyabilir ve
+           silebilir.
+           ➜ Ayarlar > Bildirimler > Cihaz ve uygulama bildirimleri (Bildirim erişimi) bölümünden
+           kapatın.
+           · com.systemservice.Bildirim
+  ● DÜŞÜK  Şifresiz HTTP adresleri (2)
+           Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki
+           herkes tarafından okunabilir/değiştirilebilir.
+           ➜ Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.
+           · http://casus-ornek.duckdns.org/gate.php
+           · http://protocol-a.thetruthspy.com/api/upload
+  ● DÜŞÜK  Kabuk komutu çalıştırma
+           Kabuk (shell) komutu çalıştırıyor.
+           · Ljava/lang/Runtime;.exec
+  ● DÜŞÜK  Bileşen/simge açıp kapatma
+           Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.
+           · Landroid/content/pm/PackageManager;.setComponentEnabledSetting
+  ● DÜŞÜK  Mikrofon kaydı
+           Ses kaydı yapıyor.
+           · Landroid/media/MediaRecorder;.setAudioSource
+  ● DÜŞÜK  Kalıcı cihaz/SIM kimliklerini okuma
+           IMEI/cihaz kimliğini okuyor.
+           · Landroid/telephony/TelephonyManager;.getDeviceId
+  ● DÜŞÜK  Panoyu okuma
+           Panoyu (kopyaladığın metni) okuyor.
+           · Landroid/content/ClipboardManager;.getPrimaryClip
+  ● DÜŞÜK  İzinsiz dışa açık yayın alıcısı (3)
+           Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir.
+           ➜ Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported="false" yapın.
+           · .Acilis
+           · .SmsAlici
+           · .Arama
+  ● DÜŞÜK  Kısa RSA anahtarı (1024 bit)
+           2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır.
+           ➜ Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin.
+           · RSA 1024
+  ● DÜŞÜK  Hassas konum (GPS) izni
+           Bulunduğun yeri metre hassasiyetinde öğrenebilir.
+           ➜ Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan
+           konumunu reddedin.
+           · android.permission.ACCESS_FINE_LOCATION
+  ● DÜŞÜK  Kamera izni
+           Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.
+           ➜ Kamerayı 'Her seferinde sor' olarak ayarlayın.
+           · android.permission.CAMERA
+  ● DÜŞÜK  Giden aramaları yakalama izni
+           Aradığın numarayı görebilir, aramayı başka numaraya yönlendirebilir.
+           ➜ Arama uygulaması değilse arama/telefon izinlerini kapatın.
+           · android.permission.PROCESS_OUTGOING_CALLS
+  ● DÜŞÜK  Rehberi okuma izni
+           Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.
+           ➜ Rehber erişimi gerçekten gerekmiyorsa reddedin.
+           · android.permission.READ_CONTACTS
+  ● DÜŞÜK  Tüm uygulamaları listeleme izni
+           Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı
+           kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.
+           ➜ Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.
+           · android.permission.QUERY_ALL_PACKAGES
+  ● DÜŞÜK  Depolamayı okuma izni
+           Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.
+           ➜ Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').
+           · android.permission.READ_EXTERNAL_STORAGE
+  ● DÜŞÜK  Uygulama verisi ADB ile yedeklenebilir (allowBackup)
+           allowBackup açık ve hedef SDK 31'in altında: telefona fiziksel erişimi olan biri 'adb
+           backup' ile uygulamanın özel verilerini (oturum jetonları dahil) kopyalayabilir.
+           ➜ Geliştiriciyseniz android:allowBackup="false" yapın veya hassas dosyaları yedekten
+           hariç tutun.
+           · android:allowBackup=true
+  · BİLGİ  Root tespiti yapıyor
+           Uygulama cihazın root'lu olup olmadığını kontrol ediyor. Bankacılık uygulamalarında
+           koruma amaçlı normaldir; zararlılar ise root'lu cihazlarda yetki yükseltmek veya
+           analizden kaçmak için kullanır.
+           · /system/xbin/su
+           · /system/bin/su
+           · /sbin/su
+  · BİLGİ  Telefon açılınca otomatik başlıyor
+           Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir,
+           zararlılar ise kalıcılık için kullanır.
+           · .Acilis
+  · BİLGİ  Çok eski Android sürümlerinde çalışabiliyor (minSdk 19)
+           Uygulama Android 4.4 gibi artık güvenlik güncellemesi almayan sürümlere kurulabiliyor.
+           ➜ Geliştiriciyseniz minSdk'yı yükseltmeyi değerlendirin.
+           · minSdkVersion=19
+
+┌─ İZİNLER (19, 13 yüksek riskli) ──────────────────────────────────────────────────────────────────
+   9 Arka planda konum                  ACCESS_BACKGROUND_LOCATION
+   9 SMS'leri okuma                     READ_SMS
+   8 Arama geçmişini okuma              READ_CALL_LOG
+   8 Gelen SMS'leri yakalama            RECEIVE_SMS
+   8 Mikrofonla ses kaydı               RECORD_AUDIO
+   8 SMS gönderme                       SEND_SMS
+   8 Diğer uygulamaların üzerinde göste SYSTEM_ALERT_WINDOW
+   7 Hassas konum (GPS)                 ACCESS_FINE_LOCATION
+   7 Kamera                             CAMERA
+   7 Giden aramaları yakalama           PROCESS_OUTGOING_CALLS
+   7 Rehberi okuma                      READ_CONTACTS
+   6 Tüm uygulamaları listeleme         QUERY_ALL_PACKAGES
+   6 Depolamayı okuma                   READ_EXTERNAL_STORAGE
+   5 Telefon durumu ve kimliği          READ_PHONE_STATE
+   4 Pil optimizasyonunu atlama         REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+   3 Açılışta başlama                   RECEIVE_BOOT_COMPLETED
+   2 Ön plan servisi                    FOREGROUND_SERVICE
+   1 İnternet erişimi                   INTERNET
+   1 Uykuyu engelleme                   WAKE_LOCK
+
+┌─ İZLEYİCİLER (0) ─────────────────────────────────────────────────────────────────────────────────
+  ✔ Bilinen izleyici SDK bulunmadı.
+
+┌─ AĞ (3 alan adı, 3 URL, 2 şifresiz) ──────────────────────────────────────────────────────────────
+  → api.telegram.org
+  → casus-ornek.duckdns.org
+  → protocol-a.thetruthspy.com
+
+  Süre: 0.01 sn  ·  VirusTotal: https://www.virustotal.com/gui/file/f84df258281eac9d4cbb5782fab62f0169925c4ea4899f3e159d7deb5e6a1b63

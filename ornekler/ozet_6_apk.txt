@@ -1,0 +1,27 @@
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0.json
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0.html
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0.md
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0_d48b2ac7.json
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0_d48b2ac7.html
+[✔] Rapor yazıldı: cikti/gercek/com.x8bit.bitwarden_2026.12.0_d48b2ac7.md
+[✔] Rapor yazıldı: cikti/gercek/org.telegram.messenger.web_13.4.6.json
+[✔] Rapor yazıldı: cikti/gercek/org.telegram.messenger.web_13.4.6.html
+[✔] Rapor yazıldı: cikti/gercek/org.telegram.messenger.web_13.4.6.md
+[✔] Rapor yazıldı: cikti/gercek/com.termux_0.118.3.json
+[✔] Rapor yazıldı: cikti/gercek/com.termux_0.118.3.html
+[✔] Rapor yazıldı: cikti/gercek/com.termux_0.118.3.md
+[✔] Rapor yazıldı: cikti/gercek/org.fdroid.fdroid_2.0.3.json
+[✔] Rapor yazıldı: cikti/gercek/org.fdroid.fdroid_2.0.3.html
+[✔] Rapor yazıldı: cikti/gercek/org.fdroid.fdroid_2.0.3.md
+[✔] Rapor yazıldı: cikti/gercek/de.markusfisch.android.binaryeye_1.76.1.json
+[✔] Rapor yazıldı: cikti/gercek/de.markusfisch.android.binaryeye_1.76.1.html
+[✔] Rapor yazıldı: cikti/gercek/de.markusfisch.android.binaryeye_1.76.1.md
+
+┌─ ÖZET (6 APK) ────────────────────────────────────────────────────────────────────────────────────
+  Uygulama                           Gizlilik  Güvenlik  Karar      İzl.  Krt
+  Telegram                            66 CC     67 CC     DİKKAT       0    0
+  Bitwarden                           83 BB     77 CB     DİKKAT       1    0
+  Bitwarden                           84 BB     79 CB     DİKKAT       0    0
+  F-Droid                             83 BB     80 BB     GÜVENLİ      1    0
+  Termux                              94 AA     80 BB     GÜVENLİ      0    0
+  Binary Eye                          92 AA     94 AA     GÜVENLİ      0    0

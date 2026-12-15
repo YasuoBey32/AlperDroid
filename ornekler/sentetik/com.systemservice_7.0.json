@@ -1,0 +1,1083 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "alperdroid_ornek_casus.apk",
+  "tarih": "2026-12-15T14:37:49",
+  "sure_sn": 0.01,
+  "uygulama": {
+    "dosya_adi": "alperdroid_ornek_casus.apk",
+    "boyut": 4500,
+    "md5": "1b29f7bb4ca55f584054582a768055ec",
+    "sha1": "4f39f2e874b3aca62096662983db591c7287593b",
+    "sha256": "f84df258281eac9d4cbb5782fab62f0169925c4ea4899f3e159d7deb5e6a1b63",
+    "paket": "com.systemservice",
+    "ad": "System Service",
+    "ad_tr": null,
+    "surum_adi": "7.0",
+    "surum_kodu": 7,
+    "min_sdk": 19,
+    "min_android": "Android 4.4",
+    "hedef_sdk": 22,
+    "hedef_android": "Android 5.1",
+    "derleme_sdk": null,
+    "uygulama_sinifi": null,
+    "izin_sayisi": 19,
+    "bilesen_sayisi": 8,
+    "dex_sayisi": 1,
+    "sinif_sayisi": 9,
+    "dize_sayisi": 49,
+    "yerel_mimariler": [],
+    "yerel_kutuphane_sayisi": 0,
+    "dil_sayisi": 0,
+    "dosya_sayisi": 5,
+    "baslatici_simgesi": false,
+    "imza_semalari": [
+      "v1"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/f84df258281eac9d4cbb5782fab62f0169925c4ea4899f3e159d7deb5e6a1b63",
+    "yetenekler": [
+      "acilista_baslama",
+      "arama_dinleyici",
+      "bildirim_dinleyici",
+      "cihaz_yoneticisi",
+      "erisilebilirlik",
+      "internet",
+      "overlay",
+      "sms_alici",
+      "sms_gonderme",
+      "sms_okuma",
+      "tum_paketler"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": false,
+      "sifresiz_trafik": true,
+      "sifresiz_alanlar": [],
+      "kullanici_sertifikalarina_guven": false,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "TEHLİKELİ",
+  "karar_nedeni": "Kritik bulgular: Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet; Bilinen stalkerware: TheTruthSpy",
+  "puan": {
+    "gizlilik": {
+      "puan": 19,
+      "harf": "FF",
+      "yorum": "Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor."
+    },
+    "guvenlik": {
+      "puan": 7,
+      "harf": "FF",
+      "yorum": "Kaldı. Bu uygulama verine/cihazına tehdit oluşturuyor."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 2,
+    "YÜKSEK": 20,
+    "ORTA": 19,
+    "DÜŞÜK": 15,
+    "BİLGİ": 3
+  },
+  "bulgular": [
+    {
+      "seviye": "KRİTİK",
+      "baslik": "Bankacılık trojanı kalıbı: Erişilebilirlik + SMS okuma + İnternet",
+      "aciklama": "Uygulama hem ekrandaki her şeyi okuyup kontrol edebiliyor, hem SMS doğrulama kodlarını görebiliyor, hem de internete veri gönderebiliyor. Anatsa, Cerberus, Hook, Ermac gibi bankacılık trojanlarının birebir izin profili.",
+      "oneri": "Bu uygulamayı derhal kaldırın; kaldırılmıyorsa Güvenli Mod'da başlatıp kaldırın, sonra banka şifrelerinizi değiştirin.",
+      "kategori": "bankaci",
+      "kanit": [
+        "erisilebilirlik",
+        "internet",
+        "sms_okuma"
+      ],
+      "etki": "ikisi",
+      "kimlik": "kombinasyon:Bankacılık trojanı kalıbı: Eri"
+    },
+    {
+      "seviye": "KRİTİK",
+      "baslik": "Bilinen stalkerware: TheTruthSpy",
+      "aciklama": "Bu uygulama, kişileri gizlice izlemek için kullanılan 'TheTruthSpy' stalkerware ailesiyle eşleşiyor (diğer adları: Copy9, InoSPy, ExactSpy, FoneTracker, GuestSpy). Mesajlarınızı, aramalarınızı, konumunuzu ve fotoğraflarınızı üçüncü bir kişiye gönderebilir.",
+      "oneri": "Kaldırmadan önce güvenliğinizi düşünün: kaldırma işlemi kuran kişiye bildirilebilir. Güvendiğiniz biriyle veya destek hattıyla (ALO 183, KADES uygulaması, acil durumda 112) planlayın; sonra uygulamayı kaldırın, Google hesabı ve iCloud şifrelerinizi değiştirin.",
+      "kategori": "stalkerware",
+      "kanit": [
+        "paket adı: com.systemservice",
+        "protocol-a.thetruthspy.com"
+      ],
+      "etki": "ikisi",
+      "kimlik": "stalkerware:TheTruthSpy"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik + Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Bu ikili, banka uygulaması açıldığında üstüne sahte giriş ekranı koyup yazdıklarınızı çalmak için kullanılır.",
+      "oneri": "Uygulamanın bu iki yetkiye gerçekten ihtiyacı olup olmadığını sorgulayın; yoksa kaldırın.",
+      "kategori": "bankaci",
+      "kanit": [
+        "erisilebilirlik",
+        "overlay"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:Erişilebilirlik + Diğer uygula"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Şüpheli sunucu altyapısı: Telegram Bot API",
+      "aciklama": "Uygulama Telegram Bot API'sine istek atıyor. Bankacılık trojanları ve casus yazılımlar çalınan SMS, kod ve ekran görüntülerini Telegram botuna gönderir.",
+      "oneri": "Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden bağlandığını sorgulayın.",
+      "kategori": "c2",
+      "kanit": [
+        "api.telegram.org/bot"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "c2:Telegram Bot API"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Şüpheli sunucu altyapısı: Dinamik DNS (DuckDNS)",
+      "aciklama": "DuckDNS dinamik DNS adresi. Ucuz/ücretsiz dinamik DNS'ler RAT ve trojan C2 sunucularında çok yaygındır.",
+      "oneri": "Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden bağlandığını sorgulayın.",
+      "kategori": "c2",
+      "kanit": [
+        "casus-ornek.duckdns.org"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "c2:Dinamik DNS (DuckDNS)"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Şüpheli sunucu altyapısı: Zararlı panel yolu",
+      "aciklama": "Bilinen bot/panel uç noktası adı (gate.php, inject.php). Bankacılık trojanı panellerinin klasik deseni.",
+      "oneri": "Adresleri VirusTotal/URLhaus'ta sorgulayın; uygulamanın bu altyapıya neden bağlandığını sorgulayın.",
+      "kategori": "c2",
+      "kanit": [
+        "/gate.php"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "c2:Zararlı panel yolu"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Sistem uygulaması kılığı: 'System Service'",
+      "aciklama": "Uygulama kendini bir sistem bileşeni gibi adlandırıyor ama üretici/Google paketi değil. Stalkerware uygulamaları fark edilmemek için 'System Service', 'Sync Services', 'Wi-Fi' gibi adlar kullanır.",
+      "oneri": "Ayarlar > Uygulamalar'da bu uygulamayı bulun; siz kurmadıysanız kaldırın.",
+      "kategori": "gizlenme",
+      "kanit": [
+        "etiket: System Service",
+        "paket: com.systemservice"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "taklit:sistem"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Debug sertifikasıyla imzalı",
+      "aciklama": "APK, Android SDK'nın herkese açık 'Android Debug' anahtarıyla imzalanmış. Resmi mağaza sürümleri böyle imzalanmaz; bu APK yeniden paketlenmiş (repack) veya resmi olmayan bir derleme olabilir.",
+      "oneri": "Uygulamayı resmi mağazadan kurun.",
+      "kategori": "imza",
+      "kanit": [
+        "CN=Android Debug"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:debug"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Arka planda konum izni",
+      "aciklama": "Uygulama kapalıyken bile 7/24 konumunu takip edebilir. Gizli takip (stalkerware) uygulamalarının temel izinlerindendir.",
+      "oneri": "Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.ACCESS_BACKGROUND_LOCATION"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS'leri okuma izni",
+      "aciklama": "Tüm SMS'lerini okuyabilir. Bankaların gönderdiği tek kullanımlık doğrulama kodları (OTP) dahil. Bankacılık trojanlarının 1 numaralı istediği izindir.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_SMS"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS okuma + İnternet: doğrulama kodları dışarı aktarılabilir",
+      "aciklama": "Uygulama SMS'lerini okuyabiliyor ve internete erişebiliyor. Bankaların gönderdiği OTP kodları sunucuya iletilebilir.",
+      "oneri": "Bu bir SMS uygulaması değilse SMS izinlerini kaldırın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "internet",
+        "sms_okuma"
+      ],
+      "etki": "ikisi",
+      "kimlik": "kombinasyon:SMS okuma + İnternet: doğrulam"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Gözetim profili: konum + mikrofon + arama/SMS + rehber kombinasyonu",
+      "aciklama": "İzin profili, bir kişiyi gizlice izlemeye yarayan 'stalkerware' uygulamalarıyla örtüşüyor: arka planda konum, ortam dinleme, arama ve mesaj kayıtları.",
+      "oneri": "Bu uygulamayı siz kurmadıysanız birisi telefonunuza erişip kurmuş olabilir. Kanıt için ekran görüntüsü alın, güvenilir birine danışın (Türkiye: ALO 183 / KADES), sonra kaldırın.",
+      "kategori": "stalkerware",
+      "kanit": [
+        "acilista_baslama",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_CALL_LOG",
+        "READ_CONTACTS",
+        "READ_SMS",
+        "RECORD_AUDIO"
+      ],
+      "etki": "ikisi",
+      "kimlik": "kombinasyon:Gözetim profili: konum + mikro"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Uygulama hata ayıklanabilir (debuggable=true)",
+      "aciklama": "Üretim sürümünde debuggable açık bırakılmış. USB/ADB erişimi olan biri uygulamanın içine girip verilerini okuyabilir, kodunu çalışırken değiştirebilir. Mağazadan gelen bir uygulamada olmamalı.",
+      "oneri": "Geliştiriciyseniz release derlemesinde android:debuggable kaldırın. Kullanıcıysanız bu APK'nın resmi sürüm olduğundan emin olun.",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "android:debuggable=true"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "manifest:debuggable"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Çok eski hedef SDK (22): çalışma zamanı izin sistemini atlıyor",
+      "aciklama": "targetSdkVersion 23'ün altında olduğu için Android, 'tehlikeli' izinlerin TAMAMINI kurulumda tek seferde verir; kullanıcıya tek tek sorulmaz. Zararlılar bu yüzden bilerek eski SDK hedefler. Android 14+ bu uygulamaların kurulmasını engeller.",
+      "oneri": "Bu APK'yı kurmayın; güncel sürümünü resmi mağazadan arayın.",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "targetSdkVersion=22 (Android 5.1)"
+      ],
+      "etki": "ikisi",
+      "kimlik": "manifest:targetSdk"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik servisi tanımlıyor",
+      "aciklama": "Uygulama bir erişilebilirlik servisi içeriyor. Etkinleştirilirse ekrandaki her şeyi okuyabilir, sizin yerinize dokunabilir ve kendine izin verebilir. Android'in en güçlü ve en çok kötüye kullanılan yetkisidir.",
+      "oneri": "Erişilebilirlik iznini YALNIZCA gerçekten engelli erişimi aracı olan, güvendiğiniz uygulamalara verin. Ayarlar > Erişilebilirlik > İndirilen uygulamalar'dan kapatın.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.systemservice.Erisim"
+      ],
+      "etki": "ikisi",
+      "kimlik": "yetenek:erisilebilirlik"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Cihaz yöneticisi alıcısı tanımlıyor",
+      "aciklama": "Etkinleştirilirse ekranı kilitleyebilir, şifreyi değiştirebilir, cihazı sıfırlayabilir ve kaldırılmayı zorlaştırabilir.",
+      "oneri": "Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan yetkiyi kaldırın.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.systemservice.Yonetici"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "yetenek:cihaz_yoneticisi"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "SMS'leri varsayılan uygulamadan ÖNCE yakalıyor (öncelik ≥ 999)",
+      "aciklama": "Gelen SMS alıcısı en yüksek öncelikle kaydedilmiş: mesajları mesajlaşma uygulamasından önce görüp eski Android'lerde gizleyebilir. Banka OTP kodlarını çalan zararlıların klasik yöntemi.",
+      "oneri": "Bu bir SMS/güvenlik uygulaması değilse kaldırın.",
+      "kategori": "zararli",
+      "kanit": [
+        ".SmsAlici (öncelik 999)"
+      ],
+      "etki": "ikisi",
+      "kimlik": "sms:oncelik"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Cihaz yöneticisi + Erişilebilirlik: kaldırılması zor zararlı kalıbı",
+      "aciklama": "Cihaz yöneticisi yetkisi uygulamanın kaldırılmasını engeller; erişilebilirlik ise kullanıcı ayarlara gidince ekranı geri atabilir. Fidye yazılımları ve trojanlar bu ikiliyi kullanır.",
+      "oneri": "Güvenli Mod'da başlatın, cihaz yöneticisi yetkisini kaldırın ve uygulamayı silin.",
+      "kategori": "zararli",
+      "kanit": [
+        "cihaz_yoneticisi",
+        "erisilebilirlik"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:Cihaz yöneticisi + Erişilebili"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Gelen SMS'i gizleme (abortBroadcast)",
+      "aciklama": "Yayın iptali: eski Android'lerde gelen SMS'i kullanıcıdan gizlemek için kullanılır.",
+      "oneri": "",
+      "kategori": "zararli",
+      "kanit": [
+        "Landroid/content/BroadcastReceiver;.abortBroadcast"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:sms_gizleme"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Erişilebilirlik ile otomatik eylem/dokunma",
+      "aciklama": "Erişilebilirlik ile GERİ/ANA EKRAN/BİLDİRİMLER gibi küresel eylemleri kendisi tetikliyor (kullanıcıyı ayarlardan uzaklaştırma, kaldırmayı engelleme).",
+      "oneri": "Erişilebilirlik iznini bu uygulamaya vermeyin.",
+      "kategori": "zararli",
+      "kanit": [
+        "Landroid/accessibilityservice/AccessibilityService;.performGlobalAction"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:erisilebilirlik_kotuye"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Güvenli sistem ayarlarını yazma",
+      "aciklama": "Güvenli sistem ayarlarını değiştirmeye çalışıyor (ör. erişilebilirliği kendi kendine açma).",
+      "oneri": "WRITE_SECURE_SETTINGS iznini ADB ile vermeyin.",
+      "kategori": "zararli",
+      "kanit": [
+        "Landroid/provider/Settings$Secure;.putString"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:ayar_degistirme"
+    },
+    {
+      "seviye": "YÜKSEK",
+      "baslik": "Ayrıcalıklı kabuk komutları (2)",
+      "aciklama": "Kodda root/ADB yetkisiyle çalıştırılan sistem komutları var: Kendine/başkasına izin verme (pm grant), Root yetkisiyle komut çalıştırma.",
+      "oneri": "Root'lu cihazlarda bu uygulamaya süper kullanıcı (su) yetkisi vermeyin.",
+      "kategori": "zararli",
+      "kanit": [
+        "su -c",
+        "pm grant "
+      ],
+      "etki": "guvenlik",
+      "kimlik": "dize:root-komut"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Şifresiz (HTTP) trafiğe izin veriliyor",
+      "aciklama": "Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.",
+      "oneri": "Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.",
+      "kategori": "ag",
+      "kanit": [
+        "android:usesCleartextTraffic=true"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:cleartext"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Kod içinden SMS gönderimi",
+      "aciklama": "Kod içinden SMS gönderiyor.",
+      "oneri": "SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/SmsManager;.sendTextMessage"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:sms_gonderme"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Çalışma anında kod yükleme",
+      "aciklama": "Çalışma anında harici DEX/JAR kodu yüklüyor (DexClassLoader). Mağaza denetiminden sonra zararlı kod indirmenin klasik yolu.",
+      "oneri": "Mağaza dışından gelen ve sonradan kod indiren uygulamalara güvenmeyin.",
+      "kategori": "api",
+      "kanit": [
+        "Ldalvik/system/DexClassLoader;.<init>"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:dinamik_kod"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Cihazı kilitleme / şifre değiştirme",
+      "aciklama": "Cihaz ekranını kilitleyebiliyor.",
+      "oneri": "Cihaz yöneticisi yetkisini vermeyin.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/app/admin/DevicePolicyManager;.lockNow"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:cihaz_kilitleme"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Başka uygulamaların bildirimlerini silme",
+      "aciklama": "Başka uygulamaların bildirimlerini siliyor (banka bildirimlerini gizleme).",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/service/notification/NotificationListenerService;.cancelNotification"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:bildirim_gizleme"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Hassas veritabanlarına doğrudan erişim",
+      "aciklama": "Kodda şu sistem içerik adreslerine doğrudan sorgu var: SMS veritabanına doğrudan erişim, Arama geçmişine doğrudan erişim.",
+      "oneri": "Uygulamanın bu verilere neden eriştiğini sorgulayın.",
+      "kategori": "api",
+      "kanit": [
+        "content://sms",
+        "content://call_log"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "dize:content-uri"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "İzinsiz dışa açık içerik sağlayıcı (1)",
+      "aciklama": "Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür.",
+      "oneri": "Geliştiriciyseniz android:exported=\"false\" yapın veya readPermission/writePermission ile imza seviyesinde koruyun.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".Veri"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:provider"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Son kullanılanlar listesinden gizlenen ekranlar",
+      "aciklama": "Bazı ekranlar 'son kullanılan uygulamalar' listesinde görünmeyecek şekilde ayarlanmış ve uygulamanın başlatıcı simgesi yok: kullanıcıdan saklanma davranışı.",
+      "oneri": "Uygulamayı tanımıyorsanız kaldırın.",
+      "kategori": "gizlenme",
+      "kanit": [
+        ".Kurulum"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "gizlenme:recents"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Başlatıcı (ana ekran) simgesi yok",
+      "aciklama": "Uygulamanın ana ekranda/uygulama çekmecesinde görünen bir simgesi yok. Eklenti, tema veya kütüphane olabilir; ancak stalkerware ve trojanlar da kurulduktan sonra görünmez olmak için simgesiz gelir.",
+      "oneri": "Ayarlar > Uygulamalar listesinden bu uygulamayı bulup ne olduğunu doğrulayın.",
+      "kategori": "gizlenme",
+      "kanit": [
+        "com.systemservice"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "gizlenme:baslatici"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Yalnızca v1 (JAR) imzası: Janus açığına açık (CVE-2017-13156)",
+      "aciklama": "Uygulama yalnızca eski v1 şemasıyla imzalanmış ve Android 5.0-8.0 cihazlara kurulabiliyor. Janus açığı sayesinde saldırgan imzayı bozmadan APK'ya kod ekleyebilir.",
+      "oneri": "Geliştiriciyseniz v2/v3 imza şemalarını etkinleştirin (apksigner varsayılanı).",
+      "kategori": "imza",
+      "kanit": [
+        "şemalar: v1",
+        "minSdk=19"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:janus"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Arama geçmişini okuma izni",
+      "aciklama": "Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir.",
+      "oneri": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_CALL_LOG"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_CALL_LOG"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Gelen SMS'leri yakalama izni",
+      "aciklama": "Telefona gelen her SMS'i anında görebilir; doğrulama kodlarını çalmak için kullanılır.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.RECEIVE_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.RECEIVE_SMS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Mikrofonla ses kaydı izni",
+      "aciklama": "Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.",
+      "oneri": "Mikrofonu 'Her seferinde sor' olarak ayarlayın; Android'in yeşil gösterge noktasını takip edin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.RECORD_AUDIO"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "SMS gönderme izni",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SEND_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.SEND_SMS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay) izni",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.SYSTEM_ALERT_WINDOW"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "SMS gönderme + İnternet + Açılışta başlama",
+      "aciklama": "Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili.",
+      "oneri": "SMS gönderme izninin gerekçesini sorgulayın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "acilista_baslama",
+        "internet",
+        "sms_gonderme"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:SMS gönderme + İnternet + Açıl"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Bildirim erişimi + İnternet: bildirim içerikleri dışarı aktarılabilir",
+      "aciklama": "Tüm bildirimlerinizi (WhatsApp mesajları, banka kodları) okuyabilir ve internete gönderebilir.",
+      "oneri": "Bildirim erişimini yalnızca akıllı saat/otomasyon gibi gerçekten ihtiyaç duyan uygulamalara verin.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "bildirim_dinleyici",
+        "internet"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "kombinasyon:Bildirim erişimi + İnternet: b"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Casus yazılım terimleri (4)",
+      "aciklama": "Kodda gizli izleme yazılımlarında sık görülen terimler var (tuş kaydı, arama kaydı, simge gizleme...).",
+      "oneri": "Uygulamayı siz kurmadıysanız kaldırın.",
+      "kategori": "stalkerware",
+      "kanit": [
+        "keylogger",
+        "call_recording",
+        "hide_app_icon",
+        "upload_sms"
+      ],
+      "etki": "ikisi",
+      "kimlik": "dize:casus"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Bildirim dinleyici servisi tanımlıyor",
+      "aciklama": "Etkinleştirilirse tüm bildirimlerinizi (mesaj içerikleri, banka kodları) okuyabilir ve silebilir.",
+      "oneri": "Ayarlar > Bildirimler > Cihaz ve uygulama bildirimleri (Bildirim erişimi) bölümünden kapatın.",
+      "kategori": "yetenek",
+      "kanit": [
+        "com.systemservice.Bildirim"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "yetenek:bildirim_dinleyici"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (2)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://casus-ornek.duckdns.org/gate.php",
+        "http://protocol-a.thetruthspy.com/api/upload"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kabuk komutu çalıştırma",
+      "aciklama": "Kabuk (shell) komutu çalıştırıyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Ljava/lang/Runtime;.exec"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:komut_calistirma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bileşen/simge açıp kapatma",
+      "aciklama": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:simge_gizleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Mikrofon kaydı",
+      "aciklama": "Ses kaydı yapıyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/media/MediaRecorder;.setAudioSource"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:ses_kaydi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kalıcı cihaz/SIM kimliklerini okuma",
+      "aciklama": "IMEI/cihaz kimliğini okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/TelephonyManager;.getDeviceId"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:cihaz_kimligi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "İzinsiz dışa açık yayın alıcısı (3)",
+      "aciklama": "Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir.",
+      "oneri": "Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=\"false\" yapın.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".Acilis",
+        ".SmsAlici",
+        ".Arama"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:receiver"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kısa RSA anahtarı (1024 bit)",
+      "aciklama": "2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır.",
+      "oneri": "Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin.",
+      "kategori": "imza",
+      "kanit": [
+        "RSA 1024"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:kisa-anahtar"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Hassas konum (GPS) izni",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir.",
+      "oneri": "Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.ACCESS_FINE_LOCATION"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kamera izni",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "oneri": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CAMERA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CAMERA"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Giden aramaları yakalama izni",
+      "aciklama": "Aradığın numarayı görebilir, aramayı başka numaraya yönlendirebilir.",
+      "oneri": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.PROCESS_OUTGOING_CALLS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.PROCESS_OUTGOING_CALLS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Rehberi okuma izni",
+      "aciklama": "Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.",
+      "oneri": "Rehber erişimi gerçekten gerekmiyorsa reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_CONTACTS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_CONTACTS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Tüm uygulamaları listeleme izni",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.QUERY_ALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.QUERY_ALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamayı okuma izni",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama verisi ADB ile yedeklenebilir (allowBackup)",
+      "aciklama": "allowBackup açık ve hedef SDK 31'in altında: telefona fiziksel erişimi olan biri 'adb backup' ile uygulamanın özel verilerini (oturum jetonları dahil) kopyalayabilir.",
+      "oneri": "Geliştiriciyseniz android:allowBackup=\"false\" yapın veya hassas dosyaları yedekten hariç tutun.",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "android:allowBackup=true"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "manifest:allowBackup"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Root tespiti yapıyor",
+      "aciklama": "Uygulama cihazın root'lu olup olmadığını kontrol ediyor. Bankacılık uygulamalarında koruma amaçlı normaldir; zararlılar ise root'lu cihazlarda yetki yükseltmek veya analizden kaçmak için kullanır.",
+      "oneri": "",
+      "kategori": "analiz_karsiti",
+      "kanit": [
+        "/system/xbin/su",
+        "/system/bin/su",
+        "/sbin/su"
+      ],
+      "etki": "yok",
+      "kimlik": "dize:root-tespit"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Telefon açılınca otomatik başlıyor",
+      "aciklama": "Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.",
+      "oneri": "",
+      "kategori": "kalicilik",
+      "kanit": [
+        ".Acilis"
+      ],
+      "etki": "yok",
+      "kimlik": "kalicilik:boot"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Çok eski Android sürümlerinde çalışabiliyor (minSdk 19)",
+      "aciklama": "Uygulama Android 4.4 gibi artık güvenlik güncellemesi almayan sürümlere kurulabiliyor.",
+      "oneri": "Geliştiriciyseniz minSdk'yı yükseltmeyi değerlendirin.",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "minSdkVersion=19"
+      ],
+      "etki": "yok",
+      "kimlik": "manifest:minSdk"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.ACCESS_BACKGROUND_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 9,
+      "kategori": "Konum",
+      "baslik": "Arka planda konum",
+      "aciklama": "Uygulama kapalıyken bile 7/24 konumunu takip edebilir. Gizli takip (stalkerware) uygulamalarının temel izinlerindendir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_SMS",
+      "koruma": "tehlikeli",
+      "risk": 9,
+      "kategori": "SMS",
+      "baslik": "SMS'leri okuma",
+      "aciklama": "Tüm SMS'lerini okuyabilir. Bankaların gönderdiği tek kullanımlık doğrulama kodları (OTP) dahil. Bankacılık trojanlarının 1 numaralı istediği izindir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_CALL_LOG",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "Arama",
+      "baslik": "Arama geçmişini okuma",
+      "aciklama": "Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECEIVE_SMS",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "SMS",
+      "baslik": "Gelen SMS'leri yakalama",
+      "aciklama": "Telefona gelen her SMS'i anında görebilir; doğrulama kodlarını çalmak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECORD_AUDIO",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "Mikrofon",
+      "baslik": "Mikrofonla ses kaydı",
+      "aciklama": "Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SEND_SMS",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "SMS",
+      "baslik": "SMS gönderme",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SYSTEM_ALERT_WINDOW",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Sistem",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.ACCESS_FINE_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Konum",
+      "baslik": "Hassas konum (GPS)",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.CAMERA",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Kamera",
+      "baslik": "Kamera",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.PROCESS_OUTGOING_CALLS",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Arama",
+      "baslik": "Giden aramaları yakalama",
+      "aciklama": "Aradığın numarayı görebilir, aramayı başka numaraya yönlendirebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_CONTACTS",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Rehber",
+      "baslik": "Rehberi okuma",
+      "aciklama": "Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.QUERY_ALL_PACKAGES",
+      "koruma": "normal",
+      "risk": 6,
+      "kategori": "Sistem",
+      "baslik": "Tüm uygulamaları listeleme",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.READ_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamayı okuma",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_PHONE_STATE",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Arama",
+      "baslik": "Telefon durumu ve kimliği",
+      "aciklama": "Telefon numarası, operatör, arama durumu ve (eski sürümlerde) IMEI gibi cihaz kimliklerine erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Sistem",
+      "baslik": "Pil optimizasyonunu atlama",
+      "aciklama": "Sistemin onu uyutmasını engelleyerek sürekli arka planda çalışabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Sistem",
+      "baslik": "Açılışta başlama",
+      "aciklama": "Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ön plan servisi",
+      "aciklama": "Bildirimle sürekli çalışan servis başlatabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.WAKE_LOCK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Sistem",
+      "baslik": "Uykuyu engelleme",
+      "aciklama": "Ekran kapalıyken işlemciyi uyanık tutabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    }
+  ],
+  "izleyiciler": [],
+  "sirlar": [],
+  "ag": {
+    "url": [
+      "http://casus-ornek.duckdns.org/gate.php",
+      "http://protocol-a.thetruthspy.com/api/upload",
+      "https://api.telegram.org/bot"
+    ],
+    "url_sayisi": 3,
+    "acik_url": [
+      "http://casus-ornek.duckdns.org/gate.php",
+      "http://protocol-a.thetruthspy.com/api/upload"
+    ],
+    "ip": [],
+    "eposta": [],
+    "alan_adlari": [
+      "api.telegram.org",
+      "casus-ornek.duckdns.org",
+      "protocol-a.thetruthspy.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1"
+    ],
+    "v1_dosyalari": [
+      "META-INF/CERT.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "CN=Android Debug, O=Android, C=US",
+        "yayinci": "CN=Android Debug, O=Android, C=US",
+        "sahip_cn": "Android Debug",
+        "yayinci_cn": "Android Debug",
+        "seri_no": "0x1d34391400ca5f49",
+        "surum": 3,
+        "imza_algoritmasi": "SHA256withRSA",
+        "anahtar": "RSA 1024 bit",
+        "gecerlilik_baslangic": "2020-01-01T00:00:00Z",
+        "gecerlilik_bitis": "2044-12-25T00:00:00Z",
+        "sha256": "d48d8e747d8f1ccdd2c475beb27d41371a53b1a4a765bd2aa0541ac28f69e9de",
+        "sha1": "7e17189a2092a0e04694a64001b451293b1813bb",
+        "md5": "e4a5abaa56c10e7f6d693bd31248ed3b",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/f84df258281eac9d4cbb5782fab62f0169925c4ea4899f3e159d7deb5e6a1b63"
+  },
+  "bilesenler": {
+    "toplam": 8,
+    "tur_sayilari": {
+      "activity": 1,
+      "activity-alias": 0,
+      "service": 2,
+      "receiver": 4,
+      "provider": 1
+    },
+    "disa_acik_korumasiz": {
+      "receiver": [
+        "com.systemservice.Acilis",
+        "com.systemservice.SmsAlici",
+        "com.systemservice.Arama"
+      ],
+      "provider": [
+        "com.systemservice.Veri"
+      ]
+    },
+    "baslatici_var": false
+  },
+  "uyarilar": []
+}

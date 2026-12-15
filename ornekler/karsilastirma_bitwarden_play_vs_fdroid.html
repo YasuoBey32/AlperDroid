@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlperDroid karşılaştırma · bitwarden.apk ↔ bitwarden-fdroid.apk</title><style>
+:root{--bg:#0b0f0c;--kart:#111814;--kart2:#16201a;--cizgi:#1f2d24;--yazi:#d7e5dc;--soluk:#7f9888;
+--yesil:#39ff88;--yesil2:#1fbf62;--kirmizi:#ff4d5e;--turuncu:#ff9f43;--sari:#ffd84d;--mavi:#5ab0ff;--gri:#8a9a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);
+font:15px/1.55 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--yesil)}.kap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+header{border:1px solid var(--cizgi);background:linear-gradient(135deg,#0f1a13,#0b0f0c);border-radius:14px;padding:22px 24px;
+position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(57,255,136,.035) 0 1px,transparent 1px 3px)}
+pre.afis{color:var(--yesil);margin:0 0 6px;font-size:11px;line-height:1.15;text-shadow:0 0 8px rgba(57,255,136,.45)}
+h1{margin:6px 0 2px;font-size:24px}h2{font-size:17px;color:var(--yesil);margin:34px 0 12px;letter-spacing:.5px}
+h2:before{content:"▍";color:var(--yesil2)}.soluk{color:var(--soluk)}.kucuk{font-size:12.5px}
+.izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.karar{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.karar.guvenli{background:rgba(57,255,136,.14);color:var(--yesil);border:1px solid var(--yesil2)}
+.karar.dikkat{background:rgba(255,216,77,.12);color:var(--sari);border:1px solid #b89a2c}
+.karar.tehlikeli{background:rgba(255,77,94,.15);color:var(--kirmizi);border:1px solid #b33544;
+box-shadow:0 0 18px rgba(255,77,94,.25)}
+.puan{display:flex;align-items:center;gap:16px}.puan svg{flex:none}.puan .harf{font-size:30px;font-weight:800}
+.sayac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.etk{padding:3px 10px;border-radius:20px;font-size:12.5px;
+font-weight:700;border:1px solid transparent;cursor:pointer;user-select:none}
+.etk.krt{background:#ff4d5e;color:#fff}.etk.yks{background:rgba(255,77,94,.16);color:#ff7a87;border-color:#7a2a33}
+.etk.ort{background:rgba(255,159,67,.14);color:var(--turuncu);border-color:#6d4a22}
+.etk.dsk{background:rgba(90,176,255,.12);color:var(--mavi);border-color:#24496b}
+.etk.blg{background:rgba(138,154,144,.12);color:var(--gri);border-color:#3a463f}.etk.kapali{opacity:.3}
+.bulgu{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--gri);border-radius:10px;
+padding:12px 16px;margin:10px 0}.bulgu.krt{border-left-color:#ff4d5e;background:#1a1113}.bulgu.yks{border-left-color:#ff7a87}
+.bulgu.ort{border-left-color:var(--turuncu)}.bulgu.dsk{border-left-color:var(--mavi)}
+.bulgu h3{margin:0 0 4px;font-size:15px}.bulgu p{margin:6px 0}.oneri{color:var(--yesil)}.oneri:before{content:"➜ "}
+.kanit{margin:6px 0 0;padding:8px 10px;background:#0a0e0b;border-radius:6px;color:var(--soluk);font-size:12.5px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cizgi);
+vertical-align:top}th{color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+td.risk{font-weight:800;text-align:center;width:48px}.r-y{color:var(--kirmizi)}.r-o{color:var(--turuncu)}.r-d{color:var(--mavi)}.r-g{color:var(--gri)}
+.kaydir{max-height:520px;overflow:auto;border:1px solid var(--cizgi);border-radius:10px}
+code,.mono{font-family:inherit;color:#b8f5cf;word-break:break-all}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--yesil)}pre.xml{max-height:560px;overflow:auto;font-size:12px;color:#a9c7b4}
+.rozet{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:6px;background:var(--kart2);
+border:1px solid var(--cizgi);font-size:12.5px}.arti{color:var(--kirmizi)}.eksi{color:var(--yesil)}
+footer{margin-top:40px;color:var(--soluk);font-size:12.5px;text-align:center}
+@media print{body{background:#fff;color:#000}.kart,.bulgu{break-inside:avoid}}
+</style></head><body><div class="kap"><header><pre class="afis">    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | &#x27;_ \ / _ \ &#x27;__| | | | &#x27;__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|</pre><div class="soluk">APK karşılaştırma raporu</div><h1>Bitwarden ↔ Bitwarden</h1><div class="mono">[1] bitwarden.apk · 0656d28820c101f5b2fbce56623a42eda8237ba3c06d5011f59226fedc69b48e<br>[2] bitwarden-fdroid.apk · d48b2ac731fa540de33a87e2949951985644cde3f49feb66c64e8886861a859a</div></header><h2>ÖZET</h2><div class="kart"><p class="">• Aynı paket (com.x8bit.bitwarden): 2026.12.0 → 2026.12.0</p><p class="arti">• İMZALAR FARKLI (Unknown ↔ Bitwarden): biri diğerinin üzerine güncelleme olarak kurulamaz. Resmi olmayan bir kaynaktan geliyorsa yeniden paketlenmiş (repack) olabilir; bilinen bir dağıtıcıysa (ör. F-Droid kendi anahtarıyla imzalar) normaldir.</p><p class="">• İzleyici farkı: +0 / -1 (1 → 0).</p><p class="">• İzin farkı: +0 / -2.</p><p class="">• Gizlilik puanı +1 (83 → 84).</p><p class="">• Güvenlik puanı +2 (77 → 79).</p></div><h2>PUANLAR</h2><div class="izgara"><div class="kart"><div class="soluk">Gizlilik</div><div style="font-size:26px;font-weight:800">83 BB → 84 BB</div><div class="eksi">+1</div></div><div class="kart"><div class="soluk">Güvenlik</div><div style="font-size:26px;font-weight:800">77 CB → 79 CB</div><div class="eksi">+2</div></div><div class="kart"><div class="soluk">[1] karar</div><div class="karar dikkat">DİKKAT</div></div><div class="kart"><div class="soluk">[2] karar</div><div class="karar dikkat">DİKKAT</div></div></div><h2>İMZA</h2><div class="izgara"><div class="kart"><div class="soluk">[1] v2</div><div><b>C=US, ST=Florida, L=Jacksonville, O=8bit Solutions LLC, OU=Engineering, CN=Unknown</b><br><code>24e06c04c208048f19f1c993b4dda4430ea8b06db8375ea0e37b834696b9ac3a</code></div></div><div class="kart"><div class="soluk">[2] v2</div><div><b>O=Bitwarden, OU=IT, CN=Bitwarden</b><br><code>de6ec91431557995297bf3e65bc80349bc603a04708160618c86bc9994171c90</code></div></div></div><h2>SAYILAR</h2><div class="kart"><table><tr><th>Ölçü</th><th>[1]</th><th>[2]</th><th>Fark</th></tr><tr><td>Boyut (bayt)</td><td>147087500</td><td>100464191</td><td class="eksi">-46623309</td></tr><tr><td>İzin</td><td>16</td><td>14</td><td class="eksi">-2</td></tr><tr><td>Bileşen</td><td>43</td><td>25</td><td class="eksi">-18</td></tr><tr><td>DEX dosyası</td><td>2</td><td>2</td><td class="">+0</td></tr><tr><td>Sınıf</td><td>22184</td><td>18825</td><td class="eksi">-3359</td></tr><tr><td>Dize</td><td>78878</td><td>59060</td><td class="eksi">-19818</td></tr><tr><td>Yerel kütüphane</td><td>7</td><td>5</td><td class="eksi">-2</td></tr><tr><td>Dosya</td><td>697</td><td>620</td><td class="eksi">-77</td></tr><tr><td>Hedef SDK</td><td>37</td><td>37</td><td class="">+0</td></tr><tr><td>Min SDK</td><td>29</td><td>29</td><td class="">+0</td></tr></table></div><h2>İZİNLER (+0 / -2)</h2><div class="kart"><div class="eksi">- com.android.vending.BILLING</div><div class="eksi">- com.google.android.c2dm.permission.RECEIVE</div></div><h2>İZLEYİCİLER (+0 / -1)</h2><div class="kart"><div class="eksi">- Google CrashLytics</div></div><h2>BULGU FARKI</h2><div class="soluk">Yalnız [2]'de (0)</div><div class="soluk">Yalnız [1]'de (6)</div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> 1 izleyici SDK tespit edildi (0 reklam)</h3><p>Uygulamaya gömülü üçüncü taraf izleme kütüphaneleri, ne yaptığını, cihaz kimliklerini ve bazen konumunu bu şirketlerin sunucularına gönderir.</p></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Gömülü sır: Google API anahtarı (1)</h3><p>Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.</p></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Hata ayıklayıcı tespiti</h3><p>Hata ayıklayıcı bağlı mı diye kontrol ediyor (analiz karşıtı).</p></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Firebase Realtime Database adresi</h3><p>Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa (&#x27;.read&#x27;: true) tüm kullanıcı verisi herkese açık olabilir.</p></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Root tespiti yapıyor</h3><p>Uygulama cihazın root&#x27;lu olup olmadığını kontrol ediyor. Bankacılık uygulamalarında koruma amaçlı normaldir; zararlılar ise root&#x27;lu cihazlarda yetki yükseltmek veya analizden kaçmak için kullanır.</p></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> İzleyici: Google CrashLytics</h3><p>Kategori: Çökme raporlama. Uygulama kullanımını ölçer.</p></div><h2>ALAN ADLARI (+0 / -5)</h2><div class="kart"><div class="eksi">- bitwarden-c2b35.firebaseio.com</div><div class="eksi">- fcmregistrations.googleapis.com</div><div class="eksi">- firebase-settings.crashlytics.com</div><div class="eksi">- firebase.google.com</div><div class="eksi">- firebaseinstallations.googleapis.com</div></div><footer>AlperDroid v1.0.0 · Eren Yılmaz (@YasuoBey32) · <a href="https://github.com/YasuoBey32/AlperDroid">github.com/YasuoBey32/AlperDroid</a><br>Statik analiz sonuçları bir göstergedir; kesin hüküm değildir. Yalnızca savunma ve eğitim amaçlıdır.</footer></div><script>
+document.querySelectorAll('.etk[data-s]').forEach(function(e){e.addEventListener('click',function(){
+e.classList.toggle('kapali');var s=e.dataset.s,k=e.classList.contains('kapali');
+document.querySelectorAll('.bulgu.'+s).forEach(function(b){b.style.display=k?'none':''});});});
+var ara=document.getElementById('ara');if(ara){ara.addEventListener('input',function(){var q=ara.value.toLowerCase();
+document.querySelectorAll('.bulgu').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'});});}
+</script></body></html>

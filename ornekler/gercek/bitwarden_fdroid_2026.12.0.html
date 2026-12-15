@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlperDroid · Bitwarden</title><style>
+:root{--bg:#0b0f0c;--kart:#111814;--kart2:#16201a;--cizgi:#1f2d24;--yazi:#d7e5dc;--soluk:#7f9888;
+--yesil:#39ff88;--yesil2:#1fbf62;--kirmizi:#ff4d5e;--turuncu:#ff9f43;--sari:#ffd84d;--mavi:#5ab0ff;--gri:#8a9a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);
+font:15px/1.55 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--yesil)}.kap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+header{border:1px solid var(--cizgi);background:linear-gradient(135deg,#0f1a13,#0b0f0c);border-radius:14px;padding:22px 24px;
+position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(57,255,136,.035) 0 1px,transparent 1px 3px)}
+pre.afis{color:var(--yesil);margin:0 0 6px;font-size:11px;line-height:1.15;text-shadow:0 0 8px rgba(57,255,136,.45)}
+h1{margin:6px 0 2px;font-size:24px}h2{font-size:17px;color:var(--yesil);margin:34px 0 12px;letter-spacing:.5px}
+h2:before{content:"▍";color:var(--yesil2)}.soluk{color:var(--soluk)}.kucuk{font-size:12.5px}
+.izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.karar{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.karar.guvenli{background:rgba(57,255,136,.14);color:var(--yesil);border:1px solid var(--yesil2)}
+.karar.dikkat{background:rgba(255,216,77,.12);color:var(--sari);border:1px solid #b89a2c}
+.karar.tehlikeli{background:rgba(255,77,94,.15);color:var(--kirmizi);border:1px solid #b33544;
+box-shadow:0 0 18px rgba(255,77,94,.25)}
+.puan{display:flex;align-items:center;gap:16px}.puan svg{flex:none}.puan .harf{font-size:30px;font-weight:800}
+.sayac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.etk{padding:3px 10px;border-radius:20px;font-size:12.5px;
+font-weight:700;border:1px solid transparent;cursor:pointer;user-select:none}
+.etk.krt{background:#ff4d5e;color:#fff}.etk.yks{background:rgba(255,77,94,.16);color:#ff7a87;border-color:#7a2a33}
+.etk.ort{background:rgba(255,159,67,.14);color:var(--turuncu);border-color:#6d4a22}
+.etk.dsk{background:rgba(90,176,255,.12);color:var(--mavi);border-color:#24496b}
+.etk.blg{background:rgba(138,154,144,.12);color:var(--gri);border-color:#3a463f}.etk.kapali{opacity:.3}
+.bulgu{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--gri);border-radius:10px;
+padding:12px 16px;margin:10px 0}.bulgu.krt{border-left-color:#ff4d5e;background:#1a1113}.bulgu.yks{border-left-color:#ff7a87}
+.bulgu.ort{border-left-color:var(--turuncu)}.bulgu.dsk{border-left-color:var(--mavi)}
+.bulgu h3{margin:0 0 4px;font-size:15px}.bulgu p{margin:6px 0}.oneri{color:var(--yesil)}.oneri:before{content:"➜ "}
+.kanit{margin:6px 0 0;padding:8px 10px;background:#0a0e0b;border-radius:6px;color:var(--soluk);font-size:12.5px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cizgi);
+vertical-align:top}th{color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+td.risk{font-weight:800;text-align:center;width:48px}.r-y{color:var(--kirmizi)}.r-o{color:var(--turuncu)}.r-d{color:var(--mavi)}.r-g{color:var(--gri)}
+.kaydir{max-height:520px;overflow:auto;border:1px solid var(--cizgi);border-radius:10px}
+code,.mono{font-family:inherit;color:#b8f5cf;word-break:break-all}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--yesil)}pre.xml{max-height:560px;overflow:auto;font-size:12px;color:#a9c7b4}
+.rozet{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:6px;background:var(--kart2);
+border:1px solid var(--cizgi);font-size:12.5px}.arti{color:var(--kirmizi)}.eksi{color:var(--yesil)}
+footer{margin-top:40px;color:var(--soluk);font-size:12.5px;text-align:center}
+@media print{body{background:#fff;color:#000}.kart,.bulgu{break-inside:avoid}}
+</style></head><body><div class="kap"><header><pre class="afis">    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | &#x27;_ \ / _ \ &#x27;__| | | | &#x27;__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|</pre><div class="soluk">Android APK güvenlik &amp; gizlilik raporu</div><h1>Bitwarden</h1><div class="mono">com.x8bit.bitwarden · v2026.12.0 (kod 22118)</div><div class="karar dikkat">KARAR: DİKKAT</div> <span class="soluk">Erişilebilirlik servisi tanımlıyor</span></header><h2>KARNE</h2><div class="izgara"><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#39ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="179.4 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#39ff88" font-family="monospace">84</text></svg><div><div class="soluk">Gizlilik</div><div class="harf" style="color:#39ff88">BB</div><div class="soluk kucuk">/100</div></div></div><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#ffd84d" stroke-width="8" stroke-linecap="round" stroke-dasharray="168.8 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#ffd84d" font-family="monospace">79</text></svg><div><div class="soluk">Güvenlik</div><div class="harf" style="color:#ffd84d">CB</div><div class="soluk kucuk">/100</div></div></div><div class="kart"><div class="soluk">Bulgu dağılımı</div><div class="sayac"><span class="etk krt" data-s="krt">KRİTİK 0</span><span class="etk yks" data-s="yks">YÜKSEK 1</span><span class="etk ort" data-s="ort">ORTA 3</span><span class="etk dsk" data-s="dsk">DÜŞÜK 6</span><span class="etk blg" data-s="blg">BİLGİ 3</span></div><div class="soluk kucuk" style="margin-top:10px">Etiketlere tıklayarak filtreleyin.</div></div><div class="kart"><div class="soluk">Özet</div><div>14 izin · 0 izleyici<br>35 alan adı · 0 sır<br>25 bileşen · 18825 sınıf</div></div></div><h2>UYGULAMA</h2><div class="kart"><table><tr><th style="width:190px">Dosya</th><td class="mono">bitwarden-fdroid.apk</td></tr><tr><th style="width:190px">Boyut</th><td class="mono">100.464.191 bayt</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">d48b2ac731fa540de33a87e2949951985644cde3f49feb66c64e8886861a859a</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">e11bc07abcb249914193a9026ba08a936896e96c</td></tr><tr><th style="width:190px">MD5</th><td class="mono">45205e2734f4fb79423a890ce88a58ac</td></tr><tr><th style="width:190px">Min Android</th><td class="mono">Android 10 (API 29)</td></tr><tr><th style="width:190px">Hedef Android</th><td class="mono">Android 17 (API 37)</td></tr><tr><th style="width:190px">Uygulama sınıfı</th><td class="mono">com.x8bit.bitwarden.BitwardenApplication</td></tr><tr><th style="width:190px">İmza şemaları</th><td class="mono">v2</td></tr><tr><th style="width:190px">Yerel mimariler</th><td class="mono">arm64-v8a, armeabi, armeabi-v7a, mips, mips64, x86, x86_64</td></tr><tr><th style="width:190px">Çerçeveler</th><td class="mono">—</td></tr><tr><th style="width:190px">Yetenekler</th><td class="mono">acilista_baslama, erisilebilirlik, internet, otomatik_doldurma</td></tr><tr><th style="width:190px">VirusTotal</th><td class="mono"><a href="https://www.virustotal.com/gui/file/d48b2ac731fa540de33a87e2949951985644cde3f49feb66c64e8886861a859a">hash ile ara</a></td></tr></table></div><h2>BULGULAR (13)</h2><input id="ara" placeholder="Bulgularda ara…" style="width:100%;padding:9px 12px;background:#0a0e0b;border:1px solid #1f2d24;border-radius:8px;color:#d7e5dc;font:inherit"><div class="bulgu yks"><h3><span class="etk yks">YÜKSEK</span> Erişilebilirlik servisi tanımlıyor</h3><p>Uygulama bir erişilebilirlik servisi içeriyor. Etkinleştirilirse ekrandaki her şeyi okuyabilir, sizin yerinize dokunabilir ve kendine izin verebilir. Android&#x27;in en güçlü ve en çok kötüye kullanılan yetkisidir.</p><p class="oneri">Erişilebilirlik iznini YALNIZCA gerçekten engelli erişimi aracı olan, güvendiğiniz uygulamalara verin. Ayarlar &gt; Erişilebilirlik &gt; İndirilen uygulamalar&#x27;dan kapatın.</p><div class="kanit">com.x8bit.bitwarden.Accessibility.AccessibilityService</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Kullanıcının yüklediği sertifikalara güveniliyor</h3><p>Uygulama, kullanıcı tarafından yüklenen kök sertifikalara güveniyor; cihaza sahte sertifika yükletilirse (ör. kurumsal/kötü niyetli profil) HTTPS trafiği okunabilir.</p><p class="oneri">Geliştiriciyseniz &lt;certificates src=&quot;user&quot;/&gt; satırını yalnızca debug-overrides içinde kullanın.</p><div class="kanit">&lt;certificates src=&quot;user&quot;/&gt;</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Erişilebilirlik ile otomatik eylem/dokunma</h3><p>Erişilebilirlik ile başka uygulamaların düğmelerine tıklıyor/metin yazıyor.</p><p class="oneri">Erişilebilirlik iznini bu uygulamaya vermeyin.</p><div class="kanit">Landroid/view/accessibility/AccessibilityNodeInfo;.performAction</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Otomatik doldurma servisi tanımlıyor</h3><p>Parola yöneticisi gibi formlara erişir; güvenilmeyen bir uygulamada şifreleriniz risk altındadır.</p><p class="oneri">Klavye/otomatik doldurma uygulamalarını yalnızca güvenilir geliştiricilerden seçin.</p><div class="kanit">com.x8bit.bitwarden.Autofill.AutofillService</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Bazı alan adları için şifresiz trafik serbest</h3><p>Ağ güvenlik yapılandırması belirli alan adlarına HTTP izni veriyor.</p><p class="oneri">Bu alan adlarının HTTPS&#x27;e taşınması önerilir.</p><div class="kanit">c.lencr.org
+c.pki.goog
+crls.certainly.com
+o.pki.goog
+ocsp.sectigo.com</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Şifresiz HTTP adresleri (2)</h3><p>Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.</p><p class="oneri">Geliştiriciyseniz tüm uç noktaları HTTPS&#x27;e taşıyın.</p><div class="kanit">http://bitwarden.com/help/fingerprint-phrase
+http://domain.com</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kabuk komutu çalıştırma</h3><p>Kabuk (shell) komutu çalıştırıyor.</p><div class="kanit">Ljava/lang/Runtime;.exec</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Bileşen/simge açıp kapatma</h3><p>Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.</p><div class="kanit">Landroid/content/pm/PackageManager;.setComponentEnabledSetting</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Panoyu okuma</h3><p>Panoyu (kopyaladığın metni) okuyor.</p><div class="kanit">Landroid/content/ClipboardManager;.getPrimaryClip</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kamera izni</h3><p>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</p><p class="oneri">Kamerayı &#x27;Her seferinde sor&#x27; olarak ayarlayın.</p><div class="kanit">android.permission.CAMERA</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Finans uygulaması adları geçiyor (1)</h3><p>Kodda birkaç banka/finans uygulamasının paket adı var (paylaşım, yönlendirme veya uyumluluk için olabilir).</p><div class="kanit">Binance (com.binance.dev)</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Dışa açık etkinlik (2)</h3><p>Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.</p><p class="oneri">Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.</p><div class="kanit">.AutofillCallbackActivity
+.AuthCallbackActivity</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Telefon açılınca otomatik başlıyor</h3><p>Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.</p><div class="kanit">androidx.work.impl.background.systemalarm.RescheduleReceiver</div></div><h2>İZİNLER (14)</h2><div class="kaydir"><table><tr><th>Risk</th><th>İzin</th><th>Koruma</th><th>Kategori</th><th>Açıklama</th></tr><tr><td class="risk r-o">7</td><td><b>Kamera</b><br><code>android.permission.CAMERA</code></td><td>Tehlikeli (sorulur)</td><td>Kamera</td><td>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</td></tr><tr><td class="risk r-d">4</td><td><b>READ_USER_DICTIONARY</b><br><code>android.permission.READ_USER_DICTIONARY</code></td><td>Sistem</td><td>Sistem</td><td>Veritabanında olmayan Android sistem izni.</td></tr><tr><td class="risk r-d">3</td><td><b>Yerel ağ erişimi</b><br><code>android.permission.ACCESS_LOCAL_NETWORK</code></td><td>Tehlikeli (sorulur)</td><td>Ağ</td><td>Ev/ofis ağındaki diğer cihazlara bağlanabilir.</td></tr><tr><td class="risk r-d">3</td><td><b>Açılışta başlama</b><br><code>android.permission.RECEIVE_BOOT_COMPLETED</code></td><td>Normal</td><td>Sistem</td><td>Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.</td></tr><tr><td class="risk r-g">2</td><td><b>Ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE</code></td><td>Normal</td><td>Sistem</td><td>Bildirimle sürekli çalışan servis başlatabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>NFC</b><br><code>android.permission.NFC</code></td><td>Normal</td><td>Cihaz</td><td>NFC ile temassız iletişim kurar.</td></tr><tr><td class="risk r-g">1</td><td><b>İnternet erişimi</b><br><code>android.permission.INTERNET</code></td><td>Normal</td><td>Ağ</td><td>İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.</td></tr><tr><td class="risk r-g">1</td><td><b>Bildirim gösterme</b><br><code>android.permission.POST_NOTIFICATIONS</code></td><td>Tehlikeli (sorulur)</td><td>Bildirim</td><td>Bildirim gönderebilir (Android 13+ sorulur).</td></tr><tr><td class="risk r-g">1</td><td><b>Biyometrik doğrulama</b><br><code>android.permission.USE_BIOMETRIC</code></td><td>Normal</td><td>Kimlik</td><td>Parmak izi/yüz ile doğrulama ister (veriyi görmez).</td></tr><tr><td class="risk r-g">1</td><td><b>Parmak izi (eski)</b><br><code>android.permission.USE_FINGERPRINT</code></td><td>Normal</td><td>Kimlik</td><td>Parmak izi ile doğrulama ister.</td></tr><tr><td class="risk r-g">1</td><td><b>Uykuyu engelleme</b><br><code>android.permission.WAKE_LOCK</code></td><td>Normal</td><td>Sistem</td><td>Ekran kapalıyken işlemciyi uyanık tutabilir.</td></tr><tr><td class="risk r-g">1</td><td><b>HEADSET_CAMERA</b><br><code>horizons.permission.HEADSET_CAMERA</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">0</td><td><b>Ağ durumunu görme</b><br><code>android.permission.ACCESS_NETWORK_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlantı olup olmadığını görür.</td></tr><tr><td class="risk r-g">0</td><td><b>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</b><br><code>com.x8bit.bitwarden.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>İmza/Bağlama</td><td>Diğer</td><td>Uygulamanın kendi iç izni (zararsız).</td></tr></table></div><h2>İZLEYİCİLER (0)</h2><div class="kart eksi">✔ Bilinen izleyici SDK bulunmadı (Exodus yöntemi).</div><h2>AĞ</h2><div class="izgara"><div class="kart"><div class="soluk">Alan adları (35)</div><span class="rozet">api.bitwarden-gov.com</span><span class="rozet">api.bitwarden.com</span><span class="rozet">api.bitwarden.eu</span><span class="rozet">api.pwnedpasswords.com</span><span class="rozet">app.addy.io</span><span class="rozet">app.simplelogin.io</span><span class="rozet">bitwarden.com</span><span class="rozet">bitwarden.company.com</span><span class="rozet">digitalassetlinks.googleapis.com</span><span class="rozet">domain.com</span><span class="rozet">events.bitwarden-gov.com</span><span class="rozet">events.bitwarden.com</span><span class="rozet">events.bitwarden.eu</span><span class="rozet">goo.gle</span><span class="rozet">gw.dev.bitwarden.pw</span><span class="rozet">gw.stg.bitwarden.pw</span><span class="rozet">icons.bitwarden-gov.com</span><span class="rozet">icons.bitwarden.eu</span><span class="rozet">icons.bitwarden.net</span><span class="rozet">identity.bitwarden-gov.com</span><span class="rozet">identity.bitwarden.com</span><span class="rozet">identity.bitwarden.eu</span><span class="rozet">notifications.bitwarden.com</span><span class="rozet">notifications.bitwarden.eu</span><span class="rozet">play.google.com</span><span class="rozet">qa-team.sh.bitwarden.pw</span><span class="rozet">send.bitwarden-gov.com</span><span class="rozet">send.bitwarden.com</span><span class="rozet">vault.bitwarden-gov.com</span><span class="rozet">vault.bitwarden.com</span><span class="rozet">vault.bitwarden.eu</span><span class="rozet">vault.fedramp.usdev.bitwarden.pw</span><span class="rozet">vault.qa.bitwarden.pw</span><span class="rozet">vault.usdev.bitwarden.pw</span><span class="rozet">youtrack.jetbrains.com</span></div><div class="kart"><div class="soluk">Şifresiz HTTP adresleri (2)</div><code>http://bitwarden.com/help/fingerprint-phrase</code><br><code>http://domain.com</code></div></div><div class="kart"><div class="soluk">IP adresleri / e-postalar</div> <span class="rozet">co***@gmail.com</span></div><h2>İMZA &amp; SERTİFİKA</h2><div class="kart"><table><tr><th style="width:190px">Sahip</th><td class="mono">O=Bitwarden, OU=IT, CN=Bitwarden</td></tr><tr><th style="width:190px">Yayıncı</th><td class="mono">O=Bitwarden, OU=IT, CN=Bitwarden</td></tr><tr><th style="width:190px">Algoritma</th><td class="mono">SHA256withRSA</td></tr><tr><th style="width:190px">Anahtar</th><td class="mono">RSA 2048 bit</td></tr><tr><th style="width:190px">Geçerlilik</th><td class="mono">2020-06-02T14:08:56Z → 2045-05-27T14:08:56Z</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">de6ec91431557995297bf3e65bc80349bc603a04708160618c86bc9994171c90</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">6e8701765efcf3e53a5ba136c5147f43b91e28c2</td></tr><tr><th style="width:190px">Seri no</th><td class="mono">0x1f692c12</td></tr><tr><th style="width:190px">Öz-imzalı</th><td class="mono">evet</td></tr></table></div><h2>BİLEŞENLER (25)</h2><div class="kart"><span class="rozet">activity: 5</span><span class="rozet">activity-alias: 0</span><span class="rozet">service: 13</span><span class="rozet">receiver: 4</span><span class="rozet">provider: 3</span><div class="soluk" style="margin-top:10px">Dışa açık ve izinle korunmayan:</div><div><b>activity</b>: <code>com.x8bit.bitwarden.AutofillCallbackActivity</code> <code>com.x8bit.bitwarden.AuthCallbackActivity</code></div></div><details><summary>Çözülmüş AndroidManifest.xml (217 satır)</summary><pre class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest android:versionCode=&quot;22118&quot; android:versionName=&quot;2026.12.0&quot; android:compileSdkVersion=&quot;37&quot; android:compileSdkVersionCodename=&quot;17&quot; package=&quot;com.x8bit.bitwarden&quot; platformBuildVersionCode=&quot;37&quot; platformBuildVersionName=&quot;17&quot; xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+  &lt;uses-sdk android:minSdkVersion=&quot;29&quot; android:targetSdkVersion=&quot;37&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.nfc&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_LOCAL_NETWORK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.USE_BIOMETRIC&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.NFC&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot;/&gt;
+  &lt;uses-permission android:name=&quot;horizons.permission.HEADSET_CAMERA&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_USER_DICTIONARY&quot;/&gt;
+  &lt;permission android:label=&quot;Bitwarden Bridge&quot; android:name=&quot;com.x8bit.bitwarden.permission.AUTHENTICATOR_BRIDGE_SERVICE&quot; android:protectionLevel=&quot;0x08000002&quot; android:knownCerts=&quot;@0x7f030007&quot;/&gt;
+  &lt;queries&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.media.action.IMAGE_CAPTURE&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+      &lt;category android:name=&quot;android.intent.category.HOME&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+      &lt;data android:scheme=&quot;http&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;package android:name=&quot;com.chrome.beta&quot;/&gt;
+    &lt;package android:name=&quot;com.android.chrome&quot;/&gt;
+    &lt;package android:name=&quot;com.brave.browser&quot;/&gt;
+  &lt;/queries&gt;
+  &lt;uses-permission android:name=&quot;android.permission.USE_FINGERPRINT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+  &lt;permission android:name=&quot;com.x8bit.bitwarden.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot; android:protectionLevel=&quot;0x00000002&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.x8bit.bitwarden.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot;/&gt;
+  &lt;application android:theme=&quot;@0x7f1100ae&quot; android:label=&quot;@0x7f10007f&quot; android:icon=&quot;@0x7f0e0001&quot; android:name=&quot;com.x8bit.bitwarden.BitwardenApplication&quot; android:allowBackup=&quot;false&quot; android:supportsRtl=&quot;true&quot; android:extractNativeLibs=&quot;false&quot; android:fullBackupContent=&quot;@0x7f130004&quot; android:networkSecurityConfig=&quot;@0x7f130008&quot; android:roundIcon=&quot;@0x7f0e0002&quot; android:appComponentFactory=&quot;com.x8bit.bitwarden.BitwardenAppComponentFactory&quot; android:dataExtractionRules=&quot;@0x7f130005&quot; android:localeConfig=&quot;@0x7f130000&quot; android:intentMatchingFlags=&quot;0x00000002&quot;&gt;
+    &lt;activity android:theme=&quot;@0x7f1100ae&quot; android:name=&quot;com.x8bit.bitwarden.MainActivity&quot; android:exported=&quot;true&quot; android:launchMode=&quot;@0x7f0b0006&quot; android:configChanges=&quot;0x00000200&quot; android:windowSoftInputMode=&quot;0x00000010&quot;&gt;
+      &lt;meta-data android:name=&quot;android.app.shortcuts&quot; android:resource=&quot;@0x7f13000a&quot;/&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;application/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;image/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;video/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;text/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot;/&gt;
+        &lt;data android:host=&quot;*.bitwarden.com&quot;/&gt;
+        &lt;data android:host=&quot;*.bitwarden.eu&quot;/&gt;
+        &lt;data android:host=&quot;*.bitwarden.pw&quot;/&gt;
+        &lt;data android:host=&quot;*.bitwarden-gov.com&quot;/&gt;
+        &lt;data android:pathPattern=&quot;/redirect-connector.*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;otpauth&quot;/&gt;
+        &lt;data android:host=&quot;totp&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:scheme=&quot;bitwarden&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;androidx.identitycredentials.action.IMPORT_CREDENTIALS&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;application/octet-stream&quot; android:scheme=&quot;content&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;com.x8bit.bitwarden.CredentialProviderActivity&quot; android:exported=&quot;false&quot; android:launchMode=&quot;1&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.x8bit.bitwarden.credentials.ACTION_CREATE_PASSKEY&quot;/&gt;
+        &lt;action android:name=&quot;com.x8bit.bitwarden.credentials.ACTION_GET_PASSKEY&quot;/&gt;
+        &lt;action android:name=&quot;com.x8bit.bitwarden.credentials.ACTION_CREATE_PASSWORD&quot;/&gt;
+        &lt;action android:name=&quot;com.x8bit.bitwarden.credentials.ACTION_GET_PASSWORD&quot;/&gt;
+        &lt;action android:name=&quot;com.x8bit.bitwarden.credentials.ACTION_UNLOCK_ACCOUNT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:theme=&quot;@0x01030055&quot; android:name=&quot;com.x8bit.bitwarden.AccessibilityActivity&quot; android:exported=&quot;false&quot; android:launchMode=&quot;1&quot; android:noHistory=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f110005&quot; android:name=&quot;com.x8bit.bitwarden.AutofillCallbackActivity&quot; android:exported=&quot;true&quot; android:launchMode=&quot;1&quot; android:noHistory=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x01030055&quot; android:name=&quot;com.x8bit.bitwarden.AuthCallbackActivity&quot; android:exported=&quot;true&quot; android:launchMode=&quot;1&quot; android:noHistory=&quot;true&quot;&gt;
+      &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot;/&gt;
+        &lt;data android:host=&quot;bitwarden.com&quot;/&gt;
+        &lt;data android:host=&quot;bitwarden.eu&quot;/&gt;
+        &lt;data android:host=&quot;bitwarden.pw&quot;/&gt;
+        &lt;data android:host=&quot;bitwarden-gov.com&quot;/&gt;
+        &lt;data android:pathPattern=&quot;/duo-callback&quot;/&gt;
+        &lt;data android:pathPattern=&quot;/sso-callback&quot;/&gt;
+        &lt;data android:pathPattern=&quot;/webauthn-callback&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;bitwarden&quot; android:host=&quot;duo-callback&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;bitwarden&quot; android:host=&quot;sso-callback&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;bitwarden&quot; android:host=&quot;webauthn-callback&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;bitwarden&quot; android:host=&quot;sso-cookie-vendor&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;provider android:name=&quot;androidx.core.content.FileProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;com.x8bit.bitwarden.fileprovider&quot; android:grantUriPermissions=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;android.support.FILE_PROVIDER_PATHS&quot; android:resource=&quot;@0x7f130006&quot;/&gt;
+    &lt;/provider&gt;
+    &lt;service android:label=&quot;@0x7f10007f&quot; android:name=&quot;com.x8bit.bitwarden.Autofill.AutofillService&quot; android:permission=&quot;android.permission.BIND_AUTOFILL_SERVICE&quot; android:exported=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;android.autofill&quot; android:resource=&quot;@0x7f130003&quot;/&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.autofill.AutofillService&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;service android:label=&quot;@0x7f10007f&quot; android:name=&quot;com.x8bit.bitwarden.Accessibility.AccessibilityService&quot; android:permission=&quot;android.permission.BIND_ACCESSIBILITY_SERVICE&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.accessibilityservice.AccessibilityService&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.accessibilityservice&quot; android:resource=&quot;@0x7f130001&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:label=&quot;@0x7f1000c9&quot; android:name=&quot;com.x8bit.bitwarden.Autofill.CredentialProviderService&quot; android:permission=&quot;android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.credentials.CredentialProviderService&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.credentials.provider&quot; android:resource=&quot;@0x7f130009&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;androidx.appcompat.app.AppLocalesMetadataHolderService&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;autoStoreLocales&quot; android:value=&quot;true&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:label=&quot;@0x7f1000b4&quot; android:icon=&quot;@0x7f0800ac&quot; android:name=&quot;com.x8bit.bitwarden.AutofillTileService&quot; android:permission=&quot;android.permission.BIND_QUICK_SETTINGS_TILE&quot; android:exported=&quot;true&quot; android:intentMatchingFlags=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.quicksettings.action.QS_TILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;service android:label=&quot;@0x7f100422&quot; android:icon=&quot;@0x7f080099&quot; android:name=&quot;com.x8bit.bitwarden.GeneratorTileService&quot; android:permission=&quot;android.permission.BIND_QUICK_SETTINGS_TILE&quot; android:exported=&quot;true&quot; android:intentMatchingFlags=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.quicksettings.action.QS_TILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;service android:label=&quot;@0x7f10039e&quot; android:icon=&quot;@0x7f0800d9&quot; android:name=&quot;com.x8bit.bitwarden.MyVaultTileService&quot; android:permission=&quot;android.permission.BIND_QUICK_SETTINGS_TILE&quot; android:exported=&quot;true&quot; android:intentMatchingFlags=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.quicksettings.action.QS_TILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;meta-data android:name=&quot;android.content.APP_RESTRICTIONS&quot; android:resource=&quot;@0x7f130002&quot;/&gt;
+    &lt;service android:name=&quot;com.x8bit.bitwarden.data.platform.service.AuthenticatorBridgeService&quot; android:permission=&quot;com.x8bit.bitwarden.permission.AUTHENTICATOR_BRIDGE_SERVICE&quot; android:exported=&quot;true&quot;/&gt;
+    &lt;provider android:name=&quot;com.x8bit.bitwarden.data.platform.contentprovider.UncaughtErrorLoggingContentProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;com.x8bit.bitwarden&quot; android:initOrder=&quot;101&quot; android:grantUriPermissions=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;androidx.camera.core.impl.MetadataHolderService&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER&quot; android:value=&quot;androidx.camera.camera2.Camera2Config$DefaultProvider&quot;/&gt;
+    &lt;/service&gt;
+    &lt;provider android:name=&quot;androidx.startup.InitializationProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;com.x8bit.bitwarden.androidx-startup&quot;&gt;
+      &lt;meta-data android:name=&quot;androidx.work.WorkManagerInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;androidx.emoji2.text.EmojiCompatInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;androidx.lifecycle.ProcessLifecycleInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;okhttp3.internal.platform.PlatformInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;androidx.profileinstaller.ProfileInstallerInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+    &lt;/provider&gt;
+    &lt;service android:name=&quot;androidx.work.impl.background.systemjob.SystemJobService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:enabled=&quot;@0x7f050004&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;androidx.work.impl.foreground.SystemForegroundService&quot; android:enabled=&quot;@0x7f050003&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.background.systemalarm.RescheduleReceiver&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.diagnostics.DiagnosticsReceiver&quot; android:permission=&quot;android.permission.DUMP&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.work.diagnostics.REQUEST_DIAGNOSTICS&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;uses-library android:name=&quot;androidx.window.extensions&quot; android:required=&quot;false&quot;/&gt;
+    &lt;uses-library android:name=&quot;androidx.window.sidecar&quot; android:required=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;androidx.room3.MultiInstanceInvalidationService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;androidx.room.MultiInstanceInvalidationService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.profileinstaller.ProfileInstallReceiver&quot; android:permission=&quot;android.permission.DUMP&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.INSTALL_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SKIP_FILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SAVE_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.BENCHMARK_OPERATION&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+  &lt;/application&gt;
+&lt;/manifest&gt;
+</pre></details><details><summary>Ham JSON</summary><pre class="xml">{
+  &quot;puan&quot;: {
+    &quot;gizlilik&quot;: {
+      &quot;puan&quot;: 84,
+      &quot;harf&quot;: &quot;BB&quot;,
+      &quot;yorum&quot;: &quot;İyi. Birkaç noktaya dikkat.&quot;
+    },
+    &quot;guvenlik&quot;: {
+      &quot;puan&quot;: 79,
+      &quot;harf&quot;: &quot;CB&quot;,
+      &quot;yorum&quot;: &quot;Orta üstü. Bazı izinler/izleyiciler gözden geçirilmeli.&quot;
+    }
+  },
+  &quot;sayim&quot;: {
+    &quot;KRİTİK&quot;: 0,
+    &quot;YÜKSEK&quot;: 1,
+    &quot;ORTA&quot;: 3,
+    &quot;DÜŞÜK&quot;: 6,
+    &quot;BİLGİ&quot;: 3
+  },
+  &quot;karar&quot;: &quot;DİKKAT&quot;
+}</pre></details><div class="soluk kucuk" style="margin-top:20px">Analiz tarihi: 2026-12-15T14:37:35 · süre: 1.40 sn</div><footer>AlperDroid v1.0.0 · Eren Yılmaz (@YasuoBey32) · <a href="https://github.com/YasuoBey32/AlperDroid">github.com/YasuoBey32/AlperDroid</a><br>Statik analiz sonuçları bir göstergedir; kesin hüküm değildir. Yalnızca savunma ve eğitim amaçlıdır.</footer></div><script>
+document.querySelectorAll('.etk[data-s]').forEach(function(e){e.addEventListener('click',function(){
+e.classList.toggle('kapali');var s=e.dataset.s,k=e.classList.contains('kapali');
+document.querySelectorAll('.bulgu.'+s).forEach(function(b){b.style.display=k?'none':''});});});
+var ara=document.getElementById('ara');if(ara){ara.addEventListener('input',function(){var q=ara.value.toLowerCase();
+document.querySelectorAll('.bulgu').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'});});}
+</script></body></html>

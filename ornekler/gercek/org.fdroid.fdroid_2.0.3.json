@@ -1,0 +1,913 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "org.fdroid.fdroid.apk",
+  "tarih": "2026-12-15T14:37:39",
+  "sure_sn": 2.22,
+  "uygulama": {
+    "dosya_adi": "org.fdroid.fdroid.apk",
+    "boyut": 12774751,
+    "md5": "659ed77b4ec24a6c0ff0e248d8ccd873",
+    "sha1": "f451cb3973e5fda76741997ed6489aa990e9fbaa",
+    "sha256": "dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
+    "paket": "org.fdroid.fdroid",
+    "ad": "F-Droid",
+    "ad_tr": "F-Droid",
+    "surum_adi": "2.0.3",
+    "surum_kodu": 2000053,
+    "min_sdk": 24,
+    "min_android": "Android 7.0",
+    "hedef_sdk": 37,
+    "hedef_android": "Android 17",
+    "derleme_sdk": 37,
+    "uygulama_sinifi": "org.fdroid.App",
+    "izin_sayisi": 31,
+    "bilesen_sayisi": 36,
+    "dex_sayisi": 3,
+    "sinif_sayisi": 24530,
+    "dize_sayisi": 128809,
+    "yerel_mimariler": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "yerel_kutuphane_sayisi": 1,
+    "dil_sayisi": 50,
+    "dosya_sayisi": 973,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
+    "yetenekler": [
+      "acilista_baslama",
+      "internet",
+      "tum_paketler"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": true,
+      "sifresiz_trafik": true,
+      "sifresiz_alanlar": [
+        "onion"
+      ],
+      "kullanici_sertifikalarina_guven": true,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "GÜVENLİ",
+  "karar_nedeni": "Ciddi bir zararlı/casus göstergesi bulunmadı.",
+  "puan": {
+    "gizlilik": {
+      "puan": 83,
+      "harf": "BB",
+      "yorum": "İyi. Birkaç noktaya dikkat."
+    },
+    "guvenlik": {
+      "puan": 80,
+      "harf": "BB",
+      "yorum": "İyi. Birkaç noktaya dikkat."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 0,
+    "YÜKSEK": 0,
+    "ORTA": 4,
+    "DÜŞÜK": 15,
+    "BİLGİ": 3
+  },
+  "bulgular": [
+    {
+      "seviye": "ORTA",
+      "baslik": "Şifresiz (HTTP) trafiğe izin veriliyor",
+      "aciklama": "Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.",
+      "oneri": "Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.",
+      "kategori": "ag",
+      "kanit": [
+        "network_security_config: base-config cleartextTrafficPermitted=true"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:cleartext"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Kullanıcının yüklediği sertifikalara güveniliyor",
+      "aciklama": "Uygulama, kullanıcı tarafından yüklenen kök sertifikalara güveniyor; cihaza sahte sertifika yükletilirse (ör. kurumsal/kötü niyetli profil) HTTPS trafiği okunabilir.",
+      "oneri": "Geliştiriciyseniz <certificates src=\"user\"/> satırını yalnızca debug-overrides içinde kullanın.",
+      "kategori": "ag",
+      "kanit": [
+        "<certificates src=\"user\"/>"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "ag:userca"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Tüm dosyalara erişim izni",
+      "aciklama": "Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.MANAGE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.MANAGE_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)",
+      "aciklama": "İnternetten başka APK indirip kurdurabilir. 'Dropper' zararlılar masum görünür, asıl zararlıyı sonradan indirir.",
+      "oneri": "Uygulama bir mağaza/güncelleyici değilse 'Bilinmeyen uygulamaları yükle' iznini kapatın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "acilista_baslama",
+        "REQUEST_INSTALL_PACKAGES",
+        "internet"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:Uygulama kurma isteği + İntern"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (9)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://logback.qos.ch/codes.html",
+        "http://logback.qos.ch/codes.html#1andOnly1",
+        "http://logback.qos.ch/codes.html#appender_order",
+        "http://logback.qos.ch/codes.html#layoutInsteadOfEncoder",
+        "http://logback.qos.ch/codes.html#missingRightParenthesis",
+        "http://logback.qos.ch/codes.html#sat_missing_integer_token",
+        "http://logback.qos.ch/codes.html#tbr_fnp_not_set",
+        "http://logback.qos.ch/manual/",
+        "http://wifi-not-enabled"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kabuk komutu çalıştırma",
+      "aciklama": "Kabuk (shell) komutu çalıştırıyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Ljava/lang/Runtime;.exec"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:komut_calistirma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bileşen/simge açıp kapatma",
+      "aciklama": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:simge_gizleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kalıcı cihaz/SIM kimliklerini okuma",
+      "aciklama": "IMEI/cihaz kimliğini okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/TelephonyManager;.getDeviceId"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:cihaz_kimligi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Yüklü uygulamaları listeleme",
+      "aciklama": "Yüklü uygulamaları listeliyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.getInstalledPackages"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:uygulama_listeleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama kurulum oturumu başlatma",
+      "aciklama": "Başka bir uygulamanın kurulumunu başlatıyor (dropper davranışı olabilir).",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageInstaller;.createSession"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:uygulama_kurma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Hata ayıklayıcı tespiti",
+      "aciklama": "Hata ayıklayıcı bağlı mı diye kontrol ediyor (analiz karşıtı).",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/os/Debug;.isDebuggerConnected"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:analiz_karsiti"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Zayıf imza algoritması: SHA1withRSA",
+      "aciklama": "Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür.",
+      "oneri": "Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin.",
+      "kategori": "imza",
+      "kanit": [
+        "SHA1withRSA"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:zayif-alg"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kamera izni",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "oneri": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CAMERA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CAMERA"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama yükleme isteği izni",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "oneri": "Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Tüm uygulamaları listeleme izni",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.QUERY_ALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.QUERY_ALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamayı okuma izni",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamaya yazma izni",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.WRITE_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "1 izleyici SDK tespit edildi (0 reklam)",
+      "aciklama": "Uygulamaya gömülü üçüncü taraf izleme kütüphaneleri, ne yaptığını, cihaz kimliklerini ve bazen konumunu bu şirketlerin sunucularına gönderir.",
+      "oneri": "Ayarlar > Google > Reklamlar > 'Reklam kimliğini sil' yapın; mümkünse izleyicisiz alternatif (F-Droid) uygulamaları tercih edin. Özel DNS (ör. dns.adguard-dns.com) izleyicileri azaltır.",
+      "kategori": "izleyici_ozet",
+      "kanit": [
+        "ACRA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izleyici:ozet"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Dışa açık etkinlik (3)",
+      "aciklama": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.",
+      "oneri": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+      "kategori": "bilesen",
+      "kanit": [
+        "org.fdroid.ui.panic.PanicActivity",
+        "org.fdroid.ui.panic.PanicResponderActivity",
+        "org.fdroid.MainActivity"
+      ],
+      "etki": "yok",
+      "kimlik": "bilesen:activity"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "İzleyici: ACRA",
+      "aciklama": "Kategori: Çökme raporlama. Uygulama kullanımını ölçer.",
+      "oneri": "",
+      "kategori": "izleyici",
+      "kanit": [
+        "org.acra.ACRA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izleyici:ACRA"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Telefon açılınca otomatik başlıyor",
+      "aciklama": "Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.",
+      "oneri": "",
+      "kategori": "kalicilik",
+      "kanit": [
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver"
+      ],
+      "etki": "yok",
+      "kimlik": "kalicilik:boot"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.MANAGE_EXTERNAL_STORAGE",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Depolama",
+      "baslik": "Tüm dosyalara erişim",
+      "aciklama": "Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.CAMERA",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Kamera",
+      "baslik": "Kamera",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_INSTALL_PACKAGES",
+      "koruma": "ozel",
+      "risk": 7,
+      "kategori": "Kurulum",
+      "baslik": "Uygulama yükleme isteği",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.QUERY_ALL_PACKAGES",
+      "koruma": "normal",
+      "risk": 6,
+      "kategori": "Sistem",
+      "baslik": "Tüm uygulamaları listeleme",
+      "aciklama": "Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.READ_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamayı okuma",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamaya yazma",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.ACCESS_COARSE_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Konum",
+      "baslik": "Yaklaşık konum",
+      "aciklama": "Baz istasyonu/Wi-Fi ile semt düzeyinde konumunu öğrenebilir.",
+      "bilinen": true,
+      "azami_sdk": 30,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WRITE_SETTINGS",
+      "koruma": "ozel",
+      "risk": 5,
+      "kategori": "Sistem",
+      "baslik": "Sistem ayarlarını değiştirme",
+      "aciklama": "Parlaklık, zil sesi gibi sistem ayarlarını değiştirebilir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_SCAN",
+      "koruma": "tehlikeli",
+      "risk": 4,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth taraması",
+      "aciklama": "Yakındaki Bluetooth cihazlarını tarar (konum çıkarımı mümkün).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_DELETE_PACKAGES",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Kurulum",
+      "baslik": "Uygulama silme isteği",
+      "aciklama": "Başka uygulamaları kaldırma isteği başlatabilir (antivirüsü kaldırmaya çalışma).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.ACCESS_LOCAL_NETWORK",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Ağ",
+      "baslik": "Yerel ağ erişimi",
+      "aciklama": "Ev/ofis ağındaki diğer cihazlara bağlanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_ADVERTISE",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth yayını",
+      "aciklama": "Cihazını yakındaki cihazlara görünür yapar.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_CONNECT",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth bağlantısı",
+      "aciklama": "Eşleşmiş cihazlara bağlanır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Sistem",
+      "baslik": "Açılışta başlama",
+      "aciklama": "Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Kurulum",
+      "baslik": "Sessiz güncelleme",
+      "aciklama": "Kendi kurduğu uygulamaları sormadan güncelleyebilir (mağazalar).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_ADMIN",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth yönetimi",
+      "aciklama": "Bluetooth taraması ve eşleştirme yapabilir.",
+      "bilinen": true,
+      "azami_sdk": 30,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.CHANGE_NETWORK_STATE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Ağ",
+      "baslik": "Ağ ayarlarını değiştirme",
+      "aciklama": "Ağ bağlantı durumunu değiştirebilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi çoklu yayın",
+      "aciklama": "Yerel ağdaki cihazları keşfetmek için çoklu yayın paketlerini alabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.CHANGE_WIFI_STATE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi'yi değiştirme",
+      "aciklama": "Wi-Fi'yi açıp kapatabilir, ağlara bağlanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.ENFORCE_UPDATE_OWNERSHIP",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Kurulum",
+      "baslik": "Güncelleme sahipliği",
+      "aciklama": "Başka mağazanın uygulamayı güncellemesini engeller.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ön plan servisi",
+      "aciklama": "Bildirimle sürekli çalışan servis başlatabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Bluetooth",
+      "baslik": "Bağlı cihaz servisi",
+      "aciklama": "Bağlı cihazlar için ön plan servisi.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Veri eşitleme servisi",
+      "aciklama": "Arka planda veri eşitleme servisi çalıştırır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.ACCESS_WIFI_STATE",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi bilgisi",
+      "aciklama": "Bağlı olduğun Wi-Fi ağını görür (konum çıkarımı için kullanılabilir).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth",
+      "aciklama": "Eşleşmiş Bluetooth cihazlarıyla iletişim kurar.",
+      "bilinen": true,
+      "azami_sdk": 32,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.POST_NOTIFICATIONS",
+      "koruma": "tehlikeli",
+      "risk": 1,
+      "kategori": "Bildirim",
+      "baslik": "Bildirim gösterme",
+      "aciklama": "Bildirim gönderebilir (Android 13+ sorulur).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WAKE_LOCK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Sistem",
+      "baslik": "Uykuyu engelleme",
+      "aciklama": "Ekran kapalıyken işlemciyi uyanık tutabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "org.fdroid.fdroid.permission.UPDATE_REPOS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "UPDATE_REPOS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "android.permission.ACCESS_NETWORK_STATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Ağ",
+      "baslik": "Ağ durumunu görme",
+      "aciklama": "Bağlantı olup olmadığını görür.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "koruma": "imza",
+      "risk": 0,
+      "kategori": "Diğer",
+      "baslik": "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "aciklama": "Uygulamanın kendi iç izni (zararsız).",
+      "bilinen": true,
+      "koruma_tr": "İmza/Bağlama"
+    }
+  ],
+  "izleyiciler": [
+    {
+      "ad": "ACRA",
+      "kategoriler": [
+        "Çökme raporlama"
+      ],
+      "web": "https://www.acra.ch/",
+      "eslesen": "org.acra.ACRA"
+    }
+  ],
+  "sirlar": [],
+  "ag": {
+    "url": [
+      "http://127.0.0.1:64335",
+      "http://dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion/fdroid/archive",
+      "http://dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion/fdroid/repo",
+      "http://fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion/fdroid/archive",
+      "http://fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion/fdroid/repo",
+      "http://ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion/fdroid/archive",
+      "http://ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion/fdroid/repo",
+      "http://logback.qos.ch/codes.html",
+      "http://logback.qos.ch/codes.html#1andOnly1",
+      "http://logback.qos.ch/codes.html#appender_order",
+      "http://logback.qos.ch/codes.html#layoutInsteadOfEncoder",
+      "http://logback.qos.ch/codes.html#missingRightParenthesis",
+      "http://logback.qos.ch/codes.html#sat_missing_integer_token",
+      "http://logback.qos.ch/codes.html#tbr_fnp_not_set",
+      "http://logback.qos.ch/manual/",
+      "http://lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion/pub/fdroid/archive",
+      "http://lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion/pub/fdroid/repo",
+      "http://mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion/fdroid/archive",
+      "http://mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion/fdroid/repo",
+      "http://wifi-not-enabled",
+      "https://4everland.io/ipfs/",
+      "https://apt.izzysoft.de/fdroid/repo",
+      "https://archive.newpipe.net/fdroid/repo",
+      "https://briarproject.org/fdroid/repo",
+      "https://f-droid.org",
+      "https://f-droid.org/2026/03/28/how-to-include-repos-in-rom.html",
+      "https://f-droid.org/F-Droid.apk",
+      "https://f-droid.org/archive",
+      "https://f-droid.org/donate",
+      "https://f-droid.org/donate/",
+      "https://f-droid.org/en/docs/Translation_and_Localization/",
+      "https://f-droid.org/repo",
+      "https://fdroid.link/#",
+      "https://fdroid.tetaneutral.net/fdroid/archive",
+      "https://fdroid.tetaneutral.net/fdroid/repo",
+      "https://foobar.onion",
+      "https://forum.f-droid.org",
+      "https://ftp.agdsn.de/fdroid/archive",
+      "https://ftp.agdsn.de/fdroid/repo",
+      "https://ftp.fau.de/fdroid/archive",
+      "https://ftp.fau.de/fdroid/repo",
+      "https://ftp.gwdg.de/pub/android/fdroid/archive",
+      "https://ftp.gwdg.de/pub/android/fdroid/repo",
+      "https://ftp.lug.ro/fdroid/archive",
+      "https://ftp.lug.ro/fdroid/repo",
+      "https://ftp.lysator.liu.se/pub/fdroid/archive",
+      "https://ftp.lysator.liu.se/pub/fdroid/repo",
+      "https://github.com/TeamNewPipe/NewPipe",
+      "https://github.com/TeamNewPipe/NewPipe/issues",
+      "https://github.com/TeamNewPipe/NewPipe/issues/12248",
+      "https://github.com/TeamNewPipe/NewPipe/releases",
+      "https://gitlab.com/fdroid/fdroidclient",
+      "https://goo.gle/compose-feedback",
+      "https://guardianproject.info/fdroid/repo",
+      "https://hosted.weblate.org/projects/newpipe/",
+      "https://ipfs.io/ipfs/",
+      "https://keepandroidopen.org",
+      "https://kotl.in/issue",
+      "https://ktor.io/docs/faq.html#no-transformation-found-exception",
+      "https://liberapay.com",
+      "https://liberapay.com/",
+      "https://liberapay.com/F-Droid-Data/donate",
+      "https://liberapay.com/TeamNewPipe/donate",
+      "https://microg.org/fdroid/repo",
+      "https://mirror.cyberbits.eu/fdroid/archive",
+      "https://mirror.cyberbits.eu/fdroid/repo",
+      "https://mirror.eu.ossplanet.net/fdroid/archive",
+      "https://mirror.eu.ossplanet.net/fdroid/repo",
+      "https://mirror.fcix.net/fdroid/archive",
+      "https://mirror.fcix.net/fdroid/repo",
+      "https://mirror.freedif.org/fdroid/archive",
+      "https://mirror.freedif.org/fdroid/repo",
+      "https://mirror.init7.net/fdroid/archive",
+      "https://mirror.init7.net/fdroid/repo",
+      "https://mirror.kumi.systems/fdroid/archive",
+      "https://mirror.kumi.systems/fdroid/repo",
+      "https://mirror.level66.services/fdroid/archive",
+      "https://mirror.level66.services/fdroid/repo",
+      "https://mirror.ossplanet.net/fdroid/archive",
+      "https://mirror.ossplanet.net/fdroid/repo",
+      "https://mirrors.chroot.ro/fdroid/archive",
+      "https://mirrors.chroot.ro/fdroid/repo",
+      "https://mirrors.dotsrc.org/fdroid/archive",
+      "https://mirrors.dotsrc.org/fdroid/repo",
+      "https://mirrors.hostico.ro/fdroid/archive",
+      "https://mirrors.hostico.ro/fdroid/repo",
+      "https://my.imaginary.gateway/ifps/",
+      "https://newpipe.net",
+      "https://newpipe.net/donate",
+      "https://opencollective.com",
+      "https://opencollective.com/",
+      "https://opencollective.com/TeamNewPipe/donate",
+      "https://opencollective.com/f-droid/donate",
+      "https://opencolo.mm.fcix.net/fdroid/archive",
+      "https://opencolo.mm.fcix.net/fdroid/repo",
+      "https://plug-mirror.rcac.purdue.edu/fdroid/archive",
+      "https://plug-mirror.rcac.purdue.edu/fdroid/repo",
+      "https://spdx.org/licenses/",
+      "https://youtrack.jetbrains.com/issue/KT-55980",
+      "https://youtrack.jetbrains.com/issue/KTOR-8367/"
+    ],
+    "url_sayisi": 100,
+    "acik_url": [
+      "http://logback.qos.ch/codes.html",
+      "http://logback.qos.ch/codes.html#1andOnly1",
+      "http://logback.qos.ch/codes.html#appender_order",
+      "http://logback.qos.ch/codes.html#layoutInsteadOfEncoder",
+      "http://logback.qos.ch/codes.html#missingRightParenthesis",
+      "http://logback.qos.ch/codes.html#sat_missing_integer_token",
+      "http://logback.qos.ch/codes.html#tbr_fnp_not_set",
+      "http://logback.qos.ch/manual/",
+      "http://wifi-not-enabled"
+    ],
+    "ip": [],
+    "eposta": [
+      "re***@f-droid.org",
+      "sk***@openssh.com",
+      "sk***@openssh.com",
+      "te***@newpipe.net"
+    ],
+    "alan_adlari": [
+      "127.0.0.1",
+      "4everland.io",
+      "apt.izzysoft.de",
+      "archive.newpipe.net",
+      "briarproject.org",
+      "dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion",
+      "f-droid.org",
+      "fdroid.link",
+      "fdroid.tetaneutral.net",
+      "fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion",
+      "foobar.onion",
+      "forum.f-droid.org",
+      "ftp.agdsn.de",
+      "ftp.fau.de",
+      "ftp.gwdg.de",
+      "ftp.lug.ro",
+      "ftp.lysator.liu.se",
+      "ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion",
+      "github.com",
+      "gitlab.com",
+      "goo.gle",
+      "guardianproject.info",
+      "hosted.weblate.org",
+      "ipfs.io",
+      "keepandroidopen.org",
+      "kotl.in",
+      "ktor.io",
+      "liberapay.com",
+      "logback.qos.ch",
+      "lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion",
+      "microg.org",
+      "mirror.cyberbits.eu",
+      "mirror.eu.ossplanet.net",
+      "mirror.fcix.net",
+      "mirror.freedif.org",
+      "mirror.init7.net",
+      "mirror.kumi.systems",
+      "mirror.level66.services",
+      "mirror.ossplanet.net",
+      "mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion",
+      "mirrors.chroot.ro",
+      "mirrors.dotsrc.org",
+      "mirrors.hostico.ro",
+      "my.imaginary.gateway",
+      "newpipe.net",
+      "opencollective.com",
+      "opencolo.mm.fcix.net",
+      "plug-mirror.rcac.purdue.edu",
+      "spdx.org",
+      "wifi-not-enabled",
+      "youtrack.jetbrains.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "v1_dosyalari": [
+      "META-INF/CIARANG.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "C=UK, ST=Unknown, L=Wetherby, O=Unknown, OU=Unknown, CN=Ciaran Gultnieks",
+        "yayinci": "C=UK, ST=Unknown, L=Wetherby, O=Unknown, OU=Unknown, CN=Ciaran Gultnieks",
+        "sahip_cn": "Ciaran Gultnieks",
+        "yayinci_cn": "Ciaran Gultnieks",
+        "seri_no": "0x4c49cd00",
+        "surum": 3,
+        "imza_algoritmasi": "SHA1withRSA",
+        "anahtar": "RSA 2048 bit",
+        "gecerlilik_baslangic": "2010-07-23T17:10:24Z",
+        "gecerlilik_bitis": "2037-12-08T17:10:24Z",
+        "sha256": "43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab",
+        "sha1": "05f2e65928088981b317fc9a6dbfe04b0fa13b4e",
+        "md5": "17c55c628056e193e95644e989792786",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959"
+  },
+  "bilesenler": {
+    "toplam": 36,
+    "tur_sayilari": {
+      "activity": 10,
+      "activity-alias": 3,
+      "service": 10,
+      "receiver": 9,
+      "provider": 4
+    },
+    "disa_acik_korumasiz": {
+      "activity": [
+        "org.fdroid.ui.panic.PanicActivity",
+        "org.fdroid.ui.panic.PanicResponderActivity",
+        "org.fdroid.MainActivity"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

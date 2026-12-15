@@ -1,0 +1,263 @@
+{
+  "arac": "AlperDroid",
+  "tur": "karsilastirma",
+  "apk1": {
+    "dosya": "bitwarden.apk",
+    "paket": "com.x8bit.bitwarden",
+    "ad": "Bitwarden",
+    "surum": "2026.12.0",
+    "sha256": "0656d28820c101f5b2fbce56623a42eda8237ba3c06d5011f59226fedc69b48e",
+    "karar": "DİKKAT"
+  },
+  "apk2": {
+    "dosya": "bitwarden-fdroid.apk",
+    "paket": "com.x8bit.bitwarden",
+    "ad": "Bitwarden",
+    "surum": "2026.12.0",
+    "sha256": "d48b2ac731fa540de33a87e2949951985644cde3f49feb66c64e8886861a859a",
+    "karar": "DİKKAT"
+  },
+  "ayni_paket": true,
+  "ayni_imza": false,
+  "ortak_imza": false,
+  "imza1": [
+    {
+      "sahip_cn": "Unknown",
+      "sahip": "C=US, ST=Florida, L=Jacksonville, O=8bit Solutions LLC, OU=Engineering, CN=Unknown",
+      "sha256": "24e06c04c208048f19f1c993b4dda4430ea8b06db8375ea0e37b834696b9ac3a"
+    }
+  ],
+  "imza2": [
+    {
+      "sahip_cn": "Bitwarden",
+      "sahip": "O=Bitwarden, OU=IT, CN=Bitwarden",
+      "sha256": "de6ec91431557995297bf3e65bc80349bc603a04708160618c86bc9994171c90"
+    }
+  ],
+  "imza_semalari": [
+    [
+      "v2"
+    ],
+    [
+      "v2"
+    ]
+  ],
+  "google_play_damgasi": [
+    false,
+    false
+  ],
+  "puan": {
+    "gizlilik": {
+      "1": 83,
+      "2": 84,
+      "harf1": "BB",
+      "harf2": "BB",
+      "fark": 1
+    },
+    "guvenlik": {
+      "1": 77,
+      "2": 79,
+      "harf1": "CB",
+      "harf2": "CB",
+      "fark": 2
+    }
+  },
+  "sayilar": {
+    "boyut": {
+      "ad": "Boyut (bayt)",
+      "1": 147087500,
+      "2": 100464191,
+      "fark": -46623309
+    },
+    "izin_sayisi": {
+      "ad": "İzin",
+      "1": 16,
+      "2": 14,
+      "fark": -2
+    },
+    "bilesen_sayisi": {
+      "ad": "Bileşen",
+      "1": 43,
+      "2": 25,
+      "fark": -18
+    },
+    "dex_sayisi": {
+      "ad": "DEX dosyası",
+      "1": 2,
+      "2": 2,
+      "fark": 0
+    },
+    "sinif_sayisi": {
+      "ad": "Sınıf",
+      "1": 22184,
+      "2": 18825,
+      "fark": -3359
+    },
+    "dize_sayisi": {
+      "ad": "Dize",
+      "1": 78878,
+      "2": 59060,
+      "fark": -19818
+    },
+    "yerel_kutuphane_sayisi": {
+      "ad": "Yerel kütüphane",
+      "1": 7,
+      "2": 5,
+      "fark": -2
+    },
+    "dosya_sayisi": {
+      "ad": "Dosya",
+      "1": 697,
+      "2": 620,
+      "fark": -77
+    },
+    "hedef_sdk": {
+      "ad": "Hedef SDK",
+      "1": 37,
+      "2": 37,
+      "fark": 0
+    },
+    "min_sdk": {
+      "ad": "Min SDK",
+      "1": 29,
+      "2": 29,
+      "fark": 0
+    }
+  },
+  "izinler": {
+    "eklenen": [],
+    "kaldirilan": [
+      {
+        "ad": "com.android.vending.BILLING",
+        "koruma": "normal",
+        "risk": 1,
+        "kategori": "Diğer",
+        "baslik": "Uygulama içi satın alma",
+        "aciklama": "Google Play üzerinden ödeme alır.",
+        "bilinen": true,
+        "koruma_tr": "Normal"
+      },
+      {
+        "ad": "com.google.android.c2dm.permission.RECEIVE",
+        "koruma": "normal",
+        "risk": 1,
+        "kategori": "Bildirim",
+        "baslik": "Push bildirimi (FCM)",
+        "aciklama": "Firebase Cloud Messaging ile anlık bildirim alır.",
+        "bilinen": true,
+        "koruma_tr": "Normal"
+      }
+    ]
+  },
+  "izleyiciler": {
+    "eklenen": [],
+    "kaldirilan": [
+      {
+        "ad": "Google CrashLytics",
+        "kategoriler": [
+          "Çökme raporlama"
+        ],
+        "web": "http://crashlytics.com",
+        "eslesen": "com.google.firebase.crashlytics.CrashlyticsRegistrar"
+      }
+    ],
+    "ortak": []
+  },
+  "bulgular": {
+    "eklenen": [],
+    "kaldirilan": [
+      {
+        "seviye": "DÜŞÜK",
+        "baslik": "1 izleyici SDK tespit edildi (0 reklam)",
+        "aciklama": "Uygulamaya gömülü üçüncü taraf izleme kütüphaneleri, ne yaptığını, cihaz kimliklerini ve bazen konumunu bu şirketlerin sunucularına gönderir.",
+        "oneri": "Ayarlar > Google > Reklamlar > 'Reklam kimliğini sil' yapın; mümkünse izleyicisiz alternatif (F-Droid) uygulamaları tercih edin. Özel DNS (ör. dns.adguard-dns.com) izleyicileri azaltır.",
+        "kategori": "izleyici_ozet",
+        "kanit": [
+          "Google CrashLytics"
+        ],
+        "etki": "gizlilik",
+        "kimlik": "izleyici:ozet"
+      },
+      {
+        "seviye": "DÜŞÜK",
+        "baslik": "Gömülü sır: Google API anahtarı (1)",
+        "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+        "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın.",
+        "kategori": "sir",
+        "kanit": [
+          "AIza••••••••••••KN_w  [resources.arsc]"
+        ],
+        "etki": "guvenlik",
+        "kimlik": "sir:Google API anahtarı"
+      },
+      {
+        "seviye": "DÜŞÜK",
+        "baslik": "Hata ayıklayıcı tespiti",
+        "aciklama": "Hata ayıklayıcı bağlı mı diye kontrol ediyor (analiz karşıtı).",
+        "oneri": "",
+        "kategori": "api",
+        "kanit": [
+          "Landroid/os/Debug;.isDebuggerConnected"
+        ],
+        "etki": "guvenlik",
+        "kimlik": "api:analiz_karsiti"
+      },
+      {
+        "seviye": "BİLGİ",
+        "baslik": "Firebase Realtime Database adresi",
+        "aciklama": "Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa ('.read': true) tüm kullanıcı verisi herkese açık olabilir.",
+        "oneri": "Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın.",
+        "kategori": "ag",
+        "kanit": [
+          "bitwarden-c2b35.firebaseio.com"
+        ],
+        "etki": "yok",
+        "kimlik": "ag:firebase"
+      },
+      {
+        "seviye": "BİLGİ",
+        "baslik": "Root tespiti yapıyor",
+        "aciklama": "Uygulama cihazın root'lu olup olmadığını kontrol ediyor. Bankacılık uygulamalarında koruma amaçlı normaldir; zararlılar ise root'lu cihazlarda yetki yükseltmek veya analizden kaçmak için kullanır.",
+        "oneri": "",
+        "kategori": "analiz_karsiti",
+        "kanit": [
+          "/system/xbin/su",
+          "/system/app/superuser.apk",
+          "test-keys"
+        ],
+        "etki": "yok",
+        "kimlik": "dize:root-tespit"
+      },
+      {
+        "seviye": "BİLGİ",
+        "baslik": "İzleyici: Google CrashLytics",
+        "aciklama": "Kategori: Çökme raporlama. Uygulama kullanımını ölçer.",
+        "oneri": "",
+        "kategori": "izleyici",
+        "kanit": [
+          "com.google.firebase.crashlytics.CrashlyticsRegistrar"
+        ],
+        "etki": "gizlilik",
+        "kimlik": "izleyici:Google CrashLytics"
+      }
+    ]
+  },
+  "alan_adlari": {
+    "eklenen": [],
+    "kaldirilan": [
+      "bitwarden-c2b35.firebaseio.com",
+      "fcmregistrations.googleapis.com",
+      "firebase-settings.crashlytics.com",
+      "firebase.google.com",
+      "firebaseinstallations.googleapis.com"
+    ]
+  },
+  "yorum": [
+    "Aynı paket (com.x8bit.bitwarden): 2026.12.0 → 2026.12.0",
+    "İMZALAR FARKLI (Unknown ↔ Bitwarden): biri diğerinin üzerine güncelleme olarak kurulamaz. Resmi olmayan bir kaynaktan geliyorsa yeniden paketlenmiş (repack) olabilir; bilinen bir dağıtıcıysa (ör. F-Droid kendi anahtarıyla imzalar) normaldir.",
+    "İzleyici farkı: +0 / -1 (1 → 0).",
+    "İzin farkı: +0 / -2.",
+    "Gizlilik puanı +1 (83 → 84).",
+    "Güvenlik puanı +2 (77 → 79)."
+  ]
+}

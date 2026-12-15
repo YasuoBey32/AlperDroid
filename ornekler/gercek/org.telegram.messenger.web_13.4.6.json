@@ -1,0 +1,1603 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "telegram.apk",
+  "tarih": "2026-12-15T14:37:36",
+  "sure_sn": 1.59,
+  "uygulama": {
+    "dosya_adi": "telegram.apk",
+    "boyut": 98112194,
+    "md5": "40e801b9a94f1b2c4bd64a392ca74289",
+    "sha1": "8f0ffd881c196510d19e793c256bd8b08956dd77",
+    "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520",
+    "paket": "org.telegram.messenger.web",
+    "ad": "Telegram",
+    "ad_tr": "Telegram",
+    "surum_adi": "13.4.6",
+    "surum_kodu": 74219,
+    "min_sdk": 23,
+    "min_android": "Android 6.0",
+    "hedef_sdk": 36,
+    "hedef_android": "Android 16",
+    "derleme_sdk": 36,
+    "uygulama_sinifi": "org.telegram.messenger.ApplicationLoaderImpl",
+    "izin_sayisi": 73,
+    "bilesen_sayisi": 95,
+    "dex_sayisi": 4,
+    "sinif_sayisi": 22385,
+    "dize_sayisi": 87916,
+    "yerel_mimariler": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "yerel_kutuphane_sayisi": 4,
+    "dil_sayisi": 0,
+    "dosya_sayisi": 7375,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v1",
+      "v2"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520",
+    "yetenekler": [
+      "acilista_baslama",
+      "arama_dinleyici",
+      "internet",
+      "overlay",
+      "sms_gonderme"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": false,
+      "sifresiz_trafik": true,
+      "sifresiz_alanlar": [],
+      "kullanici_sertifikalarina_guven": false,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "DİKKAT",
+  "karar_nedeni": "Gizlilik 66/100, güvenlik 67/100.",
+  "puan": {
+    "gizlilik": {
+      "puan": 66,
+      "harf": "CC",
+      "yorum": "Orta. Belirgin riskler var."
+    },
+    "guvenlik": {
+      "puan": 67,
+      "harf": "CC",
+      "yorum": "Orta. Belirgin riskler var."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 0,
+    "YÜKSEK": 0,
+    "ORTA": 11,
+    "DÜŞÜK": 24,
+    "BİLGİ": 3
+  },
+  "bulgular": [
+    {
+      "seviye": "ORTA",
+      "baslik": "Şifresiz (HTTP) trafiğe izin veriliyor",
+      "aciklama": "Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.",
+      "oneri": "Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.",
+      "kategori": "ag",
+      "kanit": [
+        "android:usesCleartextTraffic=true"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:cleartext"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Kod içinden SMS gönderimi",
+      "aciklama": "Kod içinden SMS gönderiyor.",
+      "oneri": "SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/SmsManager;.sendTextMessage"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:sms_gonderme"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Ekran kaydı / yansıtma",
+      "aciklama": "Ekran kaydı/ekran görüntüsü yakalama başlatıyor. Ekranı sanal ekrana yansıtıyor (ekran akışı / VNC benzeri uzaktan izleme).",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/media/projection/MediaProjection;.createVirtualDisplay",
+        "Landroid/media/projection/MediaProjectionManager;.createScreenCaptureIntent"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:ekran_kaydi"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "İzinsiz dışa açık içerik sağlayıcı (1)",
+      "aciklama": "Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür.",
+      "oneri": "Geliştiriciyseniz android:exported=\"false\" yapın veya readPermission/writePermission ile imza seviyesinde koruyun.",
+      "kategori": "bilesen",
+      "kanit": [
+        "org.telegram.messenger.voip.CallNotificationSoundProvider"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:provider"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "İzinsiz dışa açık servis (14)",
+      "aciklama": "Cihazdaki herhangi bir uygulama bu servisleri başlatabilir/bağlanabilir ve beklenmeyen işlemler tetikleyebilir.",
+      "oneri": "Geliştiriciyseniz servisleri exported=\"false\" yapın veya izinle koruyun.",
+      "kategori": "bilesen",
+      "kanit": [
+        "org.telegram.messenger.GcmPushListenerService",
+        "org.telegram.messenger.GoogleVoiceClientService",
+        "org.telegram.messenger.SMSJobsNotification",
+        "org.telegram.messenger.AuthenticatorService",
+        "org.telegram.messenger.ContactsSyncAdapterService",
+        "org.telegram.messenger.BringAppForegroundService",
+        "org.telegram.messenger.NotificationsService",
+        "org.telegram.messenger.VideoEncodingService",
+        "org.telegram.ui.Stories.recorder.StoryUploadingService",
+        "org.telegram.messenger.ImportingService",
+        "org.telegram.messenger.LocationSharingService",
+        "org.telegram.messenger.MusicPlayerService",
+        "org.telegram.messenger.MusicBrowserService",
+        "org.telegram.messenger.WearAuthListenerService"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:service"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Arama geçmişini okuma izni",
+      "aciklama": "Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir.",
+      "oneri": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_CALL_LOG"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_CALL_LOG"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Mikrofonla ses kaydı izni",
+      "aciklama": "Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.",
+      "oneri": "Mikrofonu 'Her seferinde sor' olarak ayarlayın; Android'in yeşil gösterge noktasını takip edin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.RECORD_AUDIO"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "SMS gönderme izni",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "oneri": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SEND_SMS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.SEND_SMS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay) izni",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.SYSTEM_ALERT_WINDOW"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "SMS gönderme + İnternet + Açılışta başlama",
+      "aciklama": "Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili.",
+      "oneri": "SMS gönderme izninin gerekçesini sorgulayın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "acilista_baslama",
+        "internet",
+        "sms_gonderme"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:SMS gönderme + İnternet + Açıl"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)",
+      "aciklama": "İnternetten başka APK indirip kurdurabilir. 'Dropper' zararlılar masum görünür, asıl zararlıyı sonradan indirir.",
+      "oneri": "Uygulama bir mağaza/güncelleyici değilse 'Bilinmeyen uygulamaları yükle' iznini kapatın.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "acilista_baslama",
+        "REQUEST_INSTALL_PACKAGES",
+        "internet"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "kombinasyon:Uygulama kurma isteği + İntern"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Şifresiz HTTP adresleri (15)",
+      "aciklama": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.",
+      "oneri": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+      "kategori": "ag",
+      "kanit": [
+        "http://dashif.org/guidelines/last-segment-number",
+        "http://dashif.org/guidelines/thumbnail_tile",
+        "http://dashif.org/guidelines/trickmode",
+        "http://dashif.org/thumbnail_tile",
+        "http://g.co/dev/packagevisibility",
+        "http://jmathtex.sourceforge.net",
+        "http://maps.google.com/maps?q=",
+        "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f",
+        "http://maps.google.com/maps?saddr=&daddr=%f,%f",
+        "http://ns.google.com/photos/1.0/camera/"
+      ],
+      "etki": "ikisi",
+      "kimlik": "ag:http-url"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Emülatör / Frida / Xposed tespiti (analiz karşıtı)",
+      "aciklama": "Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır.",
+      "oneri": "",
+      "kategori": "analiz_karsiti",
+      "kanit": [
+        "goldfish",
+        "ranchu",
+        "genymotion",
+        "com.bluestacks",
+        "ro.kernel.qemu",
+        "qemu.hw.mainkeys",
+        "/dev/qemu_pipe",
+        "vbox86"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "dize:anti-analiz"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Bileşen/simge açıp kapatma",
+      "aciklama": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:simge_gizleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Mikrofon kaydı",
+      "aciklama": "Ses kaydı yapıyor. Ham mikrofon verisi kaydediyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/media/AudioRecord;.<init>",
+        "Landroid/media/MediaRecorder;.setAudioSource"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:ses_kaydi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kalıcı cihaz/SIM kimliklerini okuma",
+      "aciklama": "Telefon numaranı okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/telephony/TelephonyManager;.getLine1Number"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:cihaz_kimligi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Yüklü uygulamaları listeleme",
+      "aciklama": "Yüklü uygulamaları listeliyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/pm/PackageManager;.getInstalledPackages"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:uygulama_listeleme"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "WebView JavaScript köprüsü",
+      "aciklama": "WebView'e JavaScript köprüsü ekliyor; güvenilmeyen sayfa yüklenirse uygulama kodu çağrılabilir.",
+      "oneri": "Geliştiriciyseniz köprüyü yalnızca kendi alan adınızdaki sayfalara açın.",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/webkit/WebView;.addJavascriptInterface"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:webview_kopru"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Sürekli konum/Wi-Fi taraması",
+      "aciklama": "Sürekli konum güncellemesi istiyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/location/LocationManager;.requestLocationUpdates"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:konum_takibi"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "İzinsiz dışa açık yayın alıcısı (1)",
+      "aciklama": "Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir.",
+      "oneri": "Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=\"false\" yapın.",
+      "kategori": "bilesen",
+      "kanit": [
+        "org.telegram.messenger.SmsReceiver"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "bilesen:receiver"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Zayıf imza algoritması: SHA1withRSA",
+      "aciklama": "Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür.",
+      "oneri": "Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin.",
+      "kategori": "imza",
+      "kanit": [
+        "SHA1withRSA"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:zayif-alg"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kısa RSA anahtarı (1024 bit)",
+      "aciklama": "2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır.",
+      "oneri": "Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin.",
+      "kategori": "imza",
+      "kanit": [
+        "RSA 1024"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "imza:kisa-anahtar"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Hassas konum (GPS) izni",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir.",
+      "oneri": "Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.ACCESS_FINE_LOCATION"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Doğrudan arama yapma izni",
+      "aciklama": "Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).",
+      "oneri": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CALL_PHONE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CALL_PHONE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kamera izni",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "oneri": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.CAMERA"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.CAMERA"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Rehberi okuma izni",
+      "aciklama": "Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.",
+      "oneri": "Rehber erişimi gerçekten gerekmiyorsa reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_CONTACTS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_CONTACTS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama yükleme isteği izni",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "oneri": "Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Ekran kaydı servisi izni",
+      "aciklama": "Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Hesapları yönetme izni",
+      "aciklama": "Hesap ekleyip kaldırabilir (eski Android sürümleri).",
+      "oneri": "Bu izne gerçekten ihtiyaç olup olmadığını sorgulayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.MANAGE_ACCOUNTS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.MANAGE_ACCOUNTS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamayı okuma izni",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.READ_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Rehberi değiştirme izni",
+      "aciklama": "Kişi ekleyebilir, silebilir, değiştirebilir.",
+      "oneri": "Rehber erişimi gerçekten gerekmiyorsa reddedin.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_CONTACTS"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.WRITE_CONTACTS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamaya yazma izni",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.WRITE_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Geniş kişisel veri erişimi (mikrofon, kamera, arama/rehber)",
+      "aciklama": "Uygulama birçok hassas veri kaynağına erişim istiyor. Mesajlaşma/arama uygulamalarında normaldir; arka plan konumu olmadığı için gözetim profiline tam uymuyor.",
+      "oneri": "Her izni yalnızca ilgili özelliği kullanırken verin.",
+      "kategori": "izin_kombinasyonu",
+      "kanit": [
+        "acilista_baslama",
+        "CAMERA",
+        "READ_CALL_LOG",
+        "READ_CONTACTS",
+        "RECORD_AUDIO"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "kombinasyon:genis-veri"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Gömülü sır: Google API anahtarı (2)",
+      "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+      "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın.",
+      "kategori": "sir",
+      "kanit": [
+        "AIza••••••••••••bvH8  [DEX dizesi]",
+        "AIza••••••••••••IR6k  [resources.arsc]"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "sir:Google API anahtarı"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Firebase Realtime Database adresi",
+      "aciklama": "Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa ('.read': true) tüm kullanıcı verisi herkese açık olabilir.",
+      "oneri": "Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın.",
+      "kategori": "ag",
+      "kanit": [
+        "tmessages2.firebaseio.com"
+      ],
+      "etki": "yok",
+      "kimlik": "ag:firebase"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Dışa açık etkinlik (8)",
+      "aciklama": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.",
+      "oneri": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+      "kategori": "bilesen",
+      "kanit": [
+        "org.telegram.messenger.GoogleVoiceClientActivity",
+        "org.telegram.ui.LaunchActivity",
+        "org.telegram.ui.ShareActivity",
+        "org.telegram.ui.ExternalActionActivity",
+        "org.telegram.ui.ChatsWidgetConfigActivity",
+        "org.telegram.ui.ContactsWidgetConfigActivity",
+        "org.telegram.messenger.OpenChatReceiver",
+        "org.telegram.messenger.OpenAttachedMenuBotReceiver"
+      ],
+      "etki": "yok",
+      "kimlik": "bilesen:activity"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Telefon açılınca otomatik başlıyor",
+      "aciklama": "Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.",
+      "oneri": "",
+      "kategori": "kalicilik",
+      "kanit": [
+        "org.telegram.messenger.AppStartReceiver"
+      ],
+      "etki": "yok",
+      "kimlik": "kalicilik:boot"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.READ_CALL_LOG",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "Arama",
+      "baslik": "Arama geçmişini okuma",
+      "aciklama": "Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.RECORD_AUDIO",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "Mikrofon",
+      "baslik": "Mikrofonla ses kaydı",
+      "aciklama": "Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SEND_SMS",
+      "koruma": "tehlikeli",
+      "risk": 8,
+      "kategori": "SMS",
+      "baslik": "SMS gönderme",
+      "aciklama": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.SYSTEM_ALERT_WINDOW",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Sistem",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.ACCESS_FINE_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Konum",
+      "baslik": "Hassas konum (GPS)",
+      "aciklama": "Bulunduğun yeri metre hassasiyetinde öğrenebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.CALL_PHONE",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Arama",
+      "baslik": "Doğrudan arama yapma",
+      "aciklama": "Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.CAMERA",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Kamera",
+      "baslik": "Kamera",
+      "aciklama": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_CONTACTS",
+      "koruma": "tehlikeli",
+      "risk": 7,
+      "kategori": "Rehber",
+      "baslik": "Rehberi okuma",
+      "aciklama": "Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_INSTALL_PACKAGES",
+      "koruma": "ozel",
+      "risk": 7,
+      "kategori": "Kurulum",
+      "baslik": "Uygulama yükleme isteği",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+      "koruma": "normal",
+      "risk": 6,
+      "kategori": "Medya",
+      "baslik": "Ekran kaydı servisi",
+      "aciklama": "Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.MANAGE_ACCOUNTS",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Hesap",
+      "baslik": "Hesapları yönetme",
+      "aciklama": "Hesap ekleyip kaldırabilir (eski Android sürümleri).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamayı okuma",
+      "aciklama": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WRITE_CONTACTS",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Rehber",
+      "baslik": "Rehberi değiştirme",
+      "aciklama": "Kişi ekleyebilir, silebilir, değiştirebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamaya yazma",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.ACCESS_COARSE_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Konum",
+      "baslik": "Yaklaşık konum",
+      "aciklama": "Baz istasyonu/Wi-Fi ile semt düzeyinde konumunu öğrenebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.ACCESS_MEDIA_LOCATION",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Konum",
+      "baslik": "Fotoğraflardaki konum",
+      "aciklama": "Fotoğraflarının EXIF verisindeki çekim konumlarını okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.AUTHENTICATE_ACCOUNTS",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Hesap",
+      "baslik": "Hesap doğrulayıcı olma",
+      "aciklama": "Hesap oluşturup parola saklayabilir (eski Android sürümleri).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+      "koruma": "normal",
+      "risk": 5,
+      "kategori": "Mikrofon",
+      "baslik": "Arka planda mikrofon servisi",
+      "aciklama": "Mikrofonu ön plan servisinden (bildirimle) sürekli kullanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.GET_ACCOUNTS",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Hesap",
+      "baslik": "Hesapları listeleme",
+      "aciklama": "Cihazdaki hesapları (Google e-postan, WhatsApp vb.) görebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_MEDIA_IMAGES",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Medya",
+      "baslik": "Fotoğrafları okuma",
+      "aciklama": "Galerideki tüm fotoğraflarına erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_MEDIA_VIDEO",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Medya",
+      "baslik": "Videoları okuma",
+      "aciklama": "Galerideki tüm videolarına erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_PHONE_NUMBERS",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Arama",
+      "baslik": "Telefon numarasını okuma",
+      "aciklama": "SIM kartındaki telefon numaranı okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_PHONE_STATE",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Arama",
+      "baslik": "Telefon durumu ve kimliği",
+      "aciklama": "Telefon numarası, operatör, arama durumu ve (eski sürümlerde) IMEI gibi cihaz kimliklerine erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_PROFILE",
+      "koruma": "tehlikeli",
+      "risk": 5,
+      "kategori": "Rehber",
+      "baslik": "Profil kartını okuma",
+      "aciklama": "Kendi kişi kartındaki bilgileri okuyabilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_CAMERA",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Kamera",
+      "baslik": "Arka planda kamera servisi",
+      "aciklama": "Kamerayı ön plan servisinden (bildirimle) kullanabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_LOCATION",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Konum",
+      "baslik": "Konum ön plan servisi",
+      "aciklama": "Konumu ön plan servisinden sürekli izleyebilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.READ_APP_BADGE",
+      "koruma": "sistem",
+      "risk": 4,
+      "kategori": "Sistem",
+      "baslik": "READ_APP_BADGE",
+      "aciklama": "Veritabanında olmayan Android sistem izni.",
+      "bilinen": false,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.READ_CLIPBOARD",
+      "koruma": "sistem",
+      "risk": 4,
+      "kategori": "Sistem",
+      "baslik": "READ_CLIPBOARD",
+      "aciklama": "Veritabanında olmayan Android sistem izni.",
+      "bilinen": false,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.READ_MEDIA_AUDIO",
+      "koruma": "tehlikeli",
+      "risk": 4,
+      "kategori": "Medya",
+      "baslik": "Ses dosyalarını okuma",
+      "aciklama": "Müzik ve ses kayıtlarına erişir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.USE_FULL_SCREEN_INTENT",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Bildirim",
+      "baslik": "Tam ekran bildirim",
+      "aciklama": "Kilit ekranında tam ekran pencere açabilir (sahte arama/uyarı ekranı).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH_CONNECT",
+      "koruma": "tehlikeli",
+      "risk": 3,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth bağlantısı",
+      "aciklama": "Eşleşmiş cihazlara bağlanır.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_PHONE_CALL",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Arama",
+      "baslik": "Arama ön plan servisi",
+      "aciklama": "Arama sırasında çalışan servis.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Sistem",
+      "baslik": "Açılışta başlama",
+      "aciklama": "Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.google.android.providers.gsf.permission.READ_GSERVICES",
+      "koruma": "normal",
+      "risk": 3,
+      "kategori": "Kimlik",
+      "baslik": "Google servis ayarları",
+      "aciklama": "Google Services Framework kimliği gibi değerleri okur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ön plan servisi",
+      "aciklama": "Bildirimle sürekli çalışan servis başlatabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Veri eşitleme servisi",
+      "aciklama": "Arka planda veri eşitleme servisi çalıştırır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Mesajlaşma servisi",
+      "aciklama": "Mesajlaşma için ön plan servisi.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INSTALL_SHORTCUT",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Kısayol ekleme",
+      "aciklama": "Ana ekrana kısayol ekler.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.MANAGE_OWN_CALLS",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Arama",
+      "baslik": "Kendi aramalarını yönetme",
+      "aciklama": "VoIP uygulamalarının kendi aramalarını sisteme tanıtması.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.MODIFY_AUDIO_SETTINGS",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Cihaz",
+      "baslik": "Ses ayarları",
+      "aciklama": "Ses seviyesini ve hoparlör yönlendirmesini değiştirir (aramayı sessize alma).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.WRITE_SYNC_SETTINGS",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Hesap",
+      "baslik": "Eşitleme ayarlarını değiştirme",
+      "aciklama": "Eşitlemeyi açıp kapatır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.android.launcher.permission.INSTALL_SHORTCUT",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ana ekrana kısayol ekleme",
+      "aciklama": "Ana ekrana kısayol ekler (reklam kısayolları için kötüye kullanılabilir).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.android.launcher.permission.UNINSTALL_SHORTCUT",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Kısayol kaldırma",
+      "aciklama": "Ana ekrandan kısayol kaldırır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.ACCESS_WIFI_STATE",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "Wi-Fi bilgisi",
+      "aciklama": "Bağlı olduğun Wi-Fi ağını görür (konum çıkarımı için kullanılabilir).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.BLUETOOTH",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Bluetooth",
+      "baslik": "Bluetooth",
+      "aciklama": "Eşleşmiş Bluetooth cihazlarıyla iletişim kurar.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Medya",
+      "baslik": "Medya oynatma servisi",
+      "aciklama": "Müzik/video çalma servisi.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.POST_NOTIFICATIONS",
+      "koruma": "tehlikeli",
+      "risk": 1,
+      "kategori": "Bildirim",
+      "baslik": "Bildirim gösterme",
+      "aciklama": "Bildirim gönderebilir (Android 13+ sorulur).",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.READ_SYNC_SETTINGS",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Hesap",
+      "baslik": "Eşitleme ayarlarını okuma",
+      "aciklama": "Hesap eşitleme ayarlarını görür.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.USE_BIOMETRIC",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Kimlik",
+      "baslik": "Biyometrik doğrulama",
+      "aciklama": "Parmak izi/yüz ile doğrulama ister (veriyi görmez).",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.USE_FINGERPRINT",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Kimlik",
+      "baslik": "Parmak izi (eski)",
+      "aciklama": "Parmak izi ile doğrulama ister.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.WAKE_LOCK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Sistem",
+      "baslik": "Uykuyu engelleme",
+      "aciklama": "Ekran kapalıyken işlemciyi uyanık tutabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.anddoes.launcher.permission.UPDATE_COUNT",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "UPDATE_COUNT",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.android.vending.BILLING",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "Uygulama içi satın alma",
+      "aciklama": "Google Play üzerinden ödeme alır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.google.android.c2dm.permission.RECEIVE",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Bildirim",
+      "baslik": "Push bildirimi (FCM)",
+      "aciklama": "Firebase Cloud Messaging ile anlık bildirim alır.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.htc.launcher.permission.READ_SETTINGS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "READ_SETTINGS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.htc.launcher.permission.UPDATE_SHORTCUT",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "UPDATE_SHORTCUT",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.huawei.android.launcher.permission.CHANGE_BADGE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "CHANGE_BADGE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.huawei.android.launcher.permission.READ_SETTINGS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "READ_SETTINGS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "WRITE_SETTINGS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.majeur.launcher.permission.UPDATE_BADGE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "UPDATE_BADGE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.oppo.launcher.permission.READ_SETTINGS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "READ_SETTINGS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.oppo.launcher.permission.WRITE_SETTINGS",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "WRITE_SETTINGS",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.sec.android.provider.badge.permission.READ",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "READ",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.sec.android.provider.badge.permission.WRITE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "WRITE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.sonyericsson.home.permission.BROADCAST_BADGE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "BROADCAST_BADGE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "PROVIDER_INSERT_BADGE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "me.everything.badger.permission.BADGE_COUNT_READ",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "BADGE_COUNT_READ",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "me.everything.badger.permission.BADGE_COUNT_WRITE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "BADGE_COUNT_WRITE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "org.telegram.messenger.web.permission.MAPS_RECEIVE",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "MAPS_RECEIVE",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "android.permission.ACCESS_NETWORK_STATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Ağ",
+      "baslik": "Ağ durumunu görme",
+      "aciklama": "Bağlantı olup olmadığını görür.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.VIBRATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Cihaz",
+      "baslik": "Titreşim",
+      "aciklama": "Telefonu titretebilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "org.telegram.messenger.web.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "koruma": "imza",
+      "risk": 0,
+      "kategori": "Diğer",
+      "baslik": "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "aciklama": "Uygulamanın kendi iç izni (zararsız).",
+      "bilinen": true,
+      "koruma_tr": "İmza/Bağlama"
+    }
+  ],
+  "izleyiciler": [],
+  "sirlar": [
+    {
+      "tur": "Google API anahtarı",
+      "deger_maskeli": "AIza••••••••••••bvH8",
+      "seviye": "DÜŞÜK",
+      "kaynak": "DEX dizesi",
+      "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+      "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın."
+    },
+    {
+      "tur": "Google API anahtarı",
+      "deger_maskeli": "AIza••••••••••••IR6k",
+      "seviye": "DÜŞÜK",
+      "kaynak": "resources.arsc",
+      "aciklama": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.",
+      "oneri": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın."
+    }
+  ],
+  "ag": {
+    "url": [
+      "http://dashif.org/guidelines/last-segment-number",
+      "http://dashif.org/guidelines/thumbnail_tile",
+      "http://dashif.org/guidelines/trickmode",
+      "http://dashif.org/thumbnail_tile",
+      "http://g.co/dev/packagevisibility",
+      "http://jmathtex.sourceforge.net",
+      "http://maps.google.com/maps?q=",
+      "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f",
+      "http://maps.google.com/maps?saddr=&daddr=%f,%f",
+      "http://ns.google.com/photos/1.0/camera/",
+      "http://ns.google.com/photos/1.0/container/",
+      "http://ns.google.com/photos/1.0/container/item/",
+      "http://t.me/",
+      "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/",
+      "http://www.google.com",
+      "https://accounts.google.com/o/oauth2/revoke?token=",
+      "https://api.stripe.com/v1/tokens",
+      "https://api.twitch.tv/api/channels/",
+      "https://api.twitch.tv/kraken/streams/",
+      "https://attheme.org",
+      "https://coub.com/api/v2/coubs/",
+      "https://default.url",
+      "https://developer.apple.com/streaming/emsg-id3",
+      "https://developers.google.com/actions?invocation=",
+      "https://dns.google.com/resolve?name=",
+      "https://fcmregistrations.googleapis.com/v1/projects/",
+      "https://firebase.google.com/support/privacy/init-options",
+      "https://firebaseinstallations.googleapis.com/v1/",
+      "https://fragment.com",
+      "https://fragment.com/",
+      "https://fragment.com/gift/",
+      "https://fragment.com/username/",
+      "https://github.com/androidx/media/issues/1730",
+      "https://github.com/csstree/csstree/issues",
+      "https://instagram.com/",
+      "https://maps.googleapis",
+      "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d",
+      "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&markers=color:red%%7Csize:mid%%7C%.6f,%.6f&sensor=false",
+      "https://messenger.telegram.org/",
+      "https://mozilla.cloudflare-dns.com/dns-query?name=",
+      "https://nft.fragment.com/gift/",
+      "https://nft.fragment.com/number/",
+      "https://nft.fragment.com/username/",
+      "https://play.google.com/store/apps/details?id=com.google.android.webview",
+      "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+      "https://player.vimeo.com/video/",
+      "https://promote.telegram.org/guidelines",
+      "https://static-maps",
+      "https://stripe.com/api",
+      "https://stripe.com/docs/stripe.js",
+      "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=",
+      "https://t",
+      "https://t.me/",
+      "https://t.me/$",
+      "https://t.me/%1$s/s/%2$s",
+      "https://t.me/%1$s/s/live",
+      "https://t.me/+",
+      "https://t.me/+PublicChat",
+      "https://t.me/BotFather",
+      "https://t.me/BotFather?start=",
+      "https://t.me/BotFather?start=deletebot",
+      "https://t.me/addstyle/",
+      "https://t.me/boost/",
+      "https://t.me/boost/?c=",
+      "https://t.me/call/",
+      "https://t.me/giftcode/",
+      "https://t.me/joinchat/",
+      "https://t.me/m/",
+      "https://t.me/nft/",
+      "https://t.me/premiumbot?start=status",
+      "https://t.me/proxy?",
+      "https://t.me/socks?",
+      "https://t.me/stickers",
+      "https://t.me/webproxy?",
+      "https://telegram.org",
+      "https://telegram.org/",
+      "https://telegram.org/blog/telegram-stars",
+      "https://telegram.org/deactivate?phone=",
+      "https://telegram.org/dl",
+      "https://telegram.org/embed",
+      "https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card",
+      "https://tgb.smart-glocal.com/cds/v1/tokenize/card",
+      "https://tmessages2.firebaseio.com",
+      "https://toncenter.com/api/v3/transactions?hash=",
+      "https://tonviewer.com/",
+      "https://translate.googleapis.com/translate_a/single?client=gtx&sl=",
+      "https://twitter.com/",
+      "https://twitter.com/hashtag/",
+      "https://twitter.com/stripestatus",
+      "https://usher.ttvnw.net/api/channel/hls/",
+      "https://web.telegram.org/",
+      "https://www.google.com/resolve?name=",
+      "https://www.google.com/search?q=",
+      "https://www.instagram.com/explore/tags/",
+      "https://www.recaptcha.net/recaptcha/api3",
+      "https://www.youtube.com",
+      "https://www.youtube.com/embed/",
+      "https://www.youtube.com/get_video_info?",
+      "https://www.youtube.com/iframe_api",
+      "https://www.youtube.com/watch?v=",
+      "https://www.youtube.com/youtubei/v1/player?key=",
+      "https://x",
+      "https://youtrack.jetbrains.com/issue/KT-55980",
+      "https://youtube.com",
+      "https://youtube.googleapis.com/v/"
+    ],
+    "url_sayisi": 105,
+    "acik_url": [
+      "http://dashif.org/guidelines/last-segment-number",
+      "http://dashif.org/guidelines/thumbnail_tile",
+      "http://dashif.org/guidelines/trickmode",
+      "http://dashif.org/thumbnail_tile",
+      "http://g.co/dev/packagevisibility",
+      "http://jmathtex.sourceforge.net",
+      "http://maps.google.com/maps?q=",
+      "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f",
+      "http://maps.google.com/maps?saddr=&daddr=%f,%f",
+      "http://ns.google.com/photos/1.0/camera/",
+      "http://ns.google.com/photos/1.0/container/",
+      "http://ns.google.com/photos/1.0/container/item/",
+      "http://t.me/",
+      "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/",
+      "http://www.google.com"
+    ],
+    "ip": [],
+    "eposta": [
+      "an***@android.com",
+      "lo***@stel.com",
+      "re***@telegram.org",
+      "sm***@telegram.org",
+      "su***@stripe.com"
+    ],
+    "alan_adlari": [
+      "accounts.google.com",
+      "api.stripe.com",
+      "api.twitch.tv",
+      "attheme.org",
+      "coub.com",
+      "dashif.org",
+      "default.url",
+      "developer.apple.com",
+      "developers.google.com",
+      "dns.google.com",
+      "fcmregistrations.googleapis.com",
+      "firebase.google.com",
+      "firebaseinstallations.googleapis.com",
+      "fragment.com",
+      "g.co",
+      "github.com",
+      "instagram.com",
+      "jmathtex.sourceforge.net",
+      "maps.google.com",
+      "maps.googleapis",
+      "maps.googleapis.com",
+      "messenger.telegram.org",
+      "mozilla.cloudflare-dns.com",
+      "nft.fragment.com",
+      "ns.google.com",
+      "play.google.com",
+      "player.vimeo.com",
+      "promote.telegram.org",
+      "static-maps",
+      "stripe.com",
+      "suggestqueries.google.com",
+      "t",
+      "t.me",
+      "telegram.org",
+      "tgb-playground.smart-glocal.com",
+      "tgb.smart-glocal.com",
+      "tmessages2.firebaseio.com",
+      "toncenter.com",
+      "tonviewer.com",
+      "translate.googleapis.com",
+      "twitter.com",
+      "usher.ttvnw.net",
+      "web.telegram.org",
+      "www.aparat.com",
+      "www.google.com",
+      "www.instagram.com",
+      "www.recaptcha.net",
+      "www.youtube.com",
+      "x",
+      "youtrack.jetbrains.com",
+      "youtube.com",
+      "youtube.googleapis.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1",
+      "v2"
+    ],
+    "v1_dosyalari": [
+      "META-INF/CERT.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "L=Saint-Petersburg, O=VK, OU=VK, CN=Nikolay Kudashov",
+        "yayinci": "L=Saint-Petersburg, O=VK, OU=VK, CN=Nikolay Kudashov",
+        "sahip_cn": "Nikolay Kudashov",
+        "yayinci_cn": "Nikolay Kudashov",
+        "seri_no": "0x521f9d49",
+        "surum": 3,
+        "imza_algoritmasi": "SHA1withRSA",
+        "anahtar": "RSA 1024 bit",
+        "gecerlilik_baslangic": "2013-08-29T19:13:13Z",
+        "gecerlilik_bitis": "2038-08-23T19:13:13Z",
+        "sha256": "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1",
+        "sha1": "9723e5838612e9c7c08ca2c6573b6026d7a51f8f",
+        "md5": "26babc62540ef0c20bfc6bacf3d3b1f5",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+  },
+  "bilesenler": {
+    "toplam": 95,
+    "tur_sayilari": {
+      "activity": 21,
+      "activity-alias": 7,
+      "service": 34,
+      "receiver": 27,
+      "provider": 6
+    },
+    "disa_acik_korumasiz": {
+      "activity": [
+        "org.telegram.messenger.GoogleVoiceClientActivity",
+        "org.telegram.ui.LaunchActivity",
+        "org.telegram.ui.ShareActivity",
+        "org.telegram.ui.ExternalActionActivity",
+        "org.telegram.ui.ChatsWidgetConfigActivity",
+        "org.telegram.ui.ContactsWidgetConfigActivity",
+        "org.telegram.messenger.OpenChatReceiver",
+        "org.telegram.messenger.OpenAttachedMenuBotReceiver"
+      ],
+      "service": [
+        "org.telegram.messenger.GcmPushListenerService",
+        "org.telegram.messenger.GoogleVoiceClientService",
+        "org.telegram.messenger.SMSJobsNotification",
+        "org.telegram.messenger.AuthenticatorService",
+        "org.telegram.messenger.ContactsSyncAdapterService",
+        "org.telegram.messenger.BringAppForegroundService",
+        "org.telegram.messenger.NotificationsService",
+        "org.telegram.messenger.VideoEncodingService",
+        "org.telegram.ui.Stories.recorder.StoryUploadingService",
+        "org.telegram.messenger.ImportingService",
+        "org.telegram.messenger.LocationSharingService",
+        "org.telegram.messenger.MusicPlayerService",
+        "org.telegram.messenger.MusicBrowserService",
+        "org.telegram.messenger.WearAuthListenerService"
+      ],
+      "receiver": [
+        "org.telegram.messenger.SmsReceiver"
+      ],
+      "provider": [
+        "org.telegram.messenger.voip.CallNotificationSoundProvider"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

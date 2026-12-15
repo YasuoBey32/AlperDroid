@@ -1,0 +1,128 @@
+[*] Analiz ediliyor: telegram.apk
+    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | '_ \ / _ \ '__| | | | '__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|
+  Android APK güvenlik & gizlilik analizörü  ·  v1.0.0  ·  Eren Yılmaz (@YasuoBey32)
+  "Bu uygulama casus mu, beni takip ediyor mu?"
+
+
+┌─ UYGULAMA ────────────────────────────────────────────────────────────────────────────────────────
+  Ad                     Telegram
+  Paket                  org.telegram.messenger.web
+  Sürüm                  13.4.6 (kod 74219)
+  Android                min Android 6.0 (API 23)  ·  hedef Android 16 (API 36)
+  Dosya                  telegram.apk  ·  93.6 MB
+  SHA-256                aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520
+  İçerik                 73 izin · 95 bileşen · 4 DEX · 22385 sınıf · 4 yerel kütüphane
+  İmza                   v1 + v2
+  Sertifika              Nikolay Kudashov · RSA 1024 bit · SHA1withRSA
+  Yetenekler             acilista_baslama, arama_dinleyici, internet, overlay, sms_gonderme
+
+┌─ KARNE ───────────────────────────────────────────────────────────────────────────────────────────
+  Gizlilik   ████████████████░░░░░░░░  66/100  CC  Orta. Belirgin riskler var.
+  Güvenlik   ████████████████░░░░░░░░  67/100  CC  Orta. Belirgin riskler var.
+   KRİTİK 0    YÜKSEK 0    ORTA 11    DÜŞÜK 24    BİLGİ 3 
+
+    KARAR: DİKKAT    Gizlilik 66/100, güvenlik 67/100.
+
+┌─ BULGULAR (38) ───────────────────────────────────────────────────────────────────────────────────
+  ▲ ORTA   Şifresiz (HTTP) trafiğe izin veriliyor
+           Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel,
+           okul) trafiği okuyup değiştirebilir.
+  ▲ ORTA   Kod içinden SMS gönderimi
+           Kod içinden SMS gönderiyor.
+  ▲ ORTA   Ekran kaydı / yansıtma
+           Ekran kaydı/ekran görüntüsü yakalama başlatıyor. Ekranı sanal ekrana yansıtıyor (ekran
+           akışı / VNC benzeri uzaktan izleme).
+  ▲ ORTA   İzinsiz dışa açık içerik sağlayıcı (1)
+           Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL
+           enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür.
+  ▲ ORTA   İzinsiz dışa açık servis (14)
+           Cihazdaki herhangi bir uygulama bu servisleri başlatabilir/bağlanabilir ve beklenmeyen
+           işlemler tetikleyebilir.
+  ▲ ORTA   Arama geçmişini okuma izni
+           Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel
+           izinlerindendir.
+  ▲ ORTA   Mikrofonla ses kaydı izni
+           Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için
+           kullanır.
+  ▲ ORTA   SMS gönderme izni
+           Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura
+           şişirmek veya rehberine zararlı link yaymak için kullanılır.
+  ▲ ORTA   Diğer uygulamaların üzerinde gösterme (overlay) izni
+           Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının
+           üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.
+  ▲ ORTA   SMS gönderme + İnternet + Açılışta başlama
+           Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili.
+  ▲ ORTA   Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)
+           İnternetten başka APK indirip kurdurabilir. 'Dropper' zararlılar masum görünür, asıl
+           zararlıyı sonradan indirir.
+  ● DÜŞÜK  Şifresiz HTTP adresleri (15)
+  ● DÜŞÜK  Emülatör / Frida / Xposed tespiti (analiz karşıtı)
+  ● DÜŞÜK  Bileşen/simge açıp kapatma
+  ● DÜŞÜK  Mikrofon kaydı
+  ● DÜŞÜK  Kalıcı cihaz/SIM kimliklerini okuma
+  ● DÜŞÜK  Panoyu okuma
+  ● DÜŞÜK  Yüklü uygulamaları listeleme
+  ● DÜŞÜK  WebView JavaScript köprüsü
+  ● DÜŞÜK  Sürekli konum/Wi-Fi taraması
+  ● DÜŞÜK  İzinsiz dışa açık yayın alıcısı (1)
+  ● DÜŞÜK  Zayıf imza algoritması: SHA1withRSA
+  ● DÜŞÜK  Kısa RSA anahtarı (1024 bit)
+  ● DÜŞÜK  Hassas konum (GPS) izni
+  ● DÜŞÜK  Doğrudan arama yapma izni
+  ● DÜŞÜK  Kamera izni
+  ● DÜŞÜK  Rehberi okuma izni
+  ● DÜŞÜK  Uygulama yükleme isteği izni
+  ● DÜŞÜK  Ekran kaydı servisi izni
+  ● DÜŞÜK  Hesapları yönetme izni
+  ● DÜŞÜK  Depolamayı okuma izni
+  ● DÜŞÜK  Rehberi değiştirme izni
+  ● DÜŞÜK  Depolamaya yazma izni
+  ● DÜŞÜK  Geniş kişisel veri erişimi (mikrofon, kamera, arama/rehber)
+  ● DÜŞÜK  Gömülü sır: Google API anahtarı (2)
+  … 3 bulgu daha (tümü için -v / --ayrinti ya da HTML/JSON rapor).
+
+┌─ İZİNLER (73, 14 yüksek riskli) ──────────────────────────────────────────────────────────────────
+   8 Arama geçmişini okuma              READ_CALL_LOG
+   8 Mikrofonla ses kaydı               RECORD_AUDIO
+   8 SMS gönderme                       SEND_SMS
+   8 Diğer uygulamaların üzerinde göste SYSTEM_ALERT_WINDOW
+   7 Hassas konum (GPS)                 ACCESS_FINE_LOCATION
+   7 Doğrudan arama yapma               CALL_PHONE
+   7 Kamera                             CAMERA
+   7 Rehberi okuma                      READ_CONTACTS
+   7 Uygulama yükleme isteği            REQUEST_INSTALL_PACKAGES
+   6 Ekran kaydı servisi                FOREGROUND_SERVICE_MEDIA_PROJECTION
+   6 Hesapları yönetme                  MANAGE_ACCOUNTS
+   6 Depolamayı okuma                   READ_EXTERNAL_STORAGE
+   6 Rehberi değiştirme                 WRITE_CONTACTS
+   6 Depolamaya yazma                   WRITE_EXTERNAL_STORAGE
+  … diğer 59 izin düşük riskli.
+
+┌─ İZLEYİCİLER (0) ─────────────────────────────────────────────────────────────────────────────────
+  ✔ Bilinen izleyici SDK bulunmadı.
+
+┌─ AĞ (52 alan adı, 105 URL, 15 şifresiz) ──────────────────────────────────────────────────────────
+  → accounts.google.com
+  → api.stripe.com
+  → api.twitch.tv
+  → attheme.org
+  → coub.com
+  → dashif.org
+  → default.url
+  → developer.apple.com
+  → developers.google.com
+  → dns.google.com
+  → fcmregistrations.googleapis.com
+  → firebase.google.com
+  … 40 alan adı daha
+
+┌─ GÖMÜLÜ SIRLAR (2) ───────────────────────────────────────────────────────────────────────────────
+  DÜŞÜK  Google API anahtarı  AIza••••••••••••bvH8
+  DÜŞÜK  Google API anahtarı  AIza••••••••••••IR6k
+
+  Süre: 1.62 sn  ·  VirusTotal: https://www.virustotal.com/gui/file/aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520

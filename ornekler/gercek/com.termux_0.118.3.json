@@ -1,0 +1,504 @@
+{
+  "arac": "AlperDroid",
+  "dosya": "com.termux.apk",
+  "tarih": "2026-12-15T14:37:38",
+  "sure_sn": 0.72,
+  "uygulama": {
+    "dosya_adi": "com.termux.apk",
+    "boyut": 113880067,
+    "md5": "35c8e0ca2faa591076a5b01dfebf0128",
+    "sha1": "853b09e6a70e1de4277ad79f7c92a42fb7615314",
+    "sha256": "e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec",
+    "paket": "com.termux",
+    "ad": "Termux",
+    "ad_tr": "Termux",
+    "surum_adi": "0.118.3",
+    "surum_kodu": 1002,
+    "min_sdk": 24,
+    "min_android": "Android 7.0",
+    "hedef_sdk": 28,
+    "hedef_android": "Android 9",
+    "derleme_sdk": 30,
+    "uygulama_sinifi": "com.termux.app.TermuxApplication",
+    "izin_sayisi": 15,
+    "bilesen_sayisi": 12,
+    "dex_sayisi": 1,
+    "sinif_sayisi": 2696,
+    "dize_sayisi": 26498,
+    "yerel_mimariler": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "yerel_kutuphane_sayisi": 2,
+    "dil_sayisi": 85,
+    "dosya_sayisi": 738,
+    "baslatici_simgesi": true,
+    "imza_semalari": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "virustotal": "https://www.virustotal.com/gui/file/e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec",
+    "yetenekler": [
+      "internet",
+      "overlay"
+    ],
+    "ag_guvenlik": {
+      "yapilandirma_dosyasi": false,
+      "sifresiz_trafik": false,
+      "sifresiz_alanlar": [],
+      "kullanici_sertifikalarina_guven": false,
+      "sertifika_sabitleme": false
+    },
+    "cerceveler": [],
+    "paketleyiciler": []
+  },
+  "karar": "GÜVENLİ",
+  "karar_nedeni": "Ciddi bir zararlı/casus göstergesi bulunmadı.",
+  "puan": {
+    "gizlilik": {
+      "puan": 94,
+      "harf": "AA",
+      "yorum": "Örnek davranış. Gizliliğine ve güvenliğine saygılı."
+    },
+    "guvenlik": {
+      "puan": 80,
+      "harf": "BB",
+      "yorum": "İyi. Birkaç noktaya dikkat."
+    }
+  },
+  "sayim": {
+    "KRİTİK": 0,
+    "YÜKSEK": 0,
+    "ORTA": 5,
+    "DÜŞÜK": 7,
+    "BİLGİ": 2
+  },
+  "bulgular": [
+    {
+      "seviye": "ORTA",
+      "baslik": "Sistem izni isteniyor: Güvenli ayarları değiştirme",
+      "aciklama": "Erişilebilirlik servislerini açmak dahil kritik ayarları değiştirebilir (ADB ile verilebilir). Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.",
+      "oneri": "Uygulamanın neden bu sistem iznini istediğini sorgulayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_SECURE_SETTINGS"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.WRITE_SECURE_SETTINGS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Tüm dosyalara erişim izni",
+      "aciklama": "Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.MANAGE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.MANAGE_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Sistem izni isteniyor: Sistem günlüklerini okuma",
+      "aciklama": "Diğer uygulamaların günlük (log) kayıtlarını okuyabilir; içlerinde hassas veri olabilir. Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.",
+      "oneri": "Uygulamanın neden bu sistem iznini istediğini sorgulayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.READ_LOGS"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.READ_LOGS"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay) izni",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.SYSTEM_ALERT_WINDOW"
+    },
+    {
+      "seviye": "ORTA",
+      "baslik": "Sistem izni isteniyor: Sistem durumu dökümü",
+      "aciklama": "Sistem servislerinin iç durumunu okur. Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.",
+      "oneri": "Uygulamanın neden bu sistem iznini istediğini sorgulayın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.DUMP"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.DUMP"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Emülatör / Frida / Xposed tespiti (analiz karşıtı)",
+      "aciklama": "Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır.",
+      "oneri": "",
+      "kategori": "analiz_karsiti",
+      "kanit": [
+        "lsposed"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "dize:anti-analiz"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kabuk komutu çalıştırma",
+      "aciklama": "Kabuk (shell) komutu çalıştırıyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Ljava/lang/Runtime;.exec"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "api:komut_calistirma"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Panoyu okuma",
+      "aciklama": "Panoyu (kopyaladığın metni) okuyor.",
+      "oneri": "",
+      "kategori": "api",
+      "kanit": [
+        "Landroid/content/ClipboardManager;.getPrimaryClip"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "api:pano"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Uygulama yükleme isteği izni",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "oneri": "Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Kullanım istatistikleri izni",
+      "aciklama": "Hangi uygulamayı ne zaman, ne kadar kullandığını görür; ön plandaki uygulamayı tespit edip overlay saldırısı zamanlamak için kullanılır.",
+      "oneri": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.PACKAGE_USAGE_STATS"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "izin:android.permission.PACKAGE_USAGE_STATS"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Depolamaya yazma izni",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "oneri": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+      "kategori": "izin",
+      "kanit": [
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "etki": "gizlilik",
+      "kimlik": "izin:android.permission.WRITE_EXTERNAL_STORAGE"
+    },
+    {
+      "seviye": "DÜŞÜK",
+      "baslik": "Eski hedef SDK (28)",
+      "aciklama": "Uygulama Android 9 davranışını hedefliyor; daha yeni Android'lerin gizlilik korumalarından (paket görünürlüğü, kapsamlı depolama vb.) kısmen muaf.",
+      "oneri": "Geliştiriciyseniz targetSdkVersion'ı güncelleyin (Google Play şu an en az 34-35 istiyor).",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "targetSdkVersion=28"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "manifest:targetSdk"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Dışa açık etkinlik (3)",
+      "aciklama": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.",
+      "oneri": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+      "kategori": "bilesen",
+      "kanit": [
+        ".app.activities.SettingsActivity",
+        ".filepicker.TermuxFileReceiverActivity",
+        ".HomeActivity"
+      ],
+      "etki": "yok",
+      "kimlik": "bilesen:activity"
+    },
+    {
+      "seviye": "BİLGİ",
+      "baslik": "Paylaşılan kullanıcı kimliği: com.termux",
+      "aciklama": "Aynı geliştiricinin diğer uygulamalarıyla verilerini paylaşabilir (kullanımdan kaldırılmış özellik).",
+      "oneri": "",
+      "kategori": "yapilandirma",
+      "kanit": [
+        "com.termux"
+      ],
+      "etki": "guvenlik",
+      "kimlik": "manifest:sharedUserId"
+    }
+  ],
+  "izinler": [
+    {
+      "ad": "android.permission.WRITE_SECURE_SETTINGS",
+      "koruma": "sistem",
+      "risk": 9,
+      "kategori": "Sistem",
+      "baslik": "Güvenli ayarları değiştirme",
+      "aciklama": "Erişilebilirlik servislerini açmak dahil kritik ayarları değiştirebilir (ADB ile verilebilir).",
+      "bilinen": true,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.MANAGE_EXTERNAL_STORAGE",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Depolama",
+      "baslik": "Tüm dosyalara erişim",
+      "aciklama": "Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.READ_LOGS",
+      "koruma": "sistem",
+      "risk": 8,
+      "kategori": "Sistem",
+      "baslik": "Sistem günlüklerini okuma",
+      "aciklama": "Diğer uygulamaların günlük (log) kayıtlarını okuyabilir; içlerinde hassas veri olabilir.",
+      "bilinen": true,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.SYSTEM_ALERT_WINDOW",
+      "koruma": "ozel",
+      "risk": 8,
+      "kategori": "Sistem",
+      "baslik": "Diğer uygulamaların üzerinde gösterme (overlay)",
+      "aciklama": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.DUMP",
+      "koruma": "sistem",
+      "risk": 7,
+      "kategori": "Sistem",
+      "baslik": "Sistem durumu dökümü",
+      "aciklama": "Sistem servislerinin iç durumunu okur.",
+      "bilinen": true,
+      "koruma_tr": "Sistem"
+    },
+    {
+      "ad": "android.permission.REQUEST_INSTALL_PACKAGES",
+      "koruma": "ozel",
+      "risk": 7,
+      "kategori": "Kurulum",
+      "baslik": "Uygulama yükleme isteği",
+      "aciklama": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.PACKAGE_USAGE_STATS",
+      "koruma": "ozel",
+      "risk": 6,
+      "kategori": "Sistem",
+      "baslik": "Kullanım istatistikleri",
+      "aciklama": "Hangi uygulamayı ne zaman, ne kadar kullandığını görür; ön plandaki uygulamayı tespit edip overlay saldırısı zamanlamak için kullanılır.",
+      "bilinen": true,
+      "koruma_tr": "Özel erişim (Ayarlar)"
+    },
+    {
+      "ad": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "koruma": "tehlikeli",
+      "risk": 6,
+      "kategori": "Depolama",
+      "baslik": "Depolamaya yazma",
+      "aciklama": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.",
+      "bilinen": true,
+      "koruma_tr": "Tehlikeli (sorulur)"
+    },
+    {
+      "ad": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+      "koruma": "normal",
+      "risk": 4,
+      "kategori": "Sistem",
+      "baslik": "Pil optimizasyonunu atlama",
+      "aciklama": "Sistemin onu uyutmasını engelleyerek sürekli arka planda çalışabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.FOREGROUND_SERVICE",
+      "koruma": "normal",
+      "risk": 2,
+      "kategori": "Sistem",
+      "baslik": "Ön plan servisi",
+      "aciklama": "Bildirimle sürekli çalışan servis başlatabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.INTERNET",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Ağ",
+      "baslik": "İnternet erişimi",
+      "aciklama": "İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.WAKE_LOCK",
+      "koruma": "normal",
+      "risk": 1,
+      "kategori": "Sistem",
+      "baslik": "Uykuyu engelleme",
+      "aciklama": "Ekran kapalıyken işlemciyi uyanık tutabilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "com.android.alarm.permission.SET_ALARM",
+      "koruma": "ozel_tanimli",
+      "risk": 1,
+      "kategori": "Diğer",
+      "baslik": "SET_ALARM",
+      "aciklama": "Üçüncü taraf (uygulama/üretici) tanımlı izin.",
+      "bilinen": false,
+      "koruma_tr": "Uygulama tanımlı"
+    },
+    {
+      "ad": "android.permission.ACCESS_NETWORK_STATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Ağ",
+      "baslik": "Ağ durumunu görme",
+      "aciklama": "Bağlantı olup olmadığını görür.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    },
+    {
+      "ad": "android.permission.VIBRATE",
+      "koruma": "normal",
+      "risk": 0,
+      "kategori": "Cihaz",
+      "baslik": "Titreşim",
+      "aciklama": "Telefonu titretebilir.",
+      "bilinen": true,
+      "koruma_tr": "Normal"
+    }
+  ],
+  "izleyiciler": [],
+  "sirlar": [],
+  "ag": {
+    "url": [
+      "https://f-droid.org/en/packages/com.termux.styling",
+      "https://github.com/termux/game-packages/issues",
+      "https://github.com/termux/science-packages/issues",
+      "https://github.com/termux/termux-api",
+      "https://github.com/termux/termux-api/issues",
+      "https://github.com/termux/termux-app",
+      "https://github.com/termux/termux-app/issues",
+      "https://github.com/termux/termux-app/wiki",
+      "https://github.com/termux/termux-app/wiki/RUN_COMMAND-Intent",
+      "https://github.com/termux/termux-boot",
+      "https://github.com/termux/termux-boot/issues",
+      "https://github.com/termux/termux-float",
+      "https://github.com/termux/termux-float/issues",
+      "https://github.com/termux/termux-packages",
+      "https://github.com/termux/termux-packages/issues",
+      "https://github.com/termux/termux-packages/wiki",
+      "https://github.com/termux/termux-root-packages/issues",
+      "https://github.com/termux/termux-styling",
+      "https://github.com/termux/termux-styling/issues",
+      "https://github.com/termux/termux-tasker",
+      "https://github.com/termux/termux-tasker/issues",
+      "https://github.com/termux/termux-widget",
+      "https://github.com/termux/termux-widget/issues",
+      "https://github.com/termux/unstable-packages/issues",
+      "https://github.com/termux/x11-packages/issues",
+      "https://termux.dev/donate",
+      "https://wiki.termux.com",
+      "https://wiki.termux.com/",
+      "https://www.reddit.com/r/termux"
+    ],
+    "url_sayisi": 29,
+    "acik_url": [],
+    "ip": [],
+    "eposta": [
+      "su***@termux.dev"
+    ],
+    "alan_adlari": [
+      "f-droid.org",
+      "github.com",
+      "termux.dev",
+      "wiki.termux.com",
+      "www.reddit.com"
+    ]
+  },
+  "sertifika": {
+    "semalar": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "v1_dosyalari": [
+      "META-INF/84D3000E.RSA"
+    ],
+    "google_play_frosting": false,
+    "kaynak_damgasi": false,
+    "sertifikalar": [
+      {
+        "sahip": "C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid",
+        "yayinci": "C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid",
+        "sahip_cn": "FDroid",
+        "yayinci_cn": "FDroid",
+        "seri_no": "0xcd73f88",
+        "surum": 3,
+        "imza_algoritmasi": "SHA256withRSA",
+        "anahtar": "RSA 2048 bit",
+        "gecerlilik_baslangic": "2015-10-26T07:35:59Z",
+        "gecerlilik_bitis": "2043-03-13T07:35:59Z",
+        "sha256": "228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42",
+        "sha1": "e8754a2c614392071d27021bbcdfb8dda7e0711c",
+        "md5": "bd0f4d846b76723a98d977339500fcf0",
+        "kendinden_imzali": true
+      }
+    ],
+    "hatalar": [],
+    "virustotal": "https://www.virustotal.com/gui/file/e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec"
+  },
+  "bilesenler": {
+    "toplam": 12,
+    "tur_sayilari": {
+      "activity": 5,
+      "activity-alias": 1,
+      "service": 2,
+      "receiver": 2,
+      "provider": 2
+    },
+    "disa_acik_korumasiz": {
+      "activity": [
+        "com.termux.app.activities.SettingsActivity",
+        "com.termux.filepicker.TermuxFileReceiverActivity"
+      ],
+      "activity-alias": [
+        "com.termux.HomeActivity"
+      ]
+    },
+    "baslatici_var": true
+  },
+  "uyarilar": []
+}

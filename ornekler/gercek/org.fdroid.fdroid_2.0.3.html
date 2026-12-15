@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlperDroid · F-Droid</title><style>
+:root{--bg:#0b0f0c;--kart:#111814;--kart2:#16201a;--cizgi:#1f2d24;--yazi:#d7e5dc;--soluk:#7f9888;
+--yesil:#39ff88;--yesil2:#1fbf62;--kirmizi:#ff4d5e;--turuncu:#ff9f43;--sari:#ffd84d;--mavi:#5ab0ff;--gri:#8a9a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);
+font:15px/1.55 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--yesil)}.kap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+header{border:1px solid var(--cizgi);background:linear-gradient(135deg,#0f1a13,#0b0f0c);border-radius:14px;padding:22px 24px;
+position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(57,255,136,.035) 0 1px,transparent 1px 3px)}
+pre.afis{color:var(--yesil);margin:0 0 6px;font-size:11px;line-height:1.15;text-shadow:0 0 8px rgba(57,255,136,.45)}
+h1{margin:6px 0 2px;font-size:24px}h2{font-size:17px;color:var(--yesil);margin:34px 0 12px;letter-spacing:.5px}
+h2:before{content:"▍";color:var(--yesil2)}.soluk{color:var(--soluk)}.kucuk{font-size:12.5px}
+.izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.karar{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.karar.guvenli{background:rgba(57,255,136,.14);color:var(--yesil);border:1px solid var(--yesil2)}
+.karar.dikkat{background:rgba(255,216,77,.12);color:var(--sari);border:1px solid #b89a2c}
+.karar.tehlikeli{background:rgba(255,77,94,.15);color:var(--kirmizi);border:1px solid #b33544;
+box-shadow:0 0 18px rgba(255,77,94,.25)}
+.puan{display:flex;align-items:center;gap:16px}.puan svg{flex:none}.puan .harf{font-size:30px;font-weight:800}
+.sayac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.etk{padding:3px 10px;border-radius:20px;font-size:12.5px;
+font-weight:700;border:1px solid transparent;cursor:pointer;user-select:none}
+.etk.krt{background:#ff4d5e;color:#fff}.etk.yks{background:rgba(255,77,94,.16);color:#ff7a87;border-color:#7a2a33}
+.etk.ort{background:rgba(255,159,67,.14);color:var(--turuncu);border-color:#6d4a22}
+.etk.dsk{background:rgba(90,176,255,.12);color:var(--mavi);border-color:#24496b}
+.etk.blg{background:rgba(138,154,144,.12);color:var(--gri);border-color:#3a463f}.etk.kapali{opacity:.3}
+.bulgu{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--gri);border-radius:10px;
+padding:12px 16px;margin:10px 0}.bulgu.krt{border-left-color:#ff4d5e;background:#1a1113}.bulgu.yks{border-left-color:#ff7a87}
+.bulgu.ort{border-left-color:var(--turuncu)}.bulgu.dsk{border-left-color:var(--mavi)}
+.bulgu h3{margin:0 0 4px;font-size:15px}.bulgu p{margin:6px 0}.oneri{color:var(--yesil)}.oneri:before{content:"➜ "}
+.kanit{margin:6px 0 0;padding:8px 10px;background:#0a0e0b;border-radius:6px;color:var(--soluk);font-size:12.5px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cizgi);
+vertical-align:top}th{color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+td.risk{font-weight:800;text-align:center;width:48px}.r-y{color:var(--kirmizi)}.r-o{color:var(--turuncu)}.r-d{color:var(--mavi)}.r-g{color:var(--gri)}
+.kaydir{max-height:520px;overflow:auto;border:1px solid var(--cizgi);border-radius:10px}
+code,.mono{font-family:inherit;color:#b8f5cf;word-break:break-all}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--yesil)}pre.xml{max-height:560px;overflow:auto;font-size:12px;color:#a9c7b4}
+.rozet{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:6px;background:var(--kart2);
+border:1px solid var(--cizgi);font-size:12.5px}.arti{color:var(--kirmizi)}.eksi{color:var(--yesil)}
+footer{margin-top:40px;color:var(--soluk);font-size:12.5px;text-align:center}
+@media print{body{background:#fff;color:#000}.kart,.bulgu{break-inside:avoid}}
+</style></head><body><div class="kap"><header><pre class="afis">    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | &#x27;_ \ / _ \ &#x27;__| | | | &#x27;__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|</pre><div class="soluk">Android APK güvenlik &amp; gizlilik raporu</div><h1>F-Droid</h1><div class="mono">org.fdroid.fdroid · v2.0.3 (kod 2000053)</div><div class="karar guvenli">KARAR: GÜVENLİ</div> <span class="soluk">Ciddi bir zararlı/casus göstergesi bulunmadı.</span></header><h2>KARNE</h2><div class="izgara"><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#39ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="177.3 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#39ff88" font-family="monospace">83</text></svg><div><div class="soluk">Gizlilik</div><div class="harf" style="color:#39ff88">BB</div><div class="soluk kucuk">/100</div></div></div><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#39ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="170.9 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#39ff88" font-family="monospace">80</text></svg><div><div class="soluk">Güvenlik</div><div class="harf" style="color:#39ff88">BB</div><div class="soluk kucuk">/100</div></div></div><div class="kart"><div class="soluk">Bulgu dağılımı</div><div class="sayac"><span class="etk krt" data-s="krt">KRİTİK 0</span><span class="etk yks" data-s="yks">YÜKSEK 0</span><span class="etk ort" data-s="ort">ORTA 4</span><span class="etk dsk" data-s="dsk">DÜŞÜK 15</span><span class="etk blg" data-s="blg">BİLGİ 3</span></div><div class="soluk kucuk" style="margin-top:10px">Etiketlere tıklayarak filtreleyin.</div></div><div class="kart"><div class="soluk">Özet</div><div>31 izin · 1 izleyici<br>51 alan adı · 0 sır<br>36 bileşen · 24530 sınıf</div></div></div><h2>UYGULAMA</h2><div class="kart"><table><tr><th style="width:190px">Dosya</th><td class="mono">org.fdroid.fdroid.apk</td></tr><tr><th style="width:190px">Boyut</th><td class="mono">12.774.751 bayt</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">f451cb3973e5fda76741997ed6489aa990e9fbaa</td></tr><tr><th style="width:190px">MD5</th><td class="mono">659ed77b4ec24a6c0ff0e248d8ccd873</td></tr><tr><th style="width:190px">Min Android</th><td class="mono">Android 7.0 (API 24)</td></tr><tr><th style="width:190px">Hedef Android</th><td class="mono">Android 17 (API 37)</td></tr><tr><th style="width:190px">Uygulama sınıfı</th><td class="mono">org.fdroid.App</td></tr><tr><th style="width:190px">İmza şemaları</th><td class="mono">v1, v2, v3</td></tr><tr><th style="width:190px">Yerel mimariler</th><td class="mono">arm64-v8a, armeabi-v7a, x86, x86_64</td></tr><tr><th style="width:190px">Çerçeveler</th><td class="mono">—</td></tr><tr><th style="width:190px">Yetenekler</th><td class="mono">acilista_baslama, internet, tum_paketler</td></tr><tr><th style="width:190px">VirusTotal</th><td class="mono"><a href="https://www.virustotal.com/gui/file/dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959">hash ile ara</a></td></tr></table></div><h2>BULGULAR (22)</h2><input id="ara" placeholder="Bulgularda ara…" style="width:100%;padding:9px 12px;background:#0a0e0b;border:1px solid #1f2d24;border-radius:8px;color:#d7e5dc;font:inherit"><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Şifresiz (HTTP) trafiğe izin veriliyor</h3><p>Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.</p><p class="oneri">Geliştiriciyseniz usesCleartextTraffic=&quot;false&quot; yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.</p><div class="kanit">network_security_config: base-config cleartextTrafficPermitted=true</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Kullanıcının yüklediği sertifikalara güveniliyor</h3><p>Uygulama, kullanıcı tarafından yüklenen kök sertifikalara güveniyor; cihaza sahte sertifika yükletilirse (ör. kurumsal/kötü niyetli profil) HTTPS trafiği okunabilir.</p><p class="oneri">Geliştiriciyseniz &lt;certificates src=&quot;user&quot;/&gt; satırını yalnızca debug-overrides içinde kullanın.</p><div class="kanit">&lt;certificates src=&quot;user&quot;/&gt;</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Tüm dosyalara erişim izni</h3><p>Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.MANAGE_EXTERNAL_STORAGE</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)</h3><p>İnternetten başka APK indirip kurdurabilir. &#x27;Dropper&#x27; zararlılar masum görünür, asıl zararlıyı sonradan indirir.</p><p class="oneri">Uygulama bir mağaza/güncelleyici değilse &#x27;Bilinmeyen uygulamaları yükle&#x27; iznini kapatın.</p><div class="kanit">acilista_baslama
+REQUEST_INSTALL_PACKAGES
+internet</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Şifresiz HTTP adresleri (9)</h3><p>Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.</p><p class="oneri">Geliştiriciyseniz tüm uç noktaları HTTPS&#x27;e taşıyın.</p><div class="kanit">http://logback.qos.ch/codes.html
+http://logback.qos.ch/codes.html#1andOnly1
+http://logback.qos.ch/codes.html#appender_order
+http://logback.qos.ch/codes.html#layoutInsteadOfEncoder
+http://logback.qos.ch/codes.html#missingRightParenthesis
+http://logback.qos.ch/codes.html#sat_missing_integer_token
+http://logback.qos.ch/codes.html#tbr_fnp_not_set
+http://logback.qos.ch/manual/
+http://wifi-not-enabled</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kabuk komutu çalıştırma</h3><p>Kabuk (shell) komutu çalıştırıyor.</p><div class="kanit">Ljava/lang/Runtime;.exec</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Bileşen/simge açıp kapatma</h3><p>Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.</p><div class="kanit">Landroid/content/pm/PackageManager;.setComponentEnabledSetting</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kalıcı cihaz/SIM kimliklerini okuma</h3><p>IMEI/cihaz kimliğini okuyor.</p><div class="kanit">Landroid/telephony/TelephonyManager;.getDeviceId</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Panoyu okuma</h3><p>Panoyu (kopyaladığın metni) okuyor.</p><div class="kanit">Landroid/content/ClipboardManager;.getPrimaryClip</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Yüklü uygulamaları listeleme</h3><p>Yüklü uygulamaları listeliyor.</p><div class="kanit">Landroid/content/pm/PackageManager;.getInstalledPackages</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Uygulama kurulum oturumu başlatma</h3><p>Başka bir uygulamanın kurulumunu başlatıyor (dropper davranışı olabilir).</p><div class="kanit">Landroid/content/pm/PackageInstaller;.createSession</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Hata ayıklayıcı tespiti</h3><p>Hata ayıklayıcı bağlı mı diye kontrol ediyor (analiz karşıtı).</p><div class="kanit">Landroid/os/Debug;.isDebuggerConnected</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Zayıf imza algoritması: SHA1withRSA</h3><p>Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür.</p><p class="oneri">Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin.</p><div class="kanit">SHA1withRSA</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kamera izni</h3><p>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</p><p class="oneri">Kamerayı &#x27;Her seferinde sor&#x27; olarak ayarlayın.</p><div class="kanit">android.permission.CAMERA</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Uygulama yükleme isteği izni</h3><p>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</p><p class="oneri">Ayarlar &gt; Özel uygulama erişimi &gt; Bilinmeyen uygulamaları yükle&#x27;den izni kaldırın.</p><div class="kanit">android.permission.REQUEST_INSTALL_PACKAGES</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Tüm uygulamaları listeleme izni</h3><p>Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.</p><p class="oneri">Bu özel izni Ayarlar &gt; Uygulamalar &gt; Özel uygulama erişimi&#x27;nden kapatın.</p><div class="kanit">android.permission.QUERY_ALL_PACKAGES</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Depolamayı okuma izni</h3><p>Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.READ_EXTERNAL_STORAGE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Depolamaya yazma izni</h3><p>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.WRITE_EXTERNAL_STORAGE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> 1 izleyici SDK tespit edildi (0 reklam)</h3><p>Uygulamaya gömülü üçüncü taraf izleme kütüphaneleri, ne yaptığını, cihaz kimliklerini ve bazen konumunu bu şirketlerin sunucularına gönderir.</p><p class="oneri">Ayarlar &gt; Google &gt; Reklamlar &gt; &#x27;Reklam kimliğini sil&#x27; yapın; mümkünse izleyicisiz alternatif (F-Droid) uygulamaları tercih edin. Özel DNS (ör. dns.adguard-dns.com) izleyicileri azaltır.</p><div class="kanit">ACRA</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Dışa açık etkinlik (3)</h3><p>Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.</p><p class="oneri">Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.</p><div class="kanit">org.fdroid.ui.panic.PanicActivity
+org.fdroid.ui.panic.PanicResponderActivity
+org.fdroid.MainActivity</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> İzleyici: ACRA</h3><p>Kategori: Çökme raporlama. Uygulama kullanımını ölçer.</p><div class="kanit">org.acra.ACRA</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Telefon açılınca otomatik başlıyor</h3><p>Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.</p><div class="kanit">androidx.work.impl.background.systemalarm.RescheduleReceiver</div></div><h2>İZİNLER (31)</h2><div class="kaydir"><table><tr><th>Risk</th><th>İzin</th><th>Koruma</th><th>Kategori</th><th>Açıklama</th></tr><tr><td class="risk r-y">8</td><td><b>Tüm dosyalara erişim</b><br><code>android.permission.MANAGE_EXTERNAL_STORAGE</code></td><td>Özel erişim (Ayarlar)</td><td>Depolama</td><td>Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.</td></tr><tr><td class="risk r-o">7</td><td><b>Kamera</b><br><code>android.permission.CAMERA</code></td><td>Tehlikeli (sorulur)</td><td>Kamera</td><td>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</td></tr><tr><td class="risk r-o">7</td><td><b>Uygulama yükleme isteği</b><br><code>android.permission.REQUEST_INSTALL_PACKAGES</code></td><td>Özel erişim (Ayarlar)</td><td>Kurulum</td><td>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</td></tr><tr><td class="risk r-o">6</td><td><b>Tüm uygulamaları listeleme</b><br><code>android.permission.QUERY_ALL_PACKAGES</code></td><td>Normal</td><td>Sistem</td><td>Telefonundaki tüm uygulamaların listesini görür. Bankacılık trojanları hangi bankayı kullandığını bu yolla öğrenir. Google Play bu izni kısıtlar.</td></tr><tr><td class="risk r-o">6</td><td><b>Depolamayı okuma</b><br><code>android.permission.READ_EXTERNAL_STORAGE</code></td><td>Tehlikeli (sorulur)</td><td>Depolama</td><td>Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.</td></tr><tr><td class="risk r-o">6</td><td><b>Depolamaya yazma</b><br><code>android.permission.WRITE_EXTERNAL_STORAGE</code></td><td>Tehlikeli (sorulur)</td><td>Depolama</td><td>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Yaklaşık konum</b><br><code>android.permission.ACCESS_COARSE_LOCATION</code></td><td>Tehlikeli (sorulur)</td><td>Konum</td><td>Baz istasyonu/Wi-Fi ile semt düzeyinde konumunu öğrenebilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Sistem ayarlarını değiştirme</b><br><code>android.permission.WRITE_SETTINGS</code></td><td>Özel erişim (Ayarlar)</td><td>Sistem</td><td>Parlaklık, zil sesi gibi sistem ayarlarını değiştirebilir.</td></tr><tr><td class="risk r-d">4</td><td><b>Bluetooth taraması</b><br><code>android.permission.BLUETOOTH_SCAN</code></td><td>Tehlikeli (sorulur)</td><td>Bluetooth</td><td>Yakındaki Bluetooth cihazlarını tarar (konum çıkarımı mümkün).</td></tr><tr><td class="risk r-d">4</td><td><b>Uygulama silme isteği</b><br><code>android.permission.REQUEST_DELETE_PACKAGES</code></td><td>Normal</td><td>Kurulum</td><td>Başka uygulamaları kaldırma isteği başlatabilir (antivirüsü kaldırmaya çalışma).</td></tr><tr><td class="risk r-d">3</td><td><b>Yerel ağ erişimi</b><br><code>android.permission.ACCESS_LOCAL_NETWORK</code></td><td>Tehlikeli (sorulur)</td><td>Ağ</td><td>Ev/ofis ağındaki diğer cihazlara bağlanabilir.</td></tr><tr><td class="risk r-d">3</td><td><b>Bluetooth yayını</b><br><code>android.permission.BLUETOOTH_ADVERTISE</code></td><td>Tehlikeli (sorulur)</td><td>Bluetooth</td><td>Cihazını yakındaki cihazlara görünür yapar.</td></tr><tr><td class="risk r-d">3</td><td><b>Bluetooth bağlantısı</b><br><code>android.permission.BLUETOOTH_CONNECT</code></td><td>Tehlikeli (sorulur)</td><td>Bluetooth</td><td>Eşleşmiş cihazlara bağlanır.</td></tr><tr><td class="risk r-d">3</td><td><b>Açılışta başlama</b><br><code>android.permission.RECEIVE_BOOT_COMPLETED</code></td><td>Normal</td><td>Sistem</td><td>Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.</td></tr><tr><td class="risk r-d">3</td><td><b>Sessiz güncelleme</b><br><code>android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION</code></td><td>Normal</td><td>Kurulum</td><td>Kendi kurduğu uygulamaları sormadan güncelleyebilir (mağazalar).</td></tr><tr><td class="risk r-g">2</td><td><b>Bluetooth yönetimi</b><br><code>android.permission.BLUETOOTH_ADMIN</code></td><td>Normal</td><td>Bluetooth</td><td>Bluetooth taraması ve eşleştirme yapabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Ağ ayarlarını değiştirme</b><br><code>android.permission.CHANGE_NETWORK_STATE</code></td><td>Normal</td><td>Ağ</td><td>Ağ bağlantı durumunu değiştirebilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Wi-Fi çoklu yayın</b><br><code>android.permission.CHANGE_WIFI_MULTICAST_STATE</code></td><td>Normal</td><td>Ağ</td><td>Yerel ağdaki cihazları keşfetmek için çoklu yayın paketlerini alabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Wi-Fi&#x27;yi değiştirme</b><br><code>android.permission.CHANGE_WIFI_STATE</code></td><td>Normal</td><td>Ağ</td><td>Wi-Fi&#x27;yi açıp kapatabilir, ağlara bağlanabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Güncelleme sahipliği</b><br><code>android.permission.ENFORCE_UPDATE_OWNERSHIP</code></td><td>Normal</td><td>Kurulum</td><td>Başka mağazanın uygulamayı güncellemesini engeller.</td></tr><tr><td class="risk r-g">2</td><td><b>Ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE</code></td><td>Normal</td><td>Sistem</td><td>Bildirimle sürekli çalışan servis başlatabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Bağlı cihaz servisi</b><br><code>android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE</code></td><td>Normal</td><td>Bluetooth</td><td>Bağlı cihazlar için ön plan servisi.</td></tr><tr><td class="risk r-g">2</td><td><b>Veri eşitleme servisi</b><br><code>android.permission.FOREGROUND_SERVICE_DATA_SYNC</code></td><td>Normal</td><td>Sistem</td><td>Arka planda veri eşitleme servisi çalıştırır.</td></tr><tr><td class="risk r-g">1</td><td><b>Wi-Fi bilgisi</b><br><code>android.permission.ACCESS_WIFI_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlı olduğun Wi-Fi ağını görür (konum çıkarımı için kullanılabilir).</td></tr><tr><td class="risk r-g">1</td><td><b>Bluetooth</b><br><code>android.permission.BLUETOOTH</code></td><td>Normal</td><td>Bluetooth</td><td>Eşleşmiş Bluetooth cihazlarıyla iletişim kurar.</td></tr><tr><td class="risk r-g">1</td><td><b>İnternet erişimi</b><br><code>android.permission.INTERNET</code></td><td>Normal</td><td>Ağ</td><td>İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.</td></tr><tr><td class="risk r-g">1</td><td><b>Bildirim gösterme</b><br><code>android.permission.POST_NOTIFICATIONS</code></td><td>Tehlikeli (sorulur)</td><td>Bildirim</td><td>Bildirim gönderebilir (Android 13+ sorulur).</td></tr><tr><td class="risk r-g">1</td><td><b>Uykuyu engelleme</b><br><code>android.permission.WAKE_LOCK</code></td><td>Normal</td><td>Sistem</td><td>Ekran kapalıyken işlemciyi uyanık tutabilir.</td></tr><tr><td class="risk r-g">1</td><td><b>UPDATE_REPOS</b><br><code>org.fdroid.fdroid.permission.UPDATE_REPOS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">0</td><td><b>Ağ durumunu görme</b><br><code>android.permission.ACCESS_NETWORK_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlantı olup olmadığını görür.</td></tr><tr><td class="risk r-g">0</td><td><b>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</b><br><code>org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>İmza/Bağlama</td><td>Diğer</td><td>Uygulamanın kendi iç izni (zararsız).</td></tr></table></div><h2>İZLEYİCİLER (1)</h2><div class="kaydir"><table><tr><th>İzleyici</th><th>Kategori</th><th>Eşleşen sınıf</th></tr><tr><td><a href="https://www.acra.ch/">ACRA</a></td><td>Çökme raporlama</td><td><code>org.acra.ACRA</code></td></tr></table></div><h2>AĞ</h2><div class="izgara"><div class="kart"><div class="soluk">Alan adları (51)</div><span class="rozet">127.0.0.1</span><span class="rozet">4everland.io</span><span class="rozet">apt.izzysoft.de</span><span class="rozet">archive.newpipe.net</span><span class="rozet">briarproject.org</span><span class="rozet">dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion</span><span class="rozet">f-droid.org</span><span class="rozet">fdroid.link</span><span class="rozet">fdroid.tetaneutral.net</span><span class="rozet">fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion</span><span class="rozet">foobar.onion</span><span class="rozet">forum.f-droid.org</span><span class="rozet">ftp.agdsn.de</span><span class="rozet">ftp.fau.de</span><span class="rozet">ftp.gwdg.de</span><span class="rozet">ftp.lug.ro</span><span class="rozet">ftp.lysator.liu.se</span><span class="rozet">ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion</span><span class="rozet">github.com</span><span class="rozet">gitlab.com</span><span class="rozet">goo.gle</span><span class="rozet">guardianproject.info</span><span class="rozet">hosted.weblate.org</span><span class="rozet">ipfs.io</span><span class="rozet">keepandroidopen.org</span><span class="rozet">kotl.in</span><span class="rozet">ktor.io</span><span class="rozet">liberapay.com</span><span class="rozet">logback.qos.ch</span><span class="rozet">lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion</span><span class="rozet">microg.org</span><span class="rozet">mirror.cyberbits.eu</span><span class="rozet">mirror.eu.ossplanet.net</span><span class="rozet">mirror.fcix.net</span><span class="rozet">mirror.freedif.org</span><span class="rozet">mirror.init7.net</span><span class="rozet">mirror.kumi.systems</span><span class="rozet">mirror.level66.services</span><span class="rozet">mirror.ossplanet.net</span><span class="rozet">mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion</span><span class="rozet">mirrors.chroot.ro</span><span class="rozet">mirrors.dotsrc.org</span><span class="rozet">mirrors.hostico.ro</span><span class="rozet">my.imaginary.gateway</span><span class="rozet">newpipe.net</span><span class="rozet">opencollective.com</span><span class="rozet">opencolo.mm.fcix.net</span><span class="rozet">plug-mirror.rcac.purdue.edu</span><span class="rozet">spdx.org</span><span class="rozet">wifi-not-enabled</span><span class="rozet">youtrack.jetbrains.com</span></div><div class="kart"><div class="soluk">Şifresiz HTTP adresleri (9)</div><code>http://logback.qos.ch/codes.html</code><br><code>http://logback.qos.ch/codes.html#1andOnly1</code><br><code>http://logback.qos.ch/codes.html#appender_order</code><br><code>http://logback.qos.ch/codes.html#layoutInsteadOfEncoder</code><br><code>http://logback.qos.ch/codes.html#missingRightParenthesis</code><br><code>http://logback.qos.ch/codes.html#sat_missing_integer_token</code><br><code>http://logback.qos.ch/codes.html#tbr_fnp_not_set</code><br><code>http://logback.qos.ch/manual/</code><br><code>http://wifi-not-enabled</code></div></div><div class="kart"><div class="soluk">IP adresleri / e-postalar</div> <span class="rozet">re***@f-droid.org</span><span class="rozet">sk***@openssh.com</span><span class="rozet">sk***@openssh.com</span><span class="rozet">te***@newpipe.net</span></div><h2>İMZA &amp; SERTİFİKA</h2><div class="kart"><table><tr><th style="width:190px">Sahip</th><td class="mono">C=UK, ST=Unknown, L=Wetherby, O=Unknown, OU=Unknown, CN=Ciaran Gultnieks</td></tr><tr><th style="width:190px">Yayıncı</th><td class="mono">C=UK, ST=Unknown, L=Wetherby, O=Unknown, OU=Unknown, CN=Ciaran Gultnieks</td></tr><tr><th style="width:190px">Algoritma</th><td class="mono">SHA1withRSA</td></tr><tr><th style="width:190px">Anahtar</th><td class="mono">RSA 2048 bit</td></tr><tr><th style="width:190px">Geçerlilik</th><td class="mono">2010-07-23T17:10:24Z → 2037-12-08T17:10:24Z</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">05f2e65928088981b317fc9a6dbfe04b0fa13b4e</td></tr><tr><th style="width:190px">Seri no</th><td class="mono">0x4c49cd00</td></tr><tr><th style="width:190px">Öz-imzalı</th><td class="mono">evet</td></tr></table></div><h2>BİLEŞENLER (36)</h2><div class="kart"><span class="rozet">activity: 10</span><span class="rozet">activity-alias: 3</span><span class="rozet">service: 10</span><span class="rozet">receiver: 9</span><span class="rozet">provider: 4</span><div class="soluk" style="margin-top:10px">Dışa açık ve izinle korunmayan:</div><div><b>activity</b>: <code>org.fdroid.ui.panic.PanicActivity</code> <code>org.fdroid.ui.panic.PanicResponderActivity</code> <code>org.fdroid.MainActivity</code></div></div><details><summary>Çözülmüş AndroidManifest.xml (223 satır)</summary><pre class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest android:versionCode=&quot;2000053&quot; android:versionName=&quot;2.0.3&quot; android:compileSdkVersion=&quot;37&quot; android:compileSdkVersionCodename=&quot;17&quot; package=&quot;org.fdroid.fdroid&quot; platformBuildVersionCode=&quot;37&quot; platformBuildVersionName=&quot;17&quot; xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+  &lt;uses-sdk android:minSdkVersion=&quot;24&quot; android:targetSdkVersion=&quot;37&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.usb.host&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.bluetooth&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_WIFI_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CHANGE_WIFI_MULTICAST_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CHANGE_NETWORK_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CHANGE_WIFI_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH&quot; android:maxSdkVersion=&quot;32&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH_ADMIN&quot; android:maxSdkVersion=&quot;30&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH_CONNECT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH_SCAN&quot; android:usesPermissionFlags=&quot;0x00010000&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH_ADVERTISE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.MANAGE_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_LOCAL_NETWORK&quot;/&gt;
+  &lt;uses-permission-sdk-23 android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot; android:maxSdkVersion=&quot;30&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.software.leanback&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.touchscreen&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_DATA_SYNC&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.REQUEST_INSTALL_PACKAGES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.REQUEST_DELETE_PACKAGES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ENFORCE_UPDATE_OWNERSHIP&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION&quot;/&gt;
+  &lt;permission android:name=&quot;org.fdroid.fdroid.permission.UPDATE_REPOS&quot; android:protectionLevel=&quot;0x00000012&quot;/&gt;
+  &lt;uses-permission android:name=&quot;org.fdroid.fdroid.permission.UPDATE_REPOS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.QUERY_ALL_PACKAGES&quot;/&gt;
+  &lt;permission android:name=&quot;org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot; android:protectionLevel=&quot;0x00000002&quot;/&gt;
+  &lt;uses-permission android:name=&quot;org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot;/&gt;
+  &lt;queries&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+      &lt;data android:mimeType=&quot;message/rfc822&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.SEND_MULTIPLE&quot;/&gt;
+      &lt;data android:mimeType=&quot;message/rfc822&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.SENDTO&quot;/&gt;
+    &lt;/intent&gt;
+  &lt;/queries&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera.front&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera.autofocus&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera.flash&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.screen.landscape&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.wifi&quot; android:required=&quot;false&quot;/&gt;
+  &lt;application android:theme=&quot;@0x7f1202be&quot; android:label=&quot;@0x7f11004e&quot; android:icon=&quot;@0x7f0e0002&quot; android:name=&quot;org.fdroid.App&quot; android:allowBackup=&quot;true&quot; android:supportsRtl=&quot;true&quot; android:banner=&quot;@0x7f0e0000&quot; android:extractNativeLibs=&quot;false&quot; android:fullBackupContent=&quot;@0x7f140001&quot; android:usesCleartextTraffic=&quot;true&quot; android:networkSecurityConfig=&quot;@0x7f14000a&quot; android:appComponentFactory=&quot;androidx.core.app.CoreComponentFactory&quot; android:memtagMode=&quot;1&quot; android:dataExtractionRules=&quot;@0x7f140000&quot; android:localeConfig=&quot;@0x7f140004&quot; android:enableOnBackInvokedCallback=&quot;true&quot;&gt;
+    &lt;activity android:theme=&quot;@0x7f1202a1&quot; android:label=&quot;@0x7f1102bb&quot; android:name=&quot;org.fdroid.fdroid.nearby.SwapWorkflowActivity&quot; android:exported=&quot;false&quot; android:launchMode=&quot;2&quot; android:configChanges=&quot;0x000000a0&quot; android:parentActivityName=&quot;org.fdroid.MainActivity&quot;/&gt;
+    &lt;activity android:label=&quot;@0x7f110238&quot; android:name=&quot;org.fdroid.ui.panic.PanicActivity&quot; android:exported=&quot;true&quot; android:parentActivityName=&quot;org.fdroid.MainActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;info.guardianproject.panic.action.CONNECT&quot;/&gt;
+        &lt;action android:name=&quot;info.guardianproject.panic.action.DISCONNECT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:theme=&quot;@0x01030055&quot; android:name=&quot;org.fdroid.ui.panic.PanicResponderActivity&quot; android:exported=&quot;true&quot; android:noHistory=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;info.guardianproject.panic.action.TRIGGER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:theme=&quot;@0x01030055&quot; android:name=&quot;org.fdroid.ui.panic.ExitActivity&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;activity android:label=&quot;@0x7f1100ec&quot; android:name=&quot;org.fdroid.ui.ipfs.IpfsGatewaySettingsActivity&quot; android:exported=&quot;false&quot; android:launchMode=&quot;2&quot; android:configChanges=&quot;0x00002004&quot;/&gt;
+    &lt;receiver android:name=&quot;org.fdroid.fdroid.nearby.UsbDeviceAttachedReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.hardware.usb.action.USB_DEVICE_ATTACHED&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.hardware.usb.action.USB_DEVICE_ATTACHED&quot; android:resource=&quot;@0x7f140002&quot;/&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.fdroid.fdroid.nearby.UsbDeviceDetachedReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.hardware.usb.action.USB_DEVICE_DETACHED&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.hardware.usb.action.USB_DEVICE_DETACHED&quot; android:resource=&quot;@0x7f140002&quot;/&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.fdroid.fdroid.nearby.UsbDeviceMediaMountedReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_EJECT&quot;/&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_REMOVED&quot;/&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_MOUNTED&quot;/&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_BAD_REMOVAL&quot;/&gt;
+        &lt;data android:scheme=&quot;content&quot;/&gt;
+        &lt;data android:scheme=&quot;file&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;org.fdroid.fdroid.nearby.SwapService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000010&quot;/&gt;
+    &lt;service android:name=&quot;org.fdroid.fdroid.nearby.LocalRepoService&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;org.fdroid.fdroid.nearby.TreeUriScannerIntentService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;org.fdroid.fdroid.nearby.SDCardScannerService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f1202be&quot; android:name=&quot;org.fdroid.MainActivity&quot; android:exported=&quot;true&quot; android:launchMode=&quot;1&quot; android:windowSoftInputMode=&quot;0x00000010&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LEANBACK_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SHOW_APP_INFO&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;market&quot; android:host=&quot;details&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot;/&gt;
+        &lt;data android:host=&quot;f-droid.org&quot;/&gt;
+        &lt;data android:host=&quot;staging.f-droid.org&quot;/&gt;
+        &lt;data android:host=&quot;cloudflare.f-droid.org&quot;/&gt;
+        &lt;data android:pathPrefix=&quot;/packages/&quot;/&gt;
+        &lt;data android:pathPattern=&quot;/.*/packages/.*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:autoVerify=&quot;true&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot;/&gt;
+        &lt;data android:host=&quot;fdroid.link&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:scheme=&quot;fdroidrepos&quot;/&gt;
+        &lt;data android:scheme=&quot;FDROIDREPOS&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity-alias android:label=&quot;@0x7f1100d4&quot; android:icon=&quot;@0x7f0e0001&quot; android:name=&quot;org.fdroid.IconCalculatorActivity&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.fdroid.MainActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.APP_MARKET&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:name=&quot;org.fdroid.IconActivity&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.fdroid.MainActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.APP_MARKET&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:label=&quot;@0x7f1100d4&quot; android:icon=&quot;@0x7f0e0001&quot; android:name=&quot;org.fdroid.fdroid.panic.CalculatorActivity&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.fdroid.MainActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.APP_MARKET&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity android:name=&quot;org.fdroid.ui.crash.CrashActivity&quot; android:exported=&quot;false&quot; android:process=&quot;:acra&quot; android:finishOnTaskLaunch=&quot;true&quot; android:excludeFromRecents=&quot;true&quot; android:launchMode=&quot;3&quot; android:windowSoftInputMode=&quot;0x00000010&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f120603&quot; android:name=&quot;com.journeyapps.barcodescanner.CaptureActivity&quot; android:exported=&quot;false&quot; android:clearTaskOnLaunch=&quot;true&quot; android:stateNotNeeded=&quot;true&quot; android:screenOrientation=&quot;10&quot; android:windowSoftInputMode=&quot;0x00000003&quot;/&gt;
+    &lt;activity android:name=&quot;org.fdroid.ui.repositories.UpdateRepoActivity&quot; android:permission=&quot;org.fdroid.fdroid.permission.UPDATE_REPOS&quot; android:exported=&quot;true&quot; android:excludeFromRecents=&quot;true&quot; android:launchMode=&quot;3&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.fdroid.action.UPDATE_REPOS&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;service android:name=&quot;org.fdroid.install.AppInstallService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;androidx.work.impl.foreground.SystemForegroundService&quot; android:enabled=&quot;@0x7f040005&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;provider android:name=&quot;org.fdroid.install.ApkFileProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.fdroid.fdroid.install.ApkFileProvider&quot; android:grantUriPermissions=&quot;true&quot;/&gt;
+    &lt;provider android:name=&quot;androidx.core.content.FileProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.fdroid.fdroid.fileprovider&quot; android:grantUriPermissions=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;android.support.FILE_PROVIDER_PATHS&quot; android:resource=&quot;@0x7f140003&quot;/&gt;
+    &lt;/provider&gt;
+    &lt;receiver android:name=&quot;org.fdroid.install.UnarchivePackageReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.UNARCHIVE_PACKAGE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.fdroid.updates.SelfUpdateReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;androidx.work.impl.background.systemjob.SystemJobService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:enabled=&quot;@0x7f040006&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.background.systemalarm.RescheduleReceiver&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;androidx.work.impl.diagnostics.DiagnosticsReceiver&quot; android:permission=&quot;android.permission.DUMP&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.work.diagnostics.REQUEST_DIAGNOSTICS&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;provider android:name=&quot;org.jetbrains.compose.resources.AndroidContextProvider&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.fdroid.fdroid.resources.AndroidContextProvider&quot;/&gt;
+    &lt;uses-library android:name=&quot;androidx.window.extensions&quot; android:required=&quot;false&quot;/&gt;
+    &lt;uses-library android:name=&quot;androidx.window.sidecar&quot; android:required=&quot;false&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x0103000b&quot; android:name=&quot;org.acra.dialog.CrashReportDialog&quot; android:process=&quot;:acra&quot; android:finishOnTaskLaunch=&quot;true&quot; android:excludeFromRecents=&quot;true&quot; android:launchMode=&quot;3&quot;/&gt;
+    &lt;service android:name=&quot;androidx.room.MultiInstanceInvalidationService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;org.acra.sender.LegacySenderService&quot; android:enabled=&quot;@0x7f040003&quot; android:exported=&quot;false&quot; android:process=&quot;:acra&quot;/&gt;
+    &lt;service android:name=&quot;org.acra.sender.JobSenderService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:enabled=&quot;@0x7f040002&quot; android:exported=&quot;false&quot; android:process=&quot;:acra&quot;/&gt;
+    &lt;provider android:name=&quot;org.acra.attachment.AcraContentProvider&quot; android:exported=&quot;false&quot; android:process=&quot;:acra&quot; android:authorities=&quot;org.fdroid.fdroid.acra&quot; android:grantUriPermissions=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.profileinstaller.ProfileInstallReceiver&quot; android:permission=&quot;android.permission.DUMP&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.INSTALL_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SKIP_FILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SAVE_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.BENCHMARK_OPERATION&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+  &lt;/application&gt;
+&lt;/manifest&gt;
+</pre></details><details><summary>Ham JSON</summary><pre class="xml">{
+  &quot;puan&quot;: {
+    &quot;gizlilik&quot;: {
+      &quot;puan&quot;: 83,
+      &quot;harf&quot;: &quot;BB&quot;,
+      &quot;yorum&quot;: &quot;İyi. Birkaç noktaya dikkat.&quot;
+    },
+    &quot;guvenlik&quot;: {
+      &quot;puan&quot;: 80,
+      &quot;harf&quot;: &quot;BB&quot;,
+      &quot;yorum&quot;: &quot;İyi. Birkaç noktaya dikkat.&quot;
+    }
+  },
+  &quot;sayim&quot;: {
+    &quot;KRİTİK&quot;: 0,
+    &quot;YÜKSEK&quot;: 0,
+    &quot;ORTA&quot;: 4,
+    &quot;DÜŞÜK&quot;: 15,
+    &quot;BİLGİ&quot;: 3
+  },
+  &quot;karar&quot;: &quot;GÜVENLİ&quot;
+}</pre></details><div class="soluk kucuk" style="margin-top:20px">Analiz tarihi: 2026-12-15T14:37:39 · süre: 2.22 sn</div><footer>AlperDroid v1.0.0 · Eren Yılmaz (@YasuoBey32) · <a href="https://github.com/YasuoBey32/AlperDroid">github.com/YasuoBey32/AlperDroid</a><br>Statik analiz sonuçları bir göstergedir; kesin hüküm değildir. Yalnızca savunma ve eğitim amaçlıdır.</footer></div><script>
+document.querySelectorAll('.etk[data-s]').forEach(function(e){e.addEventListener('click',function(){
+e.classList.toggle('kapali');var s=e.dataset.s,k=e.classList.contains('kapali');
+document.querySelectorAll('.bulgu.'+s).forEach(function(b){b.style.display=k?'none':''});});});
+var ara=document.getElementById('ara');if(ara){ara.addEventListener('input',function(){var q=ara.value.toLowerCase();
+document.querySelectorAll('.bulgu').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'});});}
+</script></body></html>

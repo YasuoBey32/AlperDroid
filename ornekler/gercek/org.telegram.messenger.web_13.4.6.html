@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlperDroid · Telegram</title><style>
+:root{--bg:#0b0f0c;--kart:#111814;--kart2:#16201a;--cizgi:#1f2d24;--yazi:#d7e5dc;--soluk:#7f9888;
+--yesil:#39ff88;--yesil2:#1fbf62;--kirmizi:#ff4d5e;--turuncu:#ff9f43;--sari:#ffd84d;--mavi:#5ab0ff;--gri:#8a9a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);
+font:15px/1.55 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--yesil)}.kap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+header{border:1px solid var(--cizgi);background:linear-gradient(135deg,#0f1a13,#0b0f0c);border-radius:14px;padding:22px 24px;
+position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(57,255,136,.035) 0 1px,transparent 1px 3px)}
+pre.afis{color:var(--yesil);margin:0 0 6px;font-size:11px;line-height:1.15;text-shadow:0 0 8px rgba(57,255,136,.45)}
+h1{margin:6px 0 2px;font-size:24px}h2{font-size:17px;color:var(--yesil);margin:34px 0 12px;letter-spacing:.5px}
+h2:before{content:"▍";color:var(--yesil2)}.soluk{color:var(--soluk)}.kucuk{font-size:12.5px}
+.izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.karar{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.karar.guvenli{background:rgba(57,255,136,.14);color:var(--yesil);border:1px solid var(--yesil2)}
+.karar.dikkat{background:rgba(255,216,77,.12);color:var(--sari);border:1px solid #b89a2c}
+.karar.tehlikeli{background:rgba(255,77,94,.15);color:var(--kirmizi);border:1px solid #b33544;
+box-shadow:0 0 18px rgba(255,77,94,.25)}
+.puan{display:flex;align-items:center;gap:16px}.puan svg{flex:none}.puan .harf{font-size:30px;font-weight:800}
+.sayac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.etk{padding:3px 10px;border-radius:20px;font-size:12.5px;
+font-weight:700;border:1px solid transparent;cursor:pointer;user-select:none}
+.etk.krt{background:#ff4d5e;color:#fff}.etk.yks{background:rgba(255,77,94,.16);color:#ff7a87;border-color:#7a2a33}
+.etk.ort{background:rgba(255,159,67,.14);color:var(--turuncu);border-color:#6d4a22}
+.etk.dsk{background:rgba(90,176,255,.12);color:var(--mavi);border-color:#24496b}
+.etk.blg{background:rgba(138,154,144,.12);color:var(--gri);border-color:#3a463f}.etk.kapali{opacity:.3}
+.bulgu{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--gri);border-radius:10px;
+padding:12px 16px;margin:10px 0}.bulgu.krt{border-left-color:#ff4d5e;background:#1a1113}.bulgu.yks{border-left-color:#ff7a87}
+.bulgu.ort{border-left-color:var(--turuncu)}.bulgu.dsk{border-left-color:var(--mavi)}
+.bulgu h3{margin:0 0 4px;font-size:15px}.bulgu p{margin:6px 0}.oneri{color:var(--yesil)}.oneri:before{content:"➜ "}
+.kanit{margin:6px 0 0;padding:8px 10px;background:#0a0e0b;border-radius:6px;color:var(--soluk);font-size:12.5px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cizgi);
+vertical-align:top}th{color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+td.risk{font-weight:800;text-align:center;width:48px}.r-y{color:var(--kirmizi)}.r-o{color:var(--turuncu)}.r-d{color:var(--mavi)}.r-g{color:var(--gri)}
+.kaydir{max-height:520px;overflow:auto;border:1px solid var(--cizgi);border-radius:10px}
+code,.mono{font-family:inherit;color:#b8f5cf;word-break:break-all}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--yesil)}pre.xml{max-height:560px;overflow:auto;font-size:12px;color:#a9c7b4}
+.rozet{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:6px;background:var(--kart2);
+border:1px solid var(--cizgi);font-size:12.5px}.arti{color:var(--kirmizi)}.eksi{color:var(--yesil)}
+footer{margin-top:40px;color:var(--soluk);font-size:12.5px;text-align:center}
+@media print{body{background:#fff;color:#000}.kart,.bulgu{break-inside:avoid}}
+</style></head><body><div class="kap"><header><pre class="afis">    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | &#x27;_ \ / _ \ &#x27;__| | | | &#x27;__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|</pre><div class="soluk">Android APK güvenlik &amp; gizlilik raporu</div><h1>Telegram</h1><div class="mono">org.telegram.messenger.web · v13.4.6 (kod 74219)</div><div class="karar dikkat">KARAR: DİKKAT</div> <span class="soluk">Gizlilik 66/100, güvenlik 67/100.</span></header><h2>KARNE</h2><div class="izgara"><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#ffd84d" stroke-width="8" stroke-linecap="round" stroke-dasharray="141.0 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#ffd84d" font-family="monospace">66</text></svg><div><div class="soluk">Gizlilik</div><div class="harf" style="color:#ffd84d">CC</div><div class="soluk kucuk">/100</div></div></div><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#ffd84d" stroke-width="8" stroke-linecap="round" stroke-dasharray="143.1 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#ffd84d" font-family="monospace">67</text></svg><div><div class="soluk">Güvenlik</div><div class="harf" style="color:#ffd84d">CC</div><div class="soluk kucuk">/100</div></div></div><div class="kart"><div class="soluk">Bulgu dağılımı</div><div class="sayac"><span class="etk krt" data-s="krt">KRİTİK 0</span><span class="etk yks" data-s="yks">YÜKSEK 0</span><span class="etk ort" data-s="ort">ORTA 11</span><span class="etk dsk" data-s="dsk">DÜŞÜK 24</span><span class="etk blg" data-s="blg">BİLGİ 3</span></div><div class="soluk kucuk" style="margin-top:10px">Etiketlere tıklayarak filtreleyin.</div></div><div class="kart"><div class="soluk">Özet</div><div>73 izin · 0 izleyici<br>52 alan adı · 2 sır<br>95 bileşen · 22385 sınıf</div></div></div><h2>UYGULAMA</h2><div class="kart"><table><tr><th style="width:190px">Dosya</th><td class="mono">telegram.apk</td></tr><tr><th style="width:190px">Boyut</th><td class="mono">98.112.194 bayt</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">8f0ffd881c196510d19e793c256bd8b08956dd77</td></tr><tr><th style="width:190px">MD5</th><td class="mono">40e801b9a94f1b2c4bd64a392ca74289</td></tr><tr><th style="width:190px">Min Android</th><td class="mono">Android 6.0 (API 23)</td></tr><tr><th style="width:190px">Hedef Android</th><td class="mono">Android 16 (API 36)</td></tr><tr><th style="width:190px">Uygulama sınıfı</th><td class="mono">org.telegram.messenger.ApplicationLoaderImpl</td></tr><tr><th style="width:190px">İmza şemaları</th><td class="mono">v1, v2</td></tr><tr><th style="width:190px">Yerel mimariler</th><td class="mono">arm64-v8a, armeabi-v7a, x86, x86_64</td></tr><tr><th style="width:190px">Çerçeveler</th><td class="mono">—</td></tr><tr><th style="width:190px">Yetenekler</th><td class="mono">acilista_baslama, arama_dinleyici, internet, overlay, sms_gonderme</td></tr><tr><th style="width:190px">VirusTotal</th><td class="mono"><a href="https://www.virustotal.com/gui/file/aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520">hash ile ara</a></td></tr></table></div><h2>BULGULAR (38)</h2><input id="ara" placeholder="Bulgularda ara…" style="width:100%;padding:9px 12px;background:#0a0e0b;border:1px solid #1f2d24;border-radius:8px;color:#d7e5dc;font:inherit"><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Şifresiz (HTTP) trafiğe izin veriliyor</h3><p>Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir.</p><p class="oneri">Geliştiriciyseniz usesCleartextTraffic=&quot;false&quot; yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.</p><div class="kanit">android:usesCleartextTraffic=true</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Kod içinden SMS gönderimi</h3><p>Kod içinden SMS gönderiyor.</p><p class="oneri">SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.</p><div class="kanit">Landroid/telephony/SmsManager;.sendTextMessage</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Ekran kaydı / yansıtma</h3><p>Ekran kaydı/ekran görüntüsü yakalama başlatıyor. Ekranı sanal ekrana yansıtıyor (ekran akışı / VNC benzeri uzaktan izleme).</p><div class="kanit">Landroid/media/projection/MediaProjection;.createVirtualDisplay
+Landroid/media/projection/MediaProjectionManager;.createScreenCaptureIntent</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> İzinsiz dışa açık içerik sağlayıcı (1)</h3><p>Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür.</p><p class="oneri">Geliştiriciyseniz android:exported=&quot;false&quot; yapın veya readPermission/writePermission ile imza seviyesinde koruyun.</p><div class="kanit">org.telegram.messenger.voip.CallNotificationSoundProvider</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> İzinsiz dışa açık servis (14)</h3><p>Cihazdaki herhangi bir uygulama bu servisleri başlatabilir/bağlanabilir ve beklenmeyen işlemler tetikleyebilir.</p><p class="oneri">Geliştiriciyseniz servisleri exported=&quot;false&quot; yapın veya izinle koruyun.</p><div class="kanit">org.telegram.messenger.GcmPushListenerService
+org.telegram.messenger.GoogleVoiceClientService
+org.telegram.messenger.SMSJobsNotification
+org.telegram.messenger.AuthenticatorService
+org.telegram.messenger.ContactsSyncAdapterService
+org.telegram.messenger.BringAppForegroundService
+org.telegram.messenger.NotificationsService
+org.telegram.messenger.VideoEncodingService
+org.telegram.ui.Stories.recorder.StoryUploadingService
+org.telegram.messenger.ImportingService
+org.telegram.messenger.LocationSharingService
+org.telegram.messenger.MusicPlayerService</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Arama geçmişini okuma izni</h3><p>Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware&#x27;in temel izinlerindendir.</p><p class="oneri">Arama uygulaması değilse arama/telefon izinlerini kapatın.</p><div class="kanit">android.permission.READ_CALL_LOG</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Mikrofonla ses kaydı izni</h3><p>Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.</p><p class="oneri">Mikrofonu &#x27;Her seferinde sor&#x27; olarak ayarlayın; Android&#x27;in yeşil gösterge noktasını takip edin.</p><div class="kanit">android.permission.RECORD_AUDIO</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> SMS gönderme izni</h3><p>Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.</p><p class="oneri">Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar &gt; Uygulamalar &gt; İzinler&#x27;den kaldırın.</p><div class="kanit">android.permission.SEND_SMS</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Diğer uygulamaların üzerinde gösterme (overlay) izni</h3><p>Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.</p><p class="oneri">Bu özel izni Ayarlar &gt; Uygulamalar &gt; Özel uygulama erişimi&#x27;nden kapatın.</p><div class="kanit">android.permission.SYSTEM_ALERT_WINDOW</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> SMS gönderme + İnternet + Açılışta başlama</h3><p>Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili.</p><p class="oneri">SMS gönderme izninin gerekçesini sorgulayın.</p><div class="kanit">acilista_baslama
+internet
+sms_gonderme</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)</h3><p>İnternetten başka APK indirip kurdurabilir. &#x27;Dropper&#x27; zararlılar masum görünür, asıl zararlıyı sonradan indirir.</p><p class="oneri">Uygulama bir mağaza/güncelleyici değilse &#x27;Bilinmeyen uygulamaları yükle&#x27; iznini kapatın.</p><div class="kanit">acilista_baslama
+REQUEST_INSTALL_PACKAGES
+internet</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Şifresiz HTTP adresleri (15)</h3><p>Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir.</p><p class="oneri">Geliştiriciyseniz tüm uç noktaları HTTPS&#x27;e taşıyın.</p><div class="kanit">http://dashif.org/guidelines/last-segment-number
+http://dashif.org/guidelines/thumbnail_tile
+http://dashif.org/guidelines/trickmode
+http://dashif.org/thumbnail_tile
+http://g.co/dev/packagevisibility
+http://jmathtex.sourceforge.net
+http://maps.google.com/maps?q=
+http://maps.google.com/maps?saddr=%f,%f&amp;daddr=%f,%f
+http://maps.google.com/maps?saddr=&amp;daddr=%f,%f
+http://ns.google.com/photos/1.0/camera/</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Emülatör / Frida / Xposed tespiti (analiz karşıtı)</h3><p>Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır.</p><div class="kanit">goldfish
+ranchu
+genymotion
+com.bluestacks
+ro.kernel.qemu
+qemu.hw.mainkeys
+/dev/qemu_pipe
+vbox86</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Bileşen/simge açıp kapatma</h3><p>Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir.</p><div class="kanit">Landroid/content/pm/PackageManager;.setComponentEnabledSetting</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Mikrofon kaydı</h3><p>Ses kaydı yapıyor. Ham mikrofon verisi kaydediyor.</p><div class="kanit">Landroid/media/AudioRecord;.&lt;init&gt;
+Landroid/media/MediaRecorder;.setAudioSource</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kalıcı cihaz/SIM kimliklerini okuma</h3><p>Telefon numaranı okuyor.</p><div class="kanit">Landroid/telephony/TelephonyManager;.getLine1Number</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Panoyu okuma</h3><p>Panoyu (kopyaladığın metni) okuyor.</p><div class="kanit">Landroid/content/ClipboardManager;.getPrimaryClip</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Yüklü uygulamaları listeleme</h3><p>Yüklü uygulamaları listeliyor.</p><div class="kanit">Landroid/content/pm/PackageManager;.getInstalledPackages</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> WebView JavaScript köprüsü</h3><p>WebView&#x27;e JavaScript köprüsü ekliyor; güvenilmeyen sayfa yüklenirse uygulama kodu çağrılabilir.</p><p class="oneri">Geliştiriciyseniz köprüyü yalnızca kendi alan adınızdaki sayfalara açın.</p><div class="kanit">Landroid/webkit/WebView;.addJavascriptInterface</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Sürekli konum/Wi-Fi taraması</h3><p>Sürekli konum güncellemesi istiyor.</p><div class="kanit">Landroid/location/LocationManager;.requestLocationUpdates</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> İzinsiz dışa açık yayın alıcısı (1)</h3><p>Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir.</p><p class="oneri">Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=&quot;false&quot; yapın.</p><div class="kanit">org.telegram.messenger.SmsReceiver</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Zayıf imza algoritması: SHA1withRSA</h3><p>Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür.</p><p class="oneri">Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin.</p><div class="kanit">SHA1withRSA</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kısa RSA anahtarı (1024 bit)</h3><p>2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır.</p><p class="oneri">Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin.</p><div class="kanit">RSA 1024</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Hassas konum (GPS) izni</h3><p>Bulunduğun yeri metre hassasiyetinde öğrenebilir.</p><p class="oneri">Konumu &#x27;Yalnızca uygulama kullanılırken&#x27; ve &#x27;Yaklaşık&#x27; olarak verin; arka plan konumunu reddedin.</p><div class="kanit">android.permission.ACCESS_FINE_LOCATION</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Doğrudan arama yapma izni</h3><p>Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).</p><p class="oneri">Arama uygulaması değilse arama/telefon izinlerini kapatın.</p><div class="kanit">android.permission.CALL_PHONE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kamera izni</h3><p>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</p><p class="oneri">Kamerayı &#x27;Her seferinde sor&#x27; olarak ayarlayın.</p><div class="kanit">android.permission.CAMERA</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Rehberi okuma izni</h3><p>Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.</p><p class="oneri">Rehber erişimi gerçekten gerekmiyorsa reddedin.</p><div class="kanit">android.permission.READ_CONTACTS</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Uygulama yükleme isteği izni</h3><p>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</p><p class="oneri">Ayarlar &gt; Özel uygulama erişimi &gt; Bilinmeyen uygulamaları yükle&#x27;den izni kaldırın.</p><div class="kanit">android.permission.REQUEST_INSTALL_PACKAGES</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Ekran kaydı servisi izni</h3><p>Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin.</p><div class="kanit">android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Hesapları yönetme izni</h3><p>Hesap ekleyip kaldırabilir (eski Android sürümleri).</p><p class="oneri">Bu izne gerçekten ihtiyaç olup olmadığını sorgulayın.</p><div class="kanit">android.permission.MANAGE_ACCOUNTS</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Depolamayı okuma izni</h3><p>Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.READ_EXTERNAL_STORAGE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Rehberi değiştirme izni</h3><p>Kişi ekleyebilir, silebilir, değiştirebilir.</p><p class="oneri">Rehber erişimi gerçekten gerekmiyorsa reddedin.</p><div class="kanit">android.permission.WRITE_CONTACTS</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Depolamaya yazma izni</h3><p>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.WRITE_EXTERNAL_STORAGE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Geniş kişisel veri erişimi (mikrofon, kamera, arama/rehber)</h3><p>Uygulama birçok hassas veri kaynağına erişim istiyor. Mesajlaşma/arama uygulamalarında normaldir; arka plan konumu olmadığı için gözetim profiline tam uymuyor.</p><p class="oneri">Her izni yalnızca ilgili özelliği kullanırken verin.</p><div class="kanit">acilista_baslama
+CAMERA
+READ_CALL_LOG
+READ_CONTACTS
+RECORD_AUDIO</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Gömülü sır: Google API anahtarı (2)</h3><p>Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir.</p><p class="oneri">Google Cloud Console&#x27;da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın.</p><div class="kanit">AIza••••••••••••bvH8  [DEX dizesi]
+AIza••••••••••••IR6k  [resources.arsc]</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Firebase Realtime Database adresi</h3><p>Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa (&#x27;.read&#x27;: true) tüm kullanıcı verisi herkese açık olabilir.</p><p class="oneri">Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın.</p><div class="kanit">tmessages2.firebaseio.com</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Dışa açık etkinlik (8)</h3><p>Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.</p><p class="oneri">Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.</p><div class="kanit">org.telegram.messenger.GoogleVoiceClientActivity
+org.telegram.ui.LaunchActivity
+org.telegram.ui.ShareActivity
+org.telegram.ui.ExternalActionActivity
+org.telegram.ui.ChatsWidgetConfigActivity
+org.telegram.ui.ContactsWidgetConfigActivity
+org.telegram.messenger.OpenChatReceiver
+org.telegram.messenger.OpenAttachedMenuBotReceiver</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Telefon açılınca otomatik başlıyor</h3><p>Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır.</p><div class="kanit">org.telegram.messenger.AppStartReceiver</div></div><h2>İZİNLER (73)</h2><div class="kaydir"><table><tr><th>Risk</th><th>İzin</th><th>Koruma</th><th>Kategori</th><th>Açıklama</th></tr><tr><td class="risk r-y">8</td><td><b>Arama geçmişini okuma</b><br><code>android.permission.READ_CALL_LOG</code></td><td>Tehlikeli (sorulur)</td><td>Arama</td><td>Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware&#x27;in temel izinlerindendir.</td></tr><tr><td class="risk r-y">8</td><td><b>Mikrofonla ses kaydı</b><br><code>android.permission.RECORD_AUDIO</code></td><td>Tehlikeli (sorulur)</td><td>Mikrofon</td><td>Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır.</td></tr><tr><td class="risk r-y">8</td><td><b>SMS gönderme</b><br><code>android.permission.SEND_SMS</code></td><td>Tehlikeli (sorulur)</td><td>SMS</td><td>Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır.</td></tr><tr><td class="risk r-y">8</td><td><b>Diğer uygulamaların üzerinde gösterme (overlay)</b><br><code>android.permission.SYSTEM_ALERT_WINDOW</code></td><td>Özel erişim (Ayarlar)</td><td>Sistem</td><td>Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.</td></tr><tr><td class="risk r-o">7</td><td><b>Hassas konum (GPS)</b><br><code>android.permission.ACCESS_FINE_LOCATION</code></td><td>Tehlikeli (sorulur)</td><td>Konum</td><td>Bulunduğun yeri metre hassasiyetinde öğrenebilir.</td></tr><tr><td class="risk r-o">7</td><td><b>Doğrudan arama yapma</b><br><code>android.permission.CALL_PHONE</code></td><td>Tehlikeli (sorulur)</td><td>Arama</td><td>Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları).</td></tr><tr><td class="risk r-o">7</td><td><b>Kamera</b><br><code>android.permission.CAMERA</code></td><td>Tehlikeli (sorulur)</td><td>Kamera</td><td>Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır.</td></tr><tr><td class="risk r-o">7</td><td><b>Rehberi okuma</b><br><code>android.permission.READ_CONTACTS</code></td><td>Tehlikeli (sorulur)</td><td>Rehber</td><td>Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir.</td></tr><tr><td class="risk r-o">7</td><td><b>Uygulama yükleme isteği</b><br><code>android.permission.REQUEST_INSTALL_PACKAGES</code></td><td>Özel erişim (Ayarlar)</td><td>Kurulum</td><td>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</td></tr><tr><td class="risk r-o">6</td><td><b>Ekran kaydı servisi</b><br><code>android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION</code></td><td>Normal</td><td>Medya</td><td>Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir.</td></tr><tr><td class="risk r-o">6</td><td><b>Hesapları yönetme</b><br><code>android.permission.MANAGE_ACCOUNTS</code></td><td>Tehlikeli (sorulur)</td><td>Hesap</td><td>Hesap ekleyip kaldırabilir (eski Android sürümleri).</td></tr><tr><td class="risk r-o">6</td><td><b>Depolamayı okuma</b><br><code>android.permission.READ_EXTERNAL_STORAGE</code></td><td>Tehlikeli (sorulur)</td><td>Depolama</td><td>Fotoğraflarını, belgelerini, indirdiklerini okuyabilir.</td></tr><tr><td class="risk r-o">6</td><td><b>Rehberi değiştirme</b><br><code>android.permission.WRITE_CONTACTS</code></td><td>Tehlikeli (sorulur)</td><td>Rehber</td><td>Kişi ekleyebilir, silebilir, değiştirebilir.</td></tr><tr><td class="risk r-o">6</td><td><b>Depolamaya yazma</b><br><code>android.permission.WRITE_EXTERNAL_STORAGE</code></td><td>Tehlikeli (sorulur)</td><td>Depolama</td><td>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Yaklaşık konum</b><br><code>android.permission.ACCESS_COARSE_LOCATION</code></td><td>Tehlikeli (sorulur)</td><td>Konum</td><td>Baz istasyonu/Wi-Fi ile semt düzeyinde konumunu öğrenebilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Fotoğraflardaki konum</b><br><code>android.permission.ACCESS_MEDIA_LOCATION</code></td><td>Tehlikeli (sorulur)</td><td>Konum</td><td>Fotoğraflarının EXIF verisindeki çekim konumlarını okuyabilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Hesap doğrulayıcı olma</b><br><code>android.permission.AUTHENTICATE_ACCOUNTS</code></td><td>Tehlikeli (sorulur)</td><td>Hesap</td><td>Hesap oluşturup parola saklayabilir (eski Android sürümleri).</td></tr><tr><td class="risk r-d">5</td><td><b>Arka planda mikrofon servisi</b><br><code>android.permission.FOREGROUND_SERVICE_MICROPHONE</code></td><td>Normal</td><td>Mikrofon</td><td>Mikrofonu ön plan servisinden (bildirimle) sürekli kullanabilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Hesapları listeleme</b><br><code>android.permission.GET_ACCOUNTS</code></td><td>Tehlikeli (sorulur)</td><td>Hesap</td><td>Cihazdaki hesapları (Google e-postan, WhatsApp vb.) görebilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Fotoğrafları okuma</b><br><code>android.permission.READ_MEDIA_IMAGES</code></td><td>Tehlikeli (sorulur)</td><td>Medya</td><td>Galerideki tüm fotoğraflarına erişir.</td></tr><tr><td class="risk r-d">5</td><td><b>Videoları okuma</b><br><code>android.permission.READ_MEDIA_VIDEO</code></td><td>Tehlikeli (sorulur)</td><td>Medya</td><td>Galerideki tüm videolarına erişir.</td></tr><tr><td class="risk r-d">5</td><td><b>Telefon numarasını okuma</b><br><code>android.permission.READ_PHONE_NUMBERS</code></td><td>Tehlikeli (sorulur)</td><td>Arama</td><td>SIM kartındaki telefon numaranı okuyabilir.</td></tr><tr><td class="risk r-d">5</td><td><b>Telefon durumu ve kimliği</b><br><code>android.permission.READ_PHONE_STATE</code></td><td>Tehlikeli (sorulur)</td><td>Arama</td><td>Telefon numarası, operatör, arama durumu ve (eski sürümlerde) IMEI gibi cihaz kimliklerine erişir.</td></tr><tr><td class="risk r-d">5</td><td><b>Profil kartını okuma</b><br><code>android.permission.READ_PROFILE</code></td><td>Tehlikeli (sorulur)</td><td>Rehber</td><td>Kendi kişi kartındaki bilgileri okuyabilir.</td></tr><tr><td class="risk r-d">4</td><td><b>Arka planda kamera servisi</b><br><code>android.permission.FOREGROUND_SERVICE_CAMERA</code></td><td>Normal</td><td>Kamera</td><td>Kamerayı ön plan servisinden (bildirimle) kullanabilir.</td></tr><tr><td class="risk r-d">4</td><td><b>Konum ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE_LOCATION</code></td><td>Normal</td><td>Konum</td><td>Konumu ön plan servisinden sürekli izleyebilir.</td></tr><tr><td class="risk r-d">4</td><td><b>READ_APP_BADGE</b><br><code>android.permission.READ_APP_BADGE</code></td><td>Sistem</td><td>Sistem</td><td>Veritabanında olmayan Android sistem izni.</td></tr><tr><td class="risk r-d">4</td><td><b>READ_CLIPBOARD</b><br><code>android.permission.READ_CLIPBOARD</code></td><td>Sistem</td><td>Sistem</td><td>Veritabanında olmayan Android sistem izni.</td></tr><tr><td class="risk r-d">4</td><td><b>Ses dosyalarını okuma</b><br><code>android.permission.READ_MEDIA_AUDIO</code></td><td>Tehlikeli (sorulur)</td><td>Medya</td><td>Müzik ve ses kayıtlarına erişir.</td></tr><tr><td class="risk r-d">4</td><td><b>Tam ekran bildirim</b><br><code>android.permission.USE_FULL_SCREEN_INTENT</code></td><td>Normal</td><td>Bildirim</td><td>Kilit ekranında tam ekran pencere açabilir (sahte arama/uyarı ekranı).</td></tr><tr><td class="risk r-d">3</td><td><b>Bluetooth bağlantısı</b><br><code>android.permission.BLUETOOTH_CONNECT</code></td><td>Tehlikeli (sorulur)</td><td>Bluetooth</td><td>Eşleşmiş cihazlara bağlanır.</td></tr><tr><td class="risk r-d">3</td><td><b>Arama ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE_PHONE_CALL</code></td><td>Normal</td><td>Arama</td><td>Arama sırasında çalışan servis.</td></tr><tr><td class="risk r-d">3</td><td><b>Açılışta başlama</b><br><code>android.permission.RECEIVE_BOOT_COMPLETED</code></td><td>Normal</td><td>Sistem</td><td>Telefon açılınca kendiliğinden çalışır. Kalıcılık için zararlıların hepsi kullanır.</td></tr><tr><td class="risk r-d">3</td><td><b>Google servis ayarları</b><br><code>com.google.android.providers.gsf.permission.READ_GSERVICES</code></td><td>Normal</td><td>Kimlik</td><td>Google Services Framework kimliği gibi değerleri okur.</td></tr><tr><td class="risk r-g">2</td><td><b>Ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE</code></td><td>Normal</td><td>Sistem</td><td>Bildirimle sürekli çalışan servis başlatabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Veri eşitleme servisi</b><br><code>android.permission.FOREGROUND_SERVICE_DATA_SYNC</code></td><td>Normal</td><td>Sistem</td><td>Arka planda veri eşitleme servisi çalıştırır.</td></tr><tr><td class="risk r-g">2</td><td><b>Mesajlaşma servisi</b><br><code>android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING</code></td><td>Normal</td><td>Sistem</td><td>Mesajlaşma için ön plan servisi.</td></tr><tr><td class="risk r-g">2</td><td><b>Kısayol ekleme</b><br><code>android.permission.INSTALL_SHORTCUT</code></td><td>Normal</td><td>Sistem</td><td>Ana ekrana kısayol ekler.</td></tr><tr><td class="risk r-g">2</td><td><b>Kendi aramalarını yönetme</b><br><code>android.permission.MANAGE_OWN_CALLS</code></td><td>Normal</td><td>Arama</td><td>VoIP uygulamalarının kendi aramalarını sisteme tanıtması.</td></tr><tr><td class="risk r-g">2</td><td><b>Ses ayarları</b><br><code>android.permission.MODIFY_AUDIO_SETTINGS</code></td><td>Normal</td><td>Cihaz</td><td>Ses seviyesini ve hoparlör yönlendirmesini değiştirir (aramayı sessize alma).</td></tr><tr><td class="risk r-g">2</td><td><b>Eşitleme ayarlarını değiştirme</b><br><code>android.permission.WRITE_SYNC_SETTINGS</code></td><td>Normal</td><td>Hesap</td><td>Eşitlemeyi açıp kapatır.</td></tr><tr><td class="risk r-g">2</td><td><b>Ana ekrana kısayol ekleme</b><br><code>com.android.launcher.permission.INSTALL_SHORTCUT</code></td><td>Normal</td><td>Sistem</td><td>Ana ekrana kısayol ekler (reklam kısayolları için kötüye kullanılabilir).</td></tr><tr><td class="risk r-g">2</td><td><b>Kısayol kaldırma</b><br><code>com.android.launcher.permission.UNINSTALL_SHORTCUT</code></td><td>Normal</td><td>Sistem</td><td>Ana ekrandan kısayol kaldırır.</td></tr><tr><td class="risk r-g">1</td><td><b>Wi-Fi bilgisi</b><br><code>android.permission.ACCESS_WIFI_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlı olduğun Wi-Fi ağını görür (konum çıkarımı için kullanılabilir).</td></tr><tr><td class="risk r-g">1</td><td><b>Bluetooth</b><br><code>android.permission.BLUETOOTH</code></td><td>Normal</td><td>Bluetooth</td><td>Eşleşmiş Bluetooth cihazlarıyla iletişim kurar.</td></tr><tr><td class="risk r-g">1</td><td><b>Medya oynatma servisi</b><br><code>android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Normal</td><td>Medya</td><td>Müzik/video çalma servisi.</td></tr><tr><td class="risk r-g">1</td><td><b>İnternet erişimi</b><br><code>android.permission.INTERNET</code></td><td>Normal</td><td>Ağ</td><td>İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.</td></tr><tr><td class="risk r-g">1</td><td><b>Bildirim gösterme</b><br><code>android.permission.POST_NOTIFICATIONS</code></td><td>Tehlikeli (sorulur)</td><td>Bildirim</td><td>Bildirim gönderebilir (Android 13+ sorulur).</td></tr><tr><td class="risk r-g">1</td><td><b>Eşitleme ayarlarını okuma</b><br><code>android.permission.READ_SYNC_SETTINGS</code></td><td>Normal</td><td>Hesap</td><td>Hesap eşitleme ayarlarını görür.</td></tr><tr><td class="risk r-g">1</td><td><b>Biyometrik doğrulama</b><br><code>android.permission.USE_BIOMETRIC</code></td><td>Normal</td><td>Kimlik</td><td>Parmak izi/yüz ile doğrulama ister (veriyi görmez).</td></tr><tr><td class="risk r-g">1</td><td><b>Parmak izi (eski)</b><br><code>android.permission.USE_FINGERPRINT</code></td><td>Normal</td><td>Kimlik</td><td>Parmak izi ile doğrulama ister.</td></tr><tr><td class="risk r-g">1</td><td><b>Uykuyu engelleme</b><br><code>android.permission.WAKE_LOCK</code></td><td>Normal</td><td>Sistem</td><td>Ekran kapalıyken işlemciyi uyanık tutabilir.</td></tr><tr><td class="risk r-g">1</td><td><b>UPDATE_COUNT</b><br><code>com.anddoes.launcher.permission.UPDATE_COUNT</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>Uygulama içi satın alma</b><br><code>com.android.vending.BILLING</code></td><td>Normal</td><td>Diğer</td><td>Google Play üzerinden ödeme alır.</td></tr><tr><td class="risk r-g">1</td><td><b>Push bildirimi (FCM)</b><br><code>com.google.android.c2dm.permission.RECEIVE</code></td><td>Normal</td><td>Bildirim</td><td>Firebase Cloud Messaging ile anlık bildirim alır.</td></tr><tr><td class="risk r-g">1</td><td><b>READ_SETTINGS</b><br><code>com.htc.launcher.permission.READ_SETTINGS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>UPDATE_SHORTCUT</b><br><code>com.htc.launcher.permission.UPDATE_SHORTCUT</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>CHANGE_BADGE</b><br><code>com.huawei.android.launcher.permission.CHANGE_BADGE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>READ_SETTINGS</b><br><code>com.huawei.android.launcher.permission.READ_SETTINGS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>WRITE_SETTINGS</b><br><code>com.huawei.android.launcher.permission.WRITE_SETTINGS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>UPDATE_BADGE</b><br><code>com.majeur.launcher.permission.UPDATE_BADGE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>READ_SETTINGS</b><br><code>com.oppo.launcher.permission.READ_SETTINGS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>WRITE_SETTINGS</b><br><code>com.oppo.launcher.permission.WRITE_SETTINGS</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>READ</b><br><code>com.sec.android.provider.badge.permission.READ</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>WRITE</b><br><code>com.sec.android.provider.badge.permission.WRITE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>BROADCAST_BADGE</b><br><code>com.sonyericsson.home.permission.BROADCAST_BADGE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>PROVIDER_INSERT_BADGE</b><br><code>com.sonymobile.home.permission.PROVIDER_INSERT_BADGE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>BADGE_COUNT_READ</b><br><code>me.everything.badger.permission.BADGE_COUNT_READ</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>BADGE_COUNT_WRITE</b><br><code>me.everything.badger.permission.BADGE_COUNT_WRITE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">1</td><td><b>MAPS_RECEIVE</b><br><code>org.telegram.messenger.web.permission.MAPS_RECEIVE</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">0</td><td><b>Ağ durumunu görme</b><br><code>android.permission.ACCESS_NETWORK_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlantı olup olmadığını görür.</td></tr><tr><td class="risk r-g">0</td><td><b>Titreşim</b><br><code>android.permission.VIBRATE</code></td><td>Normal</td><td>Cihaz</td><td>Telefonu titretebilir.</td></tr><tr><td class="risk r-g">0</td><td><b>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</b><br><code>org.telegram.messenger.web.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>İmza/Bağlama</td><td>Diğer</td><td>Uygulamanın kendi iç izni (zararsız).</td></tr></table></div><h2>İZLEYİCİLER (0)</h2><div class="kart eksi">✔ Bilinen izleyici SDK bulunmadı (Exodus yöntemi).</div><h2>AĞ</h2><div class="izgara"><div class="kart"><div class="soluk">Alan adları (52)</div><span class="rozet">accounts.google.com</span><span class="rozet">api.stripe.com</span><span class="rozet">api.twitch.tv</span><span class="rozet">attheme.org</span><span class="rozet">coub.com</span><span class="rozet">dashif.org</span><span class="rozet">default.url</span><span class="rozet">developer.apple.com</span><span class="rozet">developers.google.com</span><span class="rozet">dns.google.com</span><span class="rozet">fcmregistrations.googleapis.com</span><span class="rozet">firebase.google.com</span><span class="rozet">firebaseinstallations.googleapis.com</span><span class="rozet">fragment.com</span><span class="rozet">g.co</span><span class="rozet">github.com</span><span class="rozet">instagram.com</span><span class="rozet">jmathtex.sourceforge.net</span><span class="rozet">maps.google.com</span><span class="rozet">maps.googleapis</span><span class="rozet">maps.googleapis.com</span><span class="rozet">messenger.telegram.org</span><span class="rozet">mozilla.cloudflare-dns.com</span><span class="rozet">nft.fragment.com</span><span class="rozet">ns.google.com</span><span class="rozet">play.google.com</span><span class="rozet">player.vimeo.com</span><span class="rozet">promote.telegram.org</span><span class="rozet">static-maps</span><span class="rozet">stripe.com</span><span class="rozet">suggestqueries.google.com</span><span class="rozet">t</span><span class="rozet">t.me</span><span class="rozet">telegram.org</span><span class="rozet">tgb-playground.smart-glocal.com</span><span class="rozet">tgb.smart-glocal.com</span><span class="rozet">tmessages2.firebaseio.com</span><span class="rozet">toncenter.com</span><span class="rozet">tonviewer.com</span><span class="rozet">translate.googleapis.com</span><span class="rozet">twitter.com</span><span class="rozet">usher.ttvnw.net</span><span class="rozet">web.telegram.org</span><span class="rozet">www.aparat.com</span><span class="rozet">www.google.com</span><span class="rozet">www.instagram.com</span><span class="rozet">www.recaptcha.net</span><span class="rozet">www.youtube.com</span><span class="rozet">x</span><span class="rozet">youtrack.jetbrains.com</span><span class="rozet">youtube.com</span><span class="rozet">youtube.googleapis.com</span></div><div class="kart"><div class="soluk">Şifresiz HTTP adresleri (15)</div><code>http://dashif.org/guidelines/last-segment-number</code><br><code>http://dashif.org/guidelines/thumbnail_tile</code><br><code>http://dashif.org/guidelines/trickmode</code><br><code>http://dashif.org/thumbnail_tile</code><br><code>http://g.co/dev/packagevisibility</code><br><code>http://jmathtex.sourceforge.net</code><br><code>http://maps.google.com/maps?q=</code><br><code>http://maps.google.com/maps?saddr=%f,%f&amp;daddr=%f,%f</code><br><code>http://maps.google.com/maps?saddr=&amp;daddr=%f,%f</code><br><code>http://ns.google.com/photos/1.0/camera/</code><br><code>http://ns.google.com/photos/1.0/container/</code><br><code>http://ns.google.com/photos/1.0/container/item/</code><br><code>http://t.me/</code><br><code>http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/</code><br><code>http://www.google.com</code></div></div><div class="kart"><div class="soluk">IP adresleri / e-postalar</div> <span class="rozet">an***@android.com</span><span class="rozet">lo***@stel.com</span><span class="rozet">re***@telegram.org</span><span class="rozet">sm***@telegram.org</span><span class="rozet">su***@stripe.com</span></div><h2>GÖMÜLÜ SIRLAR (2)</h2><div class="kaydir"><table><tr><th>Seviye</th><th>Tür</th><th>Değer (maskeli)</th><th>Kaynak</th></tr><tr><td><span class="etk dsk">DÜŞÜK</span></td><td>Google API anahtarı</td><td><code>AIza••••••••••••bvH8</code></td><td class="soluk">DEX dizesi</td></tr><tr><td><span class="etk dsk">DÜŞÜK</span></td><td>Google API anahtarı</td><td><code>AIza••••••••••••IR6k</code></td><td class="soluk">resources.arsc</td></tr></table></div><h2>İMZA &amp; SERTİFİKA</h2><div class="kart"><table><tr><th style="width:190px">Sahip</th><td class="mono">L=Saint-Petersburg, O=VK, OU=VK, CN=Nikolay Kudashov</td></tr><tr><th style="width:190px">Yayıncı</th><td class="mono">L=Saint-Petersburg, O=VK, OU=VK, CN=Nikolay Kudashov</td></tr><tr><th style="width:190px">Algoritma</th><td class="mono">SHA1withRSA</td></tr><tr><th style="width:190px">Anahtar</th><td class="mono">RSA 1024 bit</td></tr><tr><th style="width:190px">Geçerlilik</th><td class="mono">2013-08-29T19:13:13Z → 2038-08-23T19:13:13Z</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">9723e5838612e9c7c08ca2c6573b6026d7a51f8f</td></tr><tr><th style="width:190px">Seri no</th><td class="mono">0x521f9d49</td></tr><tr><th style="width:190px">Öz-imzalı</th><td class="mono">evet</td></tr></table></div><h2>BİLEŞENLER (95)</h2><div class="kart"><span class="rozet">activity: 21</span><span class="rozet">activity-alias: 7</span><span class="rozet">service: 34</span><span class="rozet">receiver: 27</span><span class="rozet">provider: 6</span><div class="soluk" style="margin-top:10px">Dışa açık ve izinle korunmayan:</div><div><b>activity</b>: <code>org.telegram.messenger.GoogleVoiceClientActivity</code> <code>org.telegram.ui.LaunchActivity</code> <code>org.telegram.ui.ShareActivity</code> <code>org.telegram.ui.ExternalActionActivity</code> <code>org.telegram.ui.ChatsWidgetConfigActivity</code> <code>org.telegram.ui.ContactsWidgetConfigActivity</code> <code>org.telegram.messenger.OpenChatReceiver</code> <code>org.telegram.messenger.OpenAttachedMenuBotReceiver</code></div><div><b>service</b>: <code>org.telegram.messenger.GcmPushListenerService</code> <code>org.telegram.messenger.GoogleVoiceClientService</code> <code>org.telegram.messenger.SMSJobsNotification</code> <code>org.telegram.messenger.AuthenticatorService</code> <code>org.telegram.messenger.ContactsSyncAdapterService</code> <code>org.telegram.messenger.BringAppForegroundService</code> <code>org.telegram.messenger.NotificationsService</code> <code>org.telegram.messenger.VideoEncodingService</code> <code>org.telegram.ui.Stories.recorder.StoryUploadingService</code> <code>org.telegram.messenger.ImportingService</code> <code>org.telegram.messenger.LocationSharingService</code> <code>org.telegram.messenger.MusicPlayerService</code> <code>org.telegram.messenger.MusicBrowserService</code> <code>org.telegram.messenger.WearAuthListenerService</code></div><div><b>receiver</b>: <code>org.telegram.messenger.SmsReceiver</code></div><div><b>provider</b>: <code>org.telegram.messenger.voip.CallNotificationSoundProvider</code></div></div><details><summary>Çözülmüş AndroidManifest.xml (511 satır)</summary><pre class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest android:versionCode=&quot;74219&quot; android:versionName=&quot;13.4.6&quot; android:installLocation=&quot;0&quot; android:compileSdkVersion=&quot;36&quot; android:compileSdkVersionCodename=&quot;16&quot; package=&quot;org.telegram.messenger.web&quot; platformBuildVersionCode=&quot;36&quot; platformBuildVersionName=&quot;16&quot; xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+  &lt;uses-sdk android:minSdkVersion=&quot;23&quot; android:targetSdkVersion=&quot;36&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.location.gps&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.location.network&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.location&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.LOCATION&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.google.android.c2dm.permission.RECEIVE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;org.telegram.messenger.web.permission.MAPS_RECEIVE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.google.android.providers.gsf.permission.READ_GSERVICES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_MEDIA_LOCATION&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CALL_PHONE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_DATA_SYNC&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_CAMERA&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_LOCATION&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_MICROPHONE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_PHONE_CALL&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_CALL_LOG&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.USE_FULL_SCREEN_INTENT&quot;/&gt;
+  &lt;permission android:name=&quot;org.telegram.messenger.web.permission.MAPS_RECEIVE&quot; android:protectionLevel=&quot;0x00000002&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_PHONE_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_PHONE_NUMBERS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.SEND_SMS&quot;/&gt;
+  &lt;supports-screens android:anyDensity=&quot;true&quot; android:smallScreens=&quot;true&quot; android:normalScreens=&quot;true&quot; android:largeScreens=&quot;true&quot; android:resizeable=&quot;true&quot; android:xlargeScreens=&quot;true&quot;/&gt;
+  &lt;uses-feature android:glEsVersion=&quot;0x00020000&quot; android:required=&quot;true&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.telephony&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.wifi&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.screen.PORTRAIT&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.microphone&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.camera2&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.sensor.proximity&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_CLIPBOARD&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH_CONNECT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.RECORD_AUDIO&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.MODIFY_AUDIO_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_WIFI_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_MEDIA_IMAGES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_MEDIA_VIDEO&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_MEDIA_AUDIO&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.GET_ACCOUNTS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_CONTACTS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_CONTACTS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.MANAGE_ACCOUNTS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_PROFILE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_SYNC_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_SYNC_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.AUTHENTICATE_ACCOUNTS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.VIBRATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.SYSTEM_ALERT_WINDOW&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.USE_FINGERPRINT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.USE_BIOMETRIC&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.INSTALL_SHORTCUT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.android.launcher.permission.INSTALL_SHORTCUT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.android.launcher.permission.UNINSTALL_SHORTCUT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.BLUETOOTH&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.MANAGE_OWN_CALLS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.REQUEST_INSTALL_PACKAGES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.sec.android.provider.badge.permission.READ&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.sec.android.provider.badge.permission.WRITE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.htc.launcher.permission.READ_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.htc.launcher.permission.UPDATE_SHORTCUT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.sonyericsson.home.permission.BROADCAST_BADGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.sonymobile.home.permission.PROVIDER_INSERT_BADGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.anddoes.launcher.permission.UPDATE_COUNT&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.majeur.launcher.permission.UPDATE_BADGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.huawei.android.launcher.permission.CHANGE_BADGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.huawei.android.launcher.permission.READ_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.huawei.android.launcher.permission.WRITE_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_APP_BADGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.oppo.launcher.permission.READ_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.oppo.launcher.permission.WRITE_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;me.everything.badger.permission.BADGE_COUNT_READ&quot;/&gt;
+  &lt;uses-permission android:name=&quot;me.everything.badger.permission.BADGE_COUNT_WRITE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.android.vending.BILLING&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;queries&gt;
+    &lt;package android:name=&quot;com.google.android.apps.maps&quot;/&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+      &lt;data android:scheme=&quot;ton&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;package android:name=&quot;com.google.android.gms.policy_cast_dynamite&quot;/&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;com.android.vending.billing.InAppBillingService.BIND&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+      &lt;action android:name=&quot;com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND&quot;/&gt;
+    &lt;/intent&gt;
+    &lt;provider android:name=&quot;androidx.car.app.connection.provider&quot; android:authorities=&quot;androidx.car.app.connection&quot;/&gt;
+  &lt;/queries&gt;
+  &lt;permission android:name=&quot;org.telegram.messenger.web.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot; android:protectionLevel=&quot;0x00000002&quot;/&gt;
+  &lt;uses-permission android:name=&quot;org.telegram.messenger.web.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION&quot;/&gt;
+  &lt;application android:theme=&quot;@0x7f100149&quot; android:label=&quot;@0x7f0f0000&quot; android:icon=&quot;@0x7f0d0002&quot; android:name=&quot;org.telegram.messenger.ApplicationLoaderImpl&quot; android:manageSpaceActivity=&quot;org.telegram.ui.ExternalActionActivity&quot; android:backupAgent=&quot;org.telegram.messenger.BackupAgent&quot; android:allowBackup=&quot;true&quot; android:restoreAnyVersion=&quot;true&quot; android:hardwareAccelerated=&quot;true&quot; android:largeHeap=&quot;true&quot; android:supportsRtl=&quot;false&quot; android:extractNativeLibs=&quot;true&quot; android:usesCleartextTraffic=&quot;true&quot; android:roundIcon=&quot;@0x7f0d0002&quot; android:appComponentFactory=&quot;androidx.core.app.CoreComponentFactory&quot; android:zygotePreloadName=&quot;org.telegram.utils.twidget.WidgetEnginePreload&quot; android:allowAudioPlaybackCapture=&quot;true&quot; android:requestLegacyExternalStorage=&quot;true&quot; android:preserveLegacyExternalStorage=&quot;true&quot; android:enableOnBackInvokedCallback=&quot;true&quot;&gt;
+    &lt;meta-data android:name=&quot;com.google.android.maps.v2.API_KEY&quot; android:value=&quot;AIzaSyA-t0jLPjUt2FxrA8VPK2EiYHcYcboIR6k&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.GcmPushListenerService&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.firebase.MESSAGING_EVENT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;uses-library android:name=&quot;com.google.android.maps&quot; android:required=&quot;false&quot;/&gt;
+    &lt;meta-data android:name=&quot;firebase_analytics_collection_deactivated&quot; android:value=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;google_analytics_adid_collection_enabled&quot; android:value=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;com.google.android.gms.measurement.AppMeasurementReceiver&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.android.gms.measurement.UPLOAD&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.SMSResultService&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;com.google.android.gms.measurement.AppMeasurementService&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.GoogleVoiceClientService&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;activity android:name=&quot;org.telegram.messenger.GoogleVoiceClientActivity&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.android.voicesearch.SEND_MESSAGE_TO_CONTACTS&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.SMSJobsNotification&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000201&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f100149&quot; android:name=&quot;org.telegram.ui.LaunchActivity&quot; android:exported=&quot;true&quot; android:launchMode=&quot;2&quot; android:configChanges=&quot;0x00000fb0&quot; android:windowSoftInputMode=&quot;0x00000010&quot; android:hardwareAccelerated=&quot;true&quot; android:supportsPictureInPicture=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;image/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;video/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND_MULTIPLE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;image/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;*/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND_MULTIPLE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;*/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;vnd.android.cursor.item/vnd.org.telegram.messenger.android.profile&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;http&quot; android:host=&quot;telegram.me&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot; android:host=&quot;telegram.me&quot;/&gt;
+        &lt;data android:scheme=&quot;http&quot; android:host=&quot;telegram.dog&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot; android:host=&quot;telegram.dog&quot;/&gt;
+        &lt;data android:scheme=&quot;http&quot; android:host=&quot;t.me&quot;/&gt;
+        &lt;data android:scheme=&quot;https&quot; android:host=&quot;t.me&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:priority=&quot;1&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;tonsite&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:priority=&quot;1&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:scheme=&quot;tg&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:priority=&quot;1&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;ton&quot; android:host=&quot;transfer&quot; android:pathPrefix=&quot;/&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:priority=&quot;1&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;data android:scheme=&quot;tc&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.telegram.messenger.CREATE_STICKER_PACK&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;*/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.service.chooser.chooser_target_service&quot; android:value=&quot;androidx.sharetarget.ChooserTargetServiceCompat&quot;/&gt;
+      &lt;meta-data android:name=&quot;android.app.shortcuts&quot; android:resource=&quot;@0x7f120008&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.mlkit.vision.DEPENDENCIES&quot; android:value=&quot;subject_segment&quot;/&gt;
+    &lt;/activity&gt;
+    &lt;activity-alias android:name=&quot;org.telegram.messenger.DefaultIcon&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.app.shortcuts&quot; android:resource=&quot;@0x7f120008&quot;/&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:name=&quot;org.telegram.ui.CallsActivity&quot; android:permission=&quot;android.permission.CALL_PHONE&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;vnd.android.cursor.item/vnd.org.telegram.messenger.android.call&quot;/&gt;
+        &lt;data android:mimeType=&quot;vnd.android.cursor.item/vnd.org.telegram.messenger.android.call.video&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:icon=&quot;@0x7f0d0006&quot; android:name=&quot;org.telegram.messenger.NoxIcon&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot; android:roundIcon=&quot;@0x7f0d0006&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:icon=&quot;@0x7f0d0015&quot; android:name=&quot;org.telegram.messenger.TurboIcon&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot; android:roundIcon=&quot;@0x7f0d0015&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:icon=&quot;@0x7f0d000c&quot; android:name=&quot;org.telegram.messenger.PremiumIcon&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot; android:roundIcon=&quot;@0x7f0d000c&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:icon=&quot;@0x7f0d000f&quot; android:name=&quot;org.telegram.messenger.AquaIcon&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot; android:roundIcon=&quot;@0x7f0d000f&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity-alias android:icon=&quot;@0x7f0d001b&quot; android:name=&quot;org.telegram.messenger.VintageIcon&quot; android:enabled=&quot;false&quot; android:exported=&quot;true&quot; android:targetActivity=&quot;org.telegram.ui.LaunchActivity&quot; android:roundIcon=&quot;@0x7f0d001b&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.MULTIWINDOW_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity android:name=&quot;org.telegram.ui.BubbleActivity&quot; android:configChanges=&quot;0x00000fb0&quot; android:windowSoftInputMode=&quot;0x00000010&quot; android:hardwareAccelerated=&quot;true&quot; android:allowEmbedded=&quot;true&quot; android:documentLaunchMode=&quot;2&quot; android:resizeableActivity=&quot;true&quot;/&gt;
+    &lt;activity android:name=&quot;org.telegram.ui.WidgetConformanceActivity&quot; android:permission=&quot;android.permission.DUMP&quot; android:exported=&quot;true&quot; android:taskAffinity=&quot;org.telegram.widget.conformance&quot; android:launchMode=&quot;2&quot; android:hardwareAccelerated=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f10014b&quot; android:name=&quot;org.telegram.ui.ShareActivity&quot; android:exported=&quot;true&quot; android:stateNotNeeded=&quot;true&quot; android:excludeFromRecents=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot; android:windowSoftInputMode=&quot;0x00000020&quot; android:hardwareAccelerated=&quot;true&quot;&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:priority=&quot;1&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.BROWSABLE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:scheme=&quot;tgb&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:name=&quot;org.telegram.ui.ExternalActionActivity&quot; android:exported=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot; android:windowSoftInputMode=&quot;0x00000020&quot; android:hardwareAccelerated=&quot;true&quot;&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;org.telegram.passport.AUTHORIZE&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:name=&quot;org.telegram.ui.ChatsWidgetConfigActivity&quot; android:exported=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot; android:windowSoftInputMode=&quot;0x00000020&quot; android:hardwareAccelerated=&quot;true&quot;&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.appwidget.action.APPWIDGET_CONFIGURE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:name=&quot;org.telegram.ui.ContactsWidgetConfigActivity&quot; android:exported=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot; android:windowSoftInputMode=&quot;0x00000020&quot; android:hardwareAccelerated=&quot;true&quot;&gt;
+      &lt;intent-filter android:icon=&quot;@0x7f0d0000&quot; android:roundIcon=&quot;@0x7f0d0001&quot;&gt;
+        &lt;action android:name=&quot;android.appwidget.action.APPWIDGET_CONFIGURE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;activity android:name=&quot;org.telegram.messenger.OpenChatReceiver&quot; android:exported=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot;/&gt;
+    &lt;activity android:name=&quot;org.telegram.messenger.OpenAttachedMenuBotReceiver&quot; android:exported=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f100148&quot; android:name=&quot;org.telegram.ui.PopupNotificationActivity&quot; android:taskAffinity=&quot;&quot; android:excludeFromRecents=&quot;true&quot; android:launchMode=&quot;2&quot; android:configChanges=&quot;0x00000ff0&quot; android:windowSoftInputMode=&quot;0x00000012&quot; android:resizeableActivity=&quot;false&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f10014b&quot; android:name=&quot;org.telegram.ui.VoIPPermissionActivity&quot; android:taskAffinity=&quot;org.telegram.messenger.web.voip&quot; android:excludeFromRecents=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f10014c&quot; android:name=&quot;org.telegram.ui.VoIPFeedbackActivity&quot; android:taskAffinity=&quot;org.telegram.messenger.web.voip_feedback&quot; android:excludeFromRecents=&quot;true&quot; android:configChanges=&quot;0x000006b0&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.AutoMessageHeardReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.telegram.messenger.ACTION_MESSAGE_HEARD&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.CopyCodeReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.telegram.messenger.ACTION_COPY_CODE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.NotificationsDisabledReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.app.action.NOTIFICATION_CHANNEL_BLOCK_STATE_CHANGED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.SmsReceiver&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.android.gms.auth.api.phone.SMS_RETRIEVED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.CallReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.PHONE_STATE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;org.telegram.utils.twidget.WidgetEngineService&quot; android:exported=&quot;false&quot; android:process=&quot;:widgets&quot; android:isolatedProcess=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.utils.twidget.WidgetEngineService$Forked&quot; android:exported=&quot;false&quot; android:process=&quot;:widgets&quot; android:isolatedProcess=&quot;true&quot; android:useAppZygote=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.AuthenticatorService&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.accounts.AccountAuthenticator&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.accounts.AccountAuthenticator&quot; android:resource=&quot;@0x7f120000&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.ContactsSyncAdapterService&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.content.SyncAdapter&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.content.SyncAdapter&quot; android:resource=&quot;@0x7f120009&quot;/&gt;
+      &lt;meta-data android:name=&quot;android.provider.CONTACTS_STRUCTURE&quot; android:resource=&quot;@0x7f120005&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.KeepAliveJob&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.BringAppForegroundService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000002&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.NotificationsService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.NotificationRepeat&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.VideoEncodingService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.ui.Stories.recorder.StoryUploadingService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.ImportingService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.LocationSharingService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000008&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.voip.VoIPService&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x000000e2&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.MusicPlayerService&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000002&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.MusicBrowserService&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000002&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.media.browse.MediaBrowserService&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.voip.TelegramConnectionService&quot; android:permission=&quot;android.permission.BIND_TELECOM_CONNECTION_SERVICE&quot; android:exported=&quot;true&quot; android:foregroundServiceType=&quot;0x00000001&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.telecom.ConnectionService&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.MusicPlayerReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.telegram.android.musicplayer.close&quot;/&gt;
+        &lt;action android:name=&quot;org.telegram.android.musicplayer.pause&quot;/&gt;
+        &lt;action android:name=&quot;org.telegram.android.musicplayer.next&quot;/&gt;
+        &lt;action android:name=&quot;org.telegram.android.musicplayer.play&quot;/&gt;
+        &lt;action android:name=&quot;org.telegram.android.musicplayer.previous&quot;/&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_BUTTON&quot;/&gt;
+        &lt;action android:name=&quot;android.media.AUDIO_BECOMING_NOISY&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.voip.VoIPMediaButtonReceiver&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MEDIA_BUTTON&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.AppStartReceiver&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;org.telegram.start&quot;/&gt;
+        &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.RefererReceiver&quot; android:permission=&quot;android.permission.INSTALL_PACKAGES&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.android.vending.INSTALL_REFERRER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.WearReplyReceiver&quot; android:enabled=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.WearAuthListenerService&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.android.gms.wearable.MESSAGE_RECEIVED&quot;/&gt;
+        &lt;data android:scheme=&quot;wear&quot; android:host=&quot;*&quot; android:pathPrefix=&quot;/tg-wear-auth/&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.StopLiveLocationReceiver&quot; android:enabled=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.PopupReplyReceiver&quot; android:enabled=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.NotificationCallbackReceiver&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.ShareBroadcastReceiver&quot; android:enabled=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.CustomTabsCopyReceiver&quot; android:enabled=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.NotificationDismissReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.voip.VoIPActionsReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.ShortcutResultReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;provider android:name=&quot;androidx.core.content.FileProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.telegram.messenger.web.provider&quot; android:grantUriPermissions=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;android.support.FILE_PROVIDER_PATHS&quot; android:resource=&quot;@0x7f120007&quot;/&gt;
+    &lt;/provider&gt;
+    &lt;provider android:name=&quot;org.telegram.messenger.NotificationImageProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.telegram.messenger.web.notification_image_provider&quot; android:grantUriPermissions=&quot;true&quot;/&gt;
+    &lt;provider android:name=&quot;org.telegram.messenger.voip.CallNotificationSoundProvider&quot; android:exported=&quot;true&quot; android:authorities=&quot;org.telegram.messenger.web.call_sound_provider&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.ChatsWidgetProvider&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;android.appwidget.provider&quot; android:resource=&quot;@0x7f120003&quot;/&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.appwidget.action.APPWIDGET_UPDATE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.ChatsWidgetService&quot; android:permission=&quot;android.permission.BIND_REMOTEVIEWS&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;receiver android:name=&quot;org.telegram.messenger.ContactsWidgetProvider&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;android.appwidget.provider&quot; android:resource=&quot;@0x7f120006&quot;/&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.appwidget.action.APPWIDGET_UPDATE&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.ContactsWidgetService&quot; android:permission=&quot;android.permission.BIND_REMOTEVIEWS&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;service android:name=&quot;org.telegram.messenger.FilesMigrationService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;0x00000001&quot;/&gt;
+    &lt;uses-library android:name=&quot;com.sec.android.app.multiwindow&quot; android:required=&quot;false&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.support.multiwindow&quot; android:value=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.multiwindow.DEFAULT_SIZE_W&quot; android:value=&quot;632dp&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.multiwindow.DEFAULT_SIZE_H&quot; android:value=&quot;598dp&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.multiwindow.MINIMUM_SIZE_W&quot; android:value=&quot;632dp&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.multiwindow.MINIMUM_SIZE_H&quot; android:value=&quot;598dp&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.google.android.gms.wallet.api.enabled&quot; android:value=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.google.android.gms.vision.DEPENDENCIES&quot; android:value=&quot;face,barcode&quot;/&gt;
+    &lt;meta-data android:name=&quot;android.max_aspect&quot; android:value=&quot;2.5&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME&quot; android:value=&quot;org.telegram.messenger.chromecast.ChromecastOptionsProvider&quot;/&gt;
+    &lt;service android:name=&quot;com.google.firebase.components.ComponentDiscoveryService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;androidx.credentials.playservices.CredentialProviderMetadataHolder&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;androidx.credentials.CREDENTIAL_PROVIDER_KEY&quot; android:value=&quot;androidx.credentials.playservices.CredentialProviderPlayServicesImpl&quot;/&gt;
+    &lt;/service&gt;
+    &lt;activity android:theme=&quot;@0x7f100130&quot; android:name=&quot;androidx.credentials.playservices.controllers.identityauth.HiddenActivity&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:configChanges=&quot;0x000005a0&quot; android:fitsSystemWindows=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f100130&quot; android:name=&quot;androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity&quot; android:enabled=&quot;true&quot; android:exported=&quot;false&quot; android:configChanges=&quot;0x000005a0&quot; android:fitsSystemWindows=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;com.google.android.gms.cast.framework.media.MediaIntentReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;com.google.android.gms.cast.framework.ReconnectionService&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;uses-library android:name=&quot;org.apache.http.legacy&quot; android:required=&quot;false&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;com.google.android.gms.auth.api.signin.internal.SignInHubActivity&quot; android:exported=&quot;false&quot; android:excludeFromRecents=&quot;true&quot;/&gt;
+    &lt;service android:name=&quot;com.google.android.gms.auth.api.signin.RevocationBoundService&quot; android:permission=&quot;com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION&quot; android:exported=&quot;true&quot; android:visibleToInstantApps=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.google.android.play.billingclient.version&quot; android:value=&quot;8.0.0&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;com.android.billingclient.api.ProxyBillingActivity&quot; android:exported=&quot;false&quot; android:configChanges=&quot;0x000005b0&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;com.android.billingclient.api.ProxyBillingActivityV2&quot; android:exported=&quot;false&quot; android:configChanges=&quot;0x000005b0&quot;/&gt;
+    &lt;service android:name=&quot;com.google.mlkit.common.internal.MlKitComponentDiscoveryService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.vision.segmentation.subject.internal.SubjectSegmentationRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.vision.label.defaults.thin.ThinLabelRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+      &lt;meta-data android:name=&quot;com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar&quot; android:value=&quot;com.google.firebase.components.ComponentRegistrar&quot;/&gt;
+    &lt;/service&gt;
+    &lt;receiver android:name=&quot;com.google.firebase.iid.FirebaseInstanceIdReceiver&quot; android:permission=&quot;com.google.android.c2dm.permission.SEND&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.google.android.c2dm.intent.RECEIVE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED&quot; android:value=&quot;true&quot;/&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;com.google.firebase.messaging.FirebaseMessagingService&quot; android:exported=&quot;false&quot; android:directBootAware=&quot;true&quot;&gt;
+      &lt;intent-filter android:priority=&quot;-500&quot;&gt;
+        &lt;action android:name=&quot;com.google.firebase.MESSAGING_EVENT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;provider android:name=&quot;com.google.mlkit.common.internal.MlKitInitProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.telegram.messenger.web.mlkitinitprovider&quot; android:initOrder=&quot;99&quot;/&gt;
+    &lt;provider android:name=&quot;com.google.firebase.provider.FirebaseInitProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.telegram.messenger.web.firebaseinitprovider&quot; android:initOrder=&quot;100&quot; android:directBootAware=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;com.google.android.gms.common.api.GoogleApiActivity&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;androidx.car.app.CarAppMetadataHolderService&quot; android:enabled=&quot;false&quot; android:exported=&quot;false&quot; android:process=&quot;&quot;&gt;
+      &lt;meta-data android:name=&quot;androidx.car.app.CarAppMetadataHolderService.CAR_HARDWARE_MANAGER&quot; android:value=&quot;androidx.car.app.hardware.ProjectedCarHardwareManager&quot;/&gt;
+    &lt;/service&gt;
+    &lt;activity android:theme=&quot;@0x01030010&quot; android:name=&quot;androidx.car.app.CarAppPermissionActivity&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.car.app.notification.CarAppNotificationBroadcastReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;androidx.sharetarget.ChooserTargetServiceCompat&quot; android:permission=&quot;android.permission.BIND_CHOOSER_TARGET_SERVICE&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.service.chooser.ChooserTargetService&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;provider android:name=&quot;androidx.startup.InitializationProvider&quot; android:exported=&quot;false&quot; android:authorities=&quot;org.telegram.messenger.web.androidx-startup&quot;&gt;
+      &lt;meta-data android:name=&quot;androidx.emoji2.text.EmojiCompatInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;androidx.lifecycle.ProcessLifecycleInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+      &lt;meta-data android:name=&quot;androidx.profileinstaller.ProfileInstallerInitializer&quot; android:value=&quot;androidx.startup&quot;/&gt;
+    &lt;/provider&gt;
+    &lt;meta-data android:name=&quot;com.google.android.gms.version&quot; android:value=&quot;@0x7f0a000a&quot;/&gt;
+    &lt;receiver android:name=&quot;androidx.profileinstaller.ProfileInstallReceiver&quot; android:permission=&quot;android.permission.DUMP&quot; android:enabled=&quot;true&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;false&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.INSTALL_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SKIP_FILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.SAVE_PROFILE&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;androidx.profileinstaller.action.BENCHMARK_OPERATION&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/receiver&gt;
+    &lt;service android:name=&quot;com.google.android.datatransport.runtime.backends.TransportBackendDiscovery&quot; android:exported=&quot;false&quot;&gt;
+      &lt;meta-data android:name=&quot;backend:com.google.android.datatransport.cct.CctBackendFactory&quot; android:value=&quot;cct&quot;/&gt;
+    &lt;/service&gt;
+    &lt;service android:name=&quot;com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService&quot; android:permission=&quot;android.permission.BIND_JOB_SERVICE&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f100135&quot; android:name=&quot;com.google.android.play.core.common.PlayCoreDialogWrapperActivity&quot; android:exported=&quot;false&quot; android:stateNotNeeded=&quot;true&quot;/&gt;
+  &lt;/application&gt;
+&lt;/manifest&gt;
+</pre></details><details><summary>Ham JSON</summary><pre class="xml">{
+  &quot;puan&quot;: {
+    &quot;gizlilik&quot;: {
+      &quot;puan&quot;: 66,
+      &quot;harf&quot;: &quot;CC&quot;,
+      &quot;yorum&quot;: &quot;Orta. Belirgin riskler var.&quot;
+    },
+    &quot;guvenlik&quot;: {
+      &quot;puan&quot;: 67,
+      &quot;harf&quot;: &quot;CC&quot;,
+      &quot;yorum&quot;: &quot;Orta. Belirgin riskler var.&quot;
+    }
+  },
+  &quot;sayim&quot;: {
+    &quot;KRİTİK&quot;: 0,
+    &quot;YÜKSEK&quot;: 0,
+    &quot;ORTA&quot;: 11,
+    &quot;DÜŞÜK&quot;: 24,
+    &quot;BİLGİ&quot;: 3
+  },
+  &quot;karar&quot;: &quot;DİKKAT&quot;
+}</pre></details><div class="soluk kucuk" style="margin-top:20px">Analiz tarihi: 2026-12-15T14:37:36 · süre: 1.59 sn</div><footer>AlperDroid v1.0.0 · Eren Yılmaz (@YasuoBey32) · <a href="https://github.com/YasuoBey32/AlperDroid">github.com/YasuoBey32/AlperDroid</a><br>Statik analiz sonuçları bir göstergedir; kesin hüküm değildir. Yalnızca savunma ve eğitim amaçlıdır.</footer></div><script>
+document.querySelectorAll('.etk[data-s]').forEach(function(e){e.addEventListener('click',function(){
+e.classList.toggle('kapali');var s=e.dataset.s,k=e.classList.contains('kapali');
+document.querySelectorAll('.bulgu.'+s).forEach(function(b){b.style.display=k?'none':''});});});
+var ara=document.getElementById('ara');if(ara){ara.addEventListener('input',function(){var q=ara.value.toLowerCase();
+document.querySelectorAll('.bulgu').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'});});}
+</script></body></html>

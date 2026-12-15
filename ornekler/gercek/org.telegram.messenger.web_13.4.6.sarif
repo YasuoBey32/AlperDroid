@@ -1,0 +1,2219 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AlperDroid",
+          "version": "1.0.0",
+          "semanticVersion": "1.0.0",
+          "informationUri": "https://github.com/YasuoBey32/AlperDroid",
+          "organization": "Eren Yılmaz (@YasuoBey32)",
+          "rules": [
+            {
+              "id": "AD-ag:cleartext",
+              "name": "ag",
+              "shortDescription": {
+                "text": "Şifresiz (HTTP) trafiğe izin veriliyor"
+              },
+              "fullDescription": {
+                "text": "Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin.",
+                "markdown": "**Öneri:** Geliştiriciyseniz usesCleartextTraffic=\"false\" yapın, gerekiyorsa yalnızca belirli alan adlarına domain-config ile izin verin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "ag"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:sms_gonderme",
+              "name": "api",
+              "shortDescription": {
+                "text": "Kod içinden SMS gönderimi"
+              },
+              "fullDescription": {
+                "text": "Kod içinden SMS gönderiyor."
+              },
+              "help": {
+                "text": "SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin.",
+                "markdown": "**Öneri:** SMS gönderme izninin gerekçesini sorgulayın; faturanızı kontrol edin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:ekran_kaydi",
+              "name": "api",
+              "shortDescription": {
+                "text": "Ekran kaydı / yansıtma"
+              },
+              "fullDescription": {
+                "text": "Ekran kaydı/ekran görüntüsü yakalama başlatıyor. Ekranı sanal ekrana yansıtıyor (ekran akışı / VNC benzeri uzaktan izleme)."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-bilesen:provider",
+              "name": "bilesen",
+              "shortDescription": {
+                "text": "İzinsiz dışa açık içerik sağlayıcı (1)"
+              },
+              "fullDescription": {
+                "text": "Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz android:exported=\"false\" yapın veya readPermission/writePermission ile imza seviyesinde koruyun.",
+                "markdown": "**Öneri:** Geliştiriciyseniz android:exported=\"false\" yapın veya readPermission/writePermission ile imza seviyesinde koruyun."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "bilesen"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-bilesen:service",
+              "name": "bilesen",
+              "shortDescription": {
+                "text": "İzinsiz dışa açık servis (14)"
+              },
+              "fullDescription": {
+                "text": "Cihazdaki herhangi bir uygulama bu servisleri başlatabilir/bağlanabilir ve beklenmeyen işlemler tetikleyebilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz servisleri exported=\"false\" yapın veya izinle koruyun.",
+                "markdown": "**Öneri:** Geliştiriciyseniz servisleri exported=\"false\" yapın veya izinle koruyun."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "bilesen"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.READ_CALL_LOG",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Arama geçmişini okuma izni"
+              },
+              "fullDescription": {
+                "text": "Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir."
+              },
+              "help": {
+                "text": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+                "markdown": "**Öneri:** Arama uygulaması değilse arama/telefon izinlerini kapatın."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.RECORD_AUDIO",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Mikrofonla ses kaydı izni"
+              },
+              "fullDescription": {
+                "text": "Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır."
+              },
+              "help": {
+                "text": "Mikrofonu 'Her seferinde sor' olarak ayarlayın; Android'in yeşil gösterge noktasını takip edin.",
+                "markdown": "**Öneri:** Mikrofonu 'Her seferinde sor' olarak ayarlayın; Android'in yeşil gösterge noktasını takip edin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.SEND_SMS",
+              "name": "izin",
+              "shortDescription": {
+                "text": "SMS gönderme izni"
+              },
+              "fullDescription": {
+                "text": "Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır."
+              },
+              "help": {
+                "text": "Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın.",
+                "markdown": "**Öneri:** Bu uygulama bir SMS uygulaması değilse SMS izinlerini Ayarlar > Uygulamalar > İzinler'den kaldırın."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.SYSTEM_ALERT_WINDOW",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Diğer uygulamaların üzerinde gösterme (overlay) izni"
+              },
+              "fullDescription": {
+                "text": "Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar."
+              },
+              "help": {
+                "text": "Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın.",
+                "markdown": "**Öneri:** Bu özel izni Ayarlar > Uygulamalar > Özel uygulama erişimi'nden kapatın."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-kombinasyon:SMS-g-nderme-nternet-A-l",
+              "name": "izin_kombinasyonu",
+              "shortDescription": {
+                "text": "SMS gönderme + İnternet + Açılışta başlama"
+              },
+              "fullDescription": {
+                "text": "Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili."
+              },
+              "help": {
+                "text": "SMS gönderme izninin gerekçesini sorgulayın.",
+                "markdown": "**Öneri:** SMS gönderme izninin gerekçesini sorgulayın."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin_kombinasyonu"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-kombinasyon:Uygulama-kurma-iste-i-ntern",
+              "name": "izin_kombinasyonu",
+              "shortDescription": {
+                "text": "Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı)"
+              },
+              "fullDescription": {
+                "text": "İnternetten başka APK indirip kurdurabilir. 'Dropper' zararlılar masum görünür, asıl zararlıyı sonradan indirir."
+              },
+              "help": {
+                "text": "Uygulama bir mağaza/güncelleyici değilse 'Bilinmeyen uygulamaları yükle' iznini kapatın.",
+                "markdown": "**Öneri:** Uygulama bir mağaza/güncelleyici değilse 'Bilinmeyen uygulamaları yükle' iznini kapatın."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin_kombinasyonu"
+                ],
+                "security-severity": "5.5",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-ag:http-url",
+              "name": "ag",
+              "shortDescription": {
+                "text": "Şifresiz HTTP adresleri (15)"
+              },
+              "fullDescription": {
+                "text": "Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın.",
+                "markdown": "**Öneri:** Geliştiriciyseniz tüm uç noktaları HTTPS'e taşıyın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "ag"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-dize:anti-analiz",
+              "name": "analiz_karsiti",
+              "shortDescription": {
+                "text": "Emülatör / Frida / Xposed tespiti (analiz karşıtı)"
+              },
+              "fullDescription": {
+                "text": "Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "analiz_karsiti"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:simge_gizleme",
+              "name": "api",
+              "shortDescription": {
+                "text": "Bileşen/simge açıp kapatma"
+              },
+              "fullDescription": {
+                "text": "Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:ses_kaydi",
+              "name": "api",
+              "shortDescription": {
+                "text": "Mikrofon kaydı"
+              },
+              "fullDescription": {
+                "text": "Ses kaydı yapıyor. Ham mikrofon verisi kaydediyor."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:cihaz_kimligi",
+              "name": "api",
+              "shortDescription": {
+                "text": "Kalıcı cihaz/SIM kimliklerini okuma"
+              },
+              "fullDescription": {
+                "text": "Telefon numaranı okuyor."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:pano",
+              "name": "api",
+              "shortDescription": {
+                "text": "Panoyu okuma"
+              },
+              "fullDescription": {
+                "text": "Panoyu (kopyaladığın metni) okuyor."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:uygulama_listeleme",
+              "name": "api",
+              "shortDescription": {
+                "text": "Yüklü uygulamaları listeleme"
+              },
+              "fullDescription": {
+                "text": "Yüklü uygulamaları listeliyor."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:webview_kopru",
+              "name": "api",
+              "shortDescription": {
+                "text": "WebView JavaScript köprüsü"
+              },
+              "fullDescription": {
+                "text": "WebView'e JavaScript köprüsü ekliyor; güvenilmeyen sayfa yüklenirse uygulama kodu çağrılabilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz köprüyü yalnızca kendi alan adınızdaki sayfalara açın.",
+                "markdown": "**Öneri:** Geliştiriciyseniz köprüyü yalnızca kendi alan adınızdaki sayfalara açın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-api:konum_takibi",
+              "name": "api",
+              "shortDescription": {
+                "text": "Sürekli konum/Wi-Fi taraması"
+              },
+              "fullDescription": {
+                "text": "Sürekli konum güncellemesi istiyor."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "api"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-bilesen:receiver",
+              "name": "bilesen",
+              "shortDescription": {
+                "text": "İzinsiz dışa açık yayın alıcısı (1)"
+              },
+              "fullDescription": {
+                "text": "Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=\"false\" yapın.",
+                "markdown": "**Öneri:** Geliştiriciyseniz sistem yayınları dışındaki alıcıları exported=\"false\" yapın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "bilesen"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-imza:zayif-alg",
+              "name": "imza",
+              "shortDescription": {
+                "text": "Zayıf imza algoritması: SHA1withRSA"
+              },
+              "fullDescription": {
+                "text": "Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin.",
+                "markdown": "**Öneri:** Geliştiriciyseniz APK İmza Şeması v3 ile anahtar döndürmeyi (key rotation) değerlendirin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "imza"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-imza:kisa-anahtar",
+              "name": "imza",
+              "shortDescription": {
+                "text": "Kısa RSA anahtarı (1024 bit)"
+              },
+              "fullDescription": {
+                "text": "2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin.",
+                "markdown": "**Öneri:** Geliştiriciyseniz v3 anahtar döndürme ile 2048+ bitlik anahtara geçin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "imza"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.ACCESS_FINE_LOCATION",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Hassas konum (GPS) izni"
+              },
+              "fullDescription": {
+                "text": "Bulunduğun yeri metre hassasiyetinde öğrenebilir."
+              },
+              "help": {
+                "text": "Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin.",
+                "markdown": "**Öneri:** Konumu 'Yalnızca uygulama kullanılırken' ve 'Yaklaşık' olarak verin; arka plan konumunu reddedin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.CALL_PHONE",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Doğrudan arama yapma izni"
+              },
+              "fullDescription": {
+                "text": "Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları)."
+              },
+              "help": {
+                "text": "Arama uygulaması değilse arama/telefon izinlerini kapatın.",
+                "markdown": "**Öneri:** Arama uygulaması değilse arama/telefon izinlerini kapatın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.CAMERA",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Kamera izni"
+              },
+              "fullDescription": {
+                "text": "Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır."
+              },
+              "help": {
+                "text": "Kamerayı 'Her seferinde sor' olarak ayarlayın.",
+                "markdown": "**Öneri:** Kamerayı 'Her seferinde sor' olarak ayarlayın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.READ_CONTACTS",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Rehberi okuma izni"
+              },
+              "fullDescription": {
+                "text": "Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir."
+              },
+              "help": {
+                "text": "Rehber erişimi gerçekten gerekmiyorsa reddedin.",
+                "markdown": "**Öneri:** Rehber erişimi gerçekten gerekmiyorsa reddedin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.REQUEST_INSTALL_PACKAGES",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Uygulama yükleme isteği izni"
+              },
+              "fullDescription": {
+                "text": "Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir."
+              },
+              "help": {
+                "text": "Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın.",
+                "markdown": "**Öneri:** Ayarlar > Özel uygulama erişimi > Bilinmeyen uygulamaları yükle'den izni kaldırın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Ekran kaydı servisi izni"
+              },
+              "fullDescription": {
+                "text": "Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir."
+              },
+              "help": {
+                "text": "Yalnızca seçtiğiniz fotoğraflara erişim verin.",
+                "markdown": "**Öneri:** Yalnızca seçtiğiniz fotoğraflara erişim verin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.MANAGE_ACCOUNTS",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Hesapları yönetme izni"
+              },
+              "fullDescription": {
+                "text": "Hesap ekleyip kaldırabilir (eski Android sürümleri)."
+              },
+              "help": {
+                "text": "Bu izne gerçekten ihtiyaç olup olmadığını sorgulayın.",
+                "markdown": "**Öneri:** Bu izne gerçekten ihtiyaç olup olmadığını sorgulayın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.READ_EXTERNAL_STORAGE",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Depolamayı okuma izni"
+              },
+              "fullDescription": {
+                "text": "Fotoğraflarını, belgelerini, indirdiklerini okuyabilir."
+              },
+              "help": {
+                "text": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+                "markdown": "**Öneri:** Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar')."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.WRITE_CONTACTS",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Rehberi değiştirme izni"
+              },
+              "fullDescription": {
+                "text": "Kişi ekleyebilir, silebilir, değiştirebilir."
+              },
+              "help": {
+                "text": "Rehber erişimi gerçekten gerekmiyorsa reddedin.",
+                "markdown": "**Öneri:** Rehber erişimi gerçekten gerekmiyorsa reddedin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-izin:android.permission.WRITE_EXTERNAL_STORAGE",
+              "name": "izin",
+              "shortDescription": {
+                "text": "Depolamaya yazma izni"
+              },
+              "fullDescription": {
+                "text": "Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir."
+              },
+              "help": {
+                "text": "Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar').",
+                "markdown": "**Öneri:** Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ 'Seçili fotoğraflar')."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-kombinasyon:genis-veri",
+              "name": "izin_kombinasyonu",
+              "shortDescription": {
+                "text": "Geniş kişisel veri erişimi (mikrofon, kamera, arama/rehber)"
+              },
+              "fullDescription": {
+                "text": "Uygulama birçok hassas veri kaynağına erişim istiyor. Mesajlaşma/arama uygulamalarında normaldir; arka plan konumu olmadığı için gözetim profiline tam uymuyor."
+              },
+              "help": {
+                "text": "Her izni yalnızca ilgili özelliği kullanırken verin.",
+                "markdown": "**Öneri:** Her izni yalnızca ilgili özelliği kullanırken verin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "izin_kombinasyonu"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-sir:Google-API-anahtar",
+              "name": "sir",
+              "shortDescription": {
+                "text": "Gömülü sır: Google API anahtarı (2)"
+              },
+              "fullDescription": {
+                "text": "Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir."
+              },
+              "help": {
+                "text": "Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın.",
+                "markdown": "**Öneri:** Google Cloud Console'da anahtarı paket adı + SHA-1 sertifika ve API kısıtlamasıyla sınırlayın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "sir"
+                ],
+                "security-severity": "3.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-ag:firebase",
+              "name": "ag",
+              "shortDescription": {
+                "text": "Firebase Realtime Database adresi"
+              },
+              "fullDescription": {
+                "text": "Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa ('.read': true) tüm kullanıcı verisi herkese açık olabilir."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın.",
+                "markdown": "**Öneri:** Geliştiriciyseniz Firebase konsolunda kuralların kimlik doğrulama gerektirdiğini doğrulayın."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "ag"
+                ],
+                "security-severity": "0.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-bilesen:activity",
+              "name": "bilesen",
+              "shortDescription": {
+                "text": "Dışa açık etkinlik (8)"
+              },
+              "fullDescription": {
+                "text": "Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır."
+              },
+              "help": {
+                "text": "Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.",
+                "markdown": "**Öneri:** Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "bilesen"
+                ],
+                "security-severity": "0.0",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "AD-kalicilik:boot",
+              "name": "kalicilik",
+              "shortDescription": {
+                "text": "Telefon açılınca otomatik başlıyor"
+              },
+              "fullDescription": {
+                "text": "Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır."
+              },
+              "help": {
+                "text": "Bulguyu inceleyin.",
+                "markdown": "**Öneri:** Bulguyu inceleyin."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "android",
+                  "kalicilik"
+                ],
+                "security-severity": "0.0",
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "telegram.apk"
+          },
+          "hashes": {
+            "sha-256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+          },
+          "length": 98112194
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "AD-ag:cleartext",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Şifresiz (HTTP) trafiğe izin veriliyor. Uygulama şifresiz HTTP trafiğine izin veriyor. Aynı Wi-Fi ağındaki biri (kafe, otel, okul) trafiği okuyup değiştirebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "android:usesCleartextTraffic=true"
+            ],
+            "etki": "ikisi"
+          }
+        },
+        {
+          "ruleId": "AD-api:sms_gonderme",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Kod içinden SMS gönderimi. Kod içinden SMS gönderiyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "Landroid/telephony/SmsManager;.sendTextMessage"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-api:ekran_kaydi",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Ekran kaydı / yansıtma. Ekran kaydı/ekran görüntüsü yakalama başlatıyor. Ekranı sanal ekrana yansıtıyor (ekran akışı / VNC benzeri uzaktan izleme)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "Landroid/media/projection/MediaProjection;.createVirtualDisplay",
+              "Landroid/media/projection/MediaProjectionManager;.createScreenCaptureIntent"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-bilesen:provider",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] İzinsiz dışa açık içerik sağlayıcı (1). Diğer uygulamalar bu içerik sağlayıcılardan izin istemeden veri okuyup yazabilir; SQL enjeksiyonu veya dosya yolu geçişi (path traversal) açıkları sık görülür."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "org.telegram.messenger.voip.CallNotificationSoundProvider"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-bilesen:service",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] İzinsiz dışa açık servis (14). Cihazdaki herhangi bir uygulama bu servisleri başlatabilir/bağlanabilir ve beklenmeyen işlemler tetikleyebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "org.telegram.messenger.GcmPushListenerService",
+              "org.telegram.messenger.GoogleVoiceClientService",
+              "org.telegram.messenger.SMSJobsNotification",
+              "org.telegram.messenger.AuthenticatorService",
+              "org.telegram.messenger.ContactsSyncAdapterService",
+              "org.telegram.messenger.BringAppForegroundService",
+              "org.telegram.messenger.NotificationsService",
+              "org.telegram.messenger.VideoEncodingService",
+              "org.telegram.ui.Stories.recorder.StoryUploadingService",
+              "org.telegram.messenger.ImportingService"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.READ_CALL_LOG",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Arama geçmişini okuma izni. Kimi, ne zaman, ne kadar süre aradığını görebilir. Stalkerware'in temel izinlerindendir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "android.permission.READ_CALL_LOG"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.RECORD_AUDIO",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Mikrofonla ses kaydı izni. Ortam sesini ve konuşmalarını kaydedebilir. Casus yazılımlar ortam dinleme için kullanır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "android.permission.RECORD_AUDIO"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.SEND_SMS",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] SMS gönderme izni. Senin adına, haberin olmadan SMS gönderebilir. Ücretli numaralara mesaj atıp fatura şişirmek veya rehberine zararlı link yaymak için kullanılır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "android.permission.SEND_SMS"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.SYSTEM_ALERT_WINDOW",
+          "ruleIndex": 8,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Diğer uygulamaların üzerinde gösterme (overlay) izni. Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "android.permission.SYSTEM_ALERT_WINDOW"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-kombinasyon:SMS-g-nderme-nternet-A-l",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] SMS gönderme + İnternet + Açılışta başlama. Uzaktan komutla SMS gönderen (SMS solucanı / ücretli SMS) zararlıların tipik profili."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "acilista_baslama",
+              "internet",
+              "sms_gonderme"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-kombinasyon:Uygulama-kurma-iste-i-ntern",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "[ORTA] Uygulama kurma isteği + İnternet + Açılışta başlama (dropper kalıbı). İnternetten başka APK indirip kurdurabilir. 'Dropper' zararlılar masum görünür, asıl zararlıyı sonradan indirir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "ORTA",
+            "kanit": [
+              "acilista_baslama",
+              "REQUEST_INSTALL_PACKAGES",
+              "internet"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-ag:http-url",
+          "ruleIndex": 11,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Şifresiz HTTP adresleri (15). Kodda https yerine http:// ile başlayan adresler var. Bu adreslere giden veri ağdaki herkes tarafından okunabilir/değiştirilebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "http://dashif.org/guidelines/last-segment-number",
+              "http://dashif.org/guidelines/thumbnail_tile",
+              "http://dashif.org/guidelines/trickmode",
+              "http://dashif.org/thumbnail_tile",
+              "http://g.co/dev/packagevisibility",
+              "http://jmathtex.sourceforge.net",
+              "http://maps.google.com/maps?q=",
+              "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f",
+              "http://maps.google.com/maps?saddr=&daddr=%f,%f",
+              "http://ns.google.com/photos/1.0/camera/"
+            ],
+            "etki": "ikisi"
+          }
+        },
+        {
+          "ruleId": "AD-dize:anti-analiz",
+          "ruleIndex": 12,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Emülatör / Frida / Xposed tespiti (analiz karşıtı). Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "goldfish",
+              "ranchu",
+              "genymotion",
+              "com.bluestacks",
+              "ro.kernel.qemu",
+              "qemu.hw.mainkeys",
+              "/dev/qemu_pipe",
+              "vbox86"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-api:simge_gizleme",
+          "ruleIndex": 13,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Bileşen/simge açıp kapatma. Kendi bileşenlerini açıp kapatıyor; başlatıcı simgesini gizlemek için kullanılabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/content/pm/PackageManager;.setComponentEnabledSetting"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-api:ses_kaydi",
+          "ruleIndex": 14,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Mikrofon kaydı. Ses kaydı yapıyor. Ham mikrofon verisi kaydediyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/media/AudioRecord;.<init>",
+              "Landroid/media/MediaRecorder;.setAudioSource"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-api:cihaz_kimligi",
+          "ruleIndex": 15,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Kalıcı cihaz/SIM kimliklerini okuma. Telefon numaranı okuyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/telephony/TelephonyManager;.getLine1Number"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-api:pano",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Panoyu okuma. Panoyu (kopyaladığın metni) okuyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/content/ClipboardManager;.getPrimaryClip"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-api:uygulama_listeleme",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Yüklü uygulamaları listeleme. Yüklü uygulamaları listeliyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/content/pm/PackageManager;.getInstalledPackages"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-api:webview_kopru",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] WebView JavaScript köprüsü. WebView'e JavaScript köprüsü ekliyor; güvenilmeyen sayfa yüklenirse uygulama kodu çağrılabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/webkit/WebView;.addJavascriptInterface"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-api:konum_takibi",
+          "ruleIndex": 19,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Sürekli konum/Wi-Fi taraması. Sürekli konum güncellemesi istiyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "Landroid/location/LocationManager;.requestLocationUpdates"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-bilesen:receiver",
+          "ruleIndex": 20,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] İzinsiz dışa açık yayın alıcısı (1). Diğer uygulamalar bu alıcılara sahte yayın (broadcast) gönderebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "org.telegram.messenger.SmsReceiver"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-imza:zayif-alg",
+          "ruleIndex": 21,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Zayıf imza algoritması: SHA1withRSA. Sertifika SHA-1/MD5 tabanlı imza kullanıyor. Eski uygulamalarda yaygındır (anahtar değiştirilemediği için); v2/v3 imza bloğu yine SHA-256 kullanıyorsa pratik risk düşüktür."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "SHA1withRSA"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-imza:kisa-anahtar",
+          "ruleIndex": 22,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Kısa RSA anahtarı (1024 bit). 2048 bitten kısa RSA anahtarları günümüz standartlarının altındadır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "RSA 1024"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.ACCESS_FINE_LOCATION",
+          "ruleIndex": 23,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Hassas konum (GPS) izni. Bulunduğun yeri metre hassasiyetinde öğrenebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.ACCESS_FINE_LOCATION"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.CALL_PHONE",
+          "ruleIndex": 24,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Doğrudan arama yapma izni. Sana sormadan telefon araması başlatabilir (ücretli hatlar, USSD kodları)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.CALL_PHONE"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.CAMERA",
+          "ruleIndex": 25,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Kamera izni. Fotoğraf ve video çekebilir. Ön planda değilken kullanımı Android 9+ ile kısıtlıdır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.CAMERA"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.READ_CONTACTS",
+          "ruleIndex": 26,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Rehberi okuma izni. Tüm kişilerini (isim, numara, e-posta) okuyabilir ve sunucuya yükleyebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.READ_CONTACTS"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.REQUEST_INSTALL_PACKAGES",
+          "ruleIndex": 27,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Uygulama yükleme isteği izni. Başka APK'lar indirip kurulum başlatabilir. 'Dropper' zararlılar asıl zararlıyı sonradan böyle indirir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.REQUEST_INSTALL_PACKAGES"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+          "ruleIndex": 28,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Ekran kaydı servisi izni. Ekranını kaydetmek/yansıtmak için ön plan servisi çalıştırabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.MANAGE_ACCOUNTS",
+          "ruleIndex": 29,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Hesapları yönetme izni. Hesap ekleyip kaldırabilir (eski Android sürümleri)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.MANAGE_ACCOUNTS"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.READ_EXTERNAL_STORAGE",
+          "ruleIndex": 30,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Depolamayı okuma izni. Fotoğraflarını, belgelerini, indirdiklerini okuyabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.READ_EXTERNAL_STORAGE"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.WRITE_CONTACTS",
+          "ruleIndex": 31,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Rehberi değiştirme izni. Kişi ekleyebilir, silebilir, değiştirebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.WRITE_CONTACTS"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-izin:android.permission.WRITE_EXTERNAL_STORAGE",
+          "ruleIndex": 32,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Depolamaya yazma izni. Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "android.permission.WRITE_EXTERNAL_STORAGE"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-kombinasyon:genis-veri",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Geniş kişisel veri erişimi (mikrofon, kamera, arama/rehber). Uygulama birçok hassas veri kaynağına erişim istiyor. Mesajlaşma/arama uygulamalarında normaldir; arka plan konumu olmadığı için gözetim profiline tam uymuyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "acilista_baslama",
+              "CAMERA",
+              "READ_CALL_LOG",
+              "READ_CONTACTS",
+              "RECORD_AUDIO"
+            ],
+            "etki": "gizlilik"
+          }
+        },
+        {
+          "ruleId": "AD-sir:Google-API-anahtar",
+          "ruleIndex": 34,
+          "level": "note",
+          "message": {
+            "text": "[DÜŞÜK] Gömülü sır: Google API anahtarı (2). Google API anahtarı gömülü. Firebase/Maps için normaldir ancak kısıtlanmamışsa kötüye kullanılabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "DÜŞÜK",
+            "kanit": [
+              "AIza••••••••••••bvH8  [DEX dizesi]",
+              "AIza••••••••••••IR6k  [resources.arsc]"
+            ],
+            "etki": "guvenlik"
+          }
+        },
+        {
+          "ruleId": "AD-ag:firebase",
+          "ruleIndex": 35,
+          "level": "note",
+          "message": {
+            "text": "[BİLGİ] Firebase Realtime Database adresi. Uygulama bir Firebase veritabanı kullanıyor. Güvenlik kuralları yanlış yapılandırılırsa ('.read': true) tüm kullanıcı verisi herkese açık olabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "telegram.apk"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "BİLGİ",
+            "kanit": [
+              "tmessages2.firebaseio.com"
+            ],
+            "etki": "yok"
+          }
+        },
+        {
+          "ruleId": "AD-bilesen:activity",
+          "ruleIndex": 36,
+          "level": "note",
+          "message": {
+            "text": "[BİLGİ] Dışa açık etkinlik (8). Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "BİLGİ",
+            "kanit": [
+              "org.telegram.messenger.GoogleVoiceClientActivity",
+              "org.telegram.ui.LaunchActivity",
+              "org.telegram.ui.ShareActivity",
+              "org.telegram.ui.ExternalActionActivity",
+              "org.telegram.ui.ChatsWidgetConfigActivity",
+              "org.telegram.ui.ContactsWidgetConfigActivity",
+              "org.telegram.messenger.OpenChatReceiver",
+              "org.telegram.messenger.OpenAttachedMenuBotReceiver"
+            ],
+            "etki": "yok"
+          }
+        },
+        {
+          "ruleId": "AD-kalicilik:boot",
+          "ruleIndex": 37,
+          "level": "note",
+          "message": {
+            "text": "[BİLGİ] Telefon açılınca otomatik başlıyor. Uygulama cihaz açılışını dinliyor; hatırlatıcı/alarm uygulamalarında normaldir, zararlılar ise kalıcılık için kullanır."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidManifest.xml"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "org.telegram.messenger.web",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "seviye": "BİLGİ",
+            "kanit": [
+              "org.telegram.messenger.AppStartReceiver"
+            ],
+            "etki": "yok"
+          }
+        }
+      ],
+      "properties": {
+        "paket": "org.telegram.messenger.web",
+        "karar": "DİKKAT",
+        "puan": {
+          "gizlilik": {
+            "puan": 66,
+            "harf": "CC",
+            "yorum": "Orta. Belirgin riskler var."
+          },
+          "guvenlik": {
+            "puan": 67,
+            "harf": "CC",
+            "yorum": "Orta. Belirgin riskler var."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlperDroid · Termux</title><style>
+:root{--bg:#0b0f0c;--kart:#111814;--kart2:#16201a;--cizgi:#1f2d24;--yazi:#d7e5dc;--soluk:#7f9888;
+--yesil:#39ff88;--yesil2:#1fbf62;--kirmizi:#ff4d5e;--turuncu:#ff9f43;--sari:#ffd84d;--mavi:#5ab0ff;--gri:#8a9a90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);
+font:15px/1.55 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--yesil)}.kap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+header{border:1px solid var(--cizgi);background:linear-gradient(135deg,#0f1a13,#0b0f0c);border-radius:14px;padding:22px 24px;
+position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(57,255,136,.035) 0 1px,transparent 1px 3px)}
+pre.afis{color:var(--yesil);margin:0 0 6px;font-size:11px;line-height:1.15;text-shadow:0 0 8px rgba(57,255,136,.45)}
+h1{margin:6px 0 2px;font-size:24px}h2{font-size:17px;color:var(--yesil);margin:34px 0 12px;letter-spacing:.5px}
+h2:before{content:"▍";color:var(--yesil2)}.soluk{color:var(--soluk)}.kucuk{font-size:12.5px}
+.izgara{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.karar{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.karar.guvenli{background:rgba(57,255,136,.14);color:var(--yesil);border:1px solid var(--yesil2)}
+.karar.dikkat{background:rgba(255,216,77,.12);color:var(--sari);border:1px solid #b89a2c}
+.karar.tehlikeli{background:rgba(255,77,94,.15);color:var(--kirmizi);border:1px solid #b33544;
+box-shadow:0 0 18px rgba(255,77,94,.25)}
+.puan{display:flex;align-items:center;gap:16px}.puan svg{flex:none}.puan .harf{font-size:30px;font-weight:800}
+.sayac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.etk{padding:3px 10px;border-radius:20px;font-size:12.5px;
+font-weight:700;border:1px solid transparent;cursor:pointer;user-select:none}
+.etk.krt{background:#ff4d5e;color:#fff}.etk.yks{background:rgba(255,77,94,.16);color:#ff7a87;border-color:#7a2a33}
+.etk.ort{background:rgba(255,159,67,.14);color:var(--turuncu);border-color:#6d4a22}
+.etk.dsk{background:rgba(90,176,255,.12);color:var(--mavi);border-color:#24496b}
+.etk.blg{background:rgba(138,154,144,.12);color:var(--gri);border-color:#3a463f}.etk.kapali{opacity:.3}
+.bulgu{background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--gri);border-radius:10px;
+padding:12px 16px;margin:10px 0}.bulgu.krt{border-left-color:#ff4d5e;background:#1a1113}.bulgu.yks{border-left-color:#ff7a87}
+.bulgu.ort{border-left-color:var(--turuncu)}.bulgu.dsk{border-left-color:var(--mavi)}
+.bulgu h3{margin:0 0 4px;font-size:15px}.bulgu p{margin:6px 0}.oneri{color:var(--yesil)}.oneri:before{content:"➜ "}
+.kanit{margin:6px 0 0;padding:8px 10px;background:#0a0e0b;border-radius:6px;color:var(--soluk);font-size:12.5px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cizgi);
+vertical-align:top}th{color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+td.risk{font-weight:800;text-align:center;width:48px}.r-y{color:var(--kirmizi)}.r-o{color:var(--turuncu)}.r-d{color:var(--mavi)}.r-g{color:var(--gri)}
+.kaydir{max-height:520px;overflow:auto;border:1px solid var(--cizgi);border-radius:10px}
+code,.mono{font-family:inherit;color:#b8f5cf;word-break:break-all}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--yesil)}pre.xml{max-height:560px;overflow:auto;font-size:12px;color:#a9c7b4}
+.rozet{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:6px;background:var(--kart2);
+border:1px solid var(--cizgi);font-size:12.5px}.arti{color:var(--kirmizi)}.eksi{color:var(--yesil)}
+footer{margin-top:40px;color:var(--soluk);font-size:12.5px;text-align:center}
+@media print{body{background:#fff;color:#000}.kart,.bulgu{break-inside:avoid}}
+</style></head><body><div class="kap"><header><pre class="afis">    _    _                 ____            _     _
+   / \  | |_ __   ___ _ __|  _ \ _ __ ___ (_) __| |
+  / _ \ | | &#x27;_ \ / _ \ &#x27;__| | | | &#x27;__/ _ \| |/ _` |
+ / ___ \| | |_) |  __/ |  | |_| | | | (_) | | (_| |
+/_/   \_\_| .__/ \___|_|  |____/|_|  \___/|_|\__,_|
+          |_|</pre><div class="soluk">Android APK güvenlik &amp; gizlilik raporu</div><h1>Termux</h1><div class="mono">com.termux · v0.118.3 (kod 1002)</div><div class="karar guvenli">KARAR: GÜVENLİ</div> <span class="soluk">Ciddi bir zararlı/casus göstergesi bulunmadı.</span></header><h2>KARNE</h2><div class="izgara"><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#39ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="200.8 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#39ff88" font-family="monospace">94</text></svg><div><div class="soluk">Gizlilik</div><div class="harf" style="color:#39ff88">AA</div><div class="soluk kucuk">/100</div></div></div><div class="kart puan"><svg width="92" height="92" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#1f2d24" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#39ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="170.9 213.6" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#39ff88" font-family="monospace">80</text></svg><div><div class="soluk">Güvenlik</div><div class="harf" style="color:#39ff88">BB</div><div class="soluk kucuk">/100</div></div></div><div class="kart"><div class="soluk">Bulgu dağılımı</div><div class="sayac"><span class="etk krt" data-s="krt">KRİTİK 0</span><span class="etk yks" data-s="yks">YÜKSEK 0</span><span class="etk ort" data-s="ort">ORTA 5</span><span class="etk dsk" data-s="dsk">DÜŞÜK 7</span><span class="etk blg" data-s="blg">BİLGİ 2</span></div><div class="soluk kucuk" style="margin-top:10px">Etiketlere tıklayarak filtreleyin.</div></div><div class="kart"><div class="soluk">Özet</div><div>15 izin · 0 izleyici<br>5 alan adı · 0 sır<br>12 bileşen · 2696 sınıf</div></div></div><h2>UYGULAMA</h2><div class="kart"><table><tr><th style="width:190px">Dosya</th><td class="mono">com.termux.apk</td></tr><tr><th style="width:190px">Boyut</th><td class="mono">113.880.067 bayt</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">853b09e6a70e1de4277ad79f7c92a42fb7615314</td></tr><tr><th style="width:190px">MD5</th><td class="mono">35c8e0ca2faa591076a5b01dfebf0128</td></tr><tr><th style="width:190px">Min Android</th><td class="mono">Android 7.0 (API 24)</td></tr><tr><th style="width:190px">Hedef Android</th><td class="mono">Android 9 (API 28)</td></tr><tr><th style="width:190px">Uygulama sınıfı</th><td class="mono">com.termux.app.TermuxApplication</td></tr><tr><th style="width:190px">İmza şemaları</th><td class="mono">v1, v2, v3</td></tr><tr><th style="width:190px">Yerel mimariler</th><td class="mono">arm64-v8a, armeabi-v7a, x86, x86_64</td></tr><tr><th style="width:190px">Çerçeveler</th><td class="mono">—</td></tr><tr><th style="width:190px">Yetenekler</th><td class="mono">internet, overlay</td></tr><tr><th style="width:190px">VirusTotal</th><td class="mono"><a href="https://www.virustotal.com/gui/file/e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec">hash ile ara</a></td></tr></table></div><h2>BULGULAR (14)</h2><input id="ara" placeholder="Bulgularda ara…" style="width:100%;padding:9px 12px;background:#0a0e0b;border:1px solid #1f2d24;border-radius:8px;color:#d7e5dc;font:inherit"><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Sistem izni isteniyor: Güvenli ayarları değiştirme</h3><p>Erişilebilirlik servislerini açmak dahil kritik ayarları değiştirebilir (ADB ile verilebilir). Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.</p><p class="oneri">Uygulamanın neden bu sistem iznini istediğini sorgulayın.</p><div class="kanit">android.permission.WRITE_SECURE_SETTINGS</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Tüm dosyalara erişim izni</h3><p>Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.MANAGE_EXTERNAL_STORAGE</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Sistem izni isteniyor: Sistem günlüklerini okuma</h3><p>Diğer uygulamaların günlük (log) kayıtlarını okuyabilir; içlerinde hassas veri olabilir. Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.</p><p class="oneri">Uygulamanın neden bu sistem iznini istediğini sorgulayın.</p><div class="kanit">android.permission.READ_LOGS</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Diğer uygulamaların üzerinde gösterme (overlay) izni</h3><p>Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.</p><p class="oneri">Bu özel izni Ayarlar &gt; Uygulamalar &gt; Özel uygulama erişimi&#x27;nden kapatın.</p><div class="kanit">android.permission.SYSTEM_ALERT_WINDOW</div></div><div class="bulgu ort"><h3><span class="etk ort">ORTA</span> Sistem izni isteniyor: Sistem durumu dökümü</h3><p>Sistem servislerinin iç durumunu okur. Bu izin yalnızca sistem/üretici uygulamalarına verilir; normal bir uygulamanın istemesi niyet hakkında ipucu verir.</p><p class="oneri">Uygulamanın neden bu sistem iznini istediğini sorgulayın.</p><div class="kanit">android.permission.DUMP</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Emülatör / Frida / Xposed tespiti (analiz karşıtı)</h3><p>Uygulama emülatörde veya kanca araçları altında çalışıp çalışmadığını kontrol ediyor. Güvenlik odaklı uygulamalarda koruma, zararlılarda ise sandbox analizinden kaçma amaçlıdır.</p><div class="kanit">lsposed</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kabuk komutu çalıştırma</h3><p>Kabuk (shell) komutu çalıştırıyor.</p><div class="kanit">Ljava/lang/Runtime;.exec</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Panoyu okuma</h3><p>Panoyu (kopyaladığın metni) okuyor.</p><div class="kanit">Landroid/content/ClipboardManager;.getPrimaryClip</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Uygulama yükleme isteği izni</h3><p>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</p><p class="oneri">Ayarlar &gt; Özel uygulama erişimi &gt; Bilinmeyen uygulamaları yükle&#x27;den izni kaldırın.</p><div class="kanit">android.permission.REQUEST_INSTALL_PACKAGES</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Kullanım istatistikleri izni</h3><p>Hangi uygulamayı ne zaman, ne kadar kullandığını görür; ön plandaki uygulamayı tespit edip overlay saldırısı zamanlamak için kullanılır.</p><p class="oneri">Bu özel izni Ayarlar &gt; Uygulamalar &gt; Özel uygulama erişimi&#x27;nden kapatın.</p><div class="kanit">android.permission.PACKAGE_USAGE_STATS</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Depolamaya yazma izni</h3><p>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</p><p class="oneri">Yalnızca seçtiğiniz fotoğraflara erişim verin (Android 14+ &#x27;Seçili fotoğraflar&#x27;).</p><div class="kanit">android.permission.WRITE_EXTERNAL_STORAGE</div></div><div class="bulgu dsk"><h3><span class="etk dsk">DÜŞÜK</span> Eski hedef SDK (28)</h3><p>Uygulama Android 9 davranışını hedefliyor; daha yeni Android&#x27;lerin gizlilik korumalarından (paket görünürlüğü, kapsamlı depolama vb.) kısmen muaf.</p><p class="oneri">Geliştiriciyseniz targetSdkVersion&#x27;ı güncelleyin (Google Play şu an en az 34-35 istiyor).</p><div class="kanit">targetSdkVersion=28</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Dışa açık etkinlik (3)</h3><p>Diğer uygulamalar ve web bağlantıları bu ekranları doğrudan açabilir (derin bağlantılar, paylaşım hedefleri). Genellikle normaldir; girdileri doğrulanmalıdır.</p><p class="oneri">Geliştiriciyseniz dışa açık etkinliklerin gelen Intent verisini doğruladığından emin olun.</p><div class="kanit">.app.activities.SettingsActivity
+.filepicker.TermuxFileReceiverActivity
+.HomeActivity</div></div><div class="bulgu blg"><h3><span class="etk blg">BİLGİ</span> Paylaşılan kullanıcı kimliği: com.termux</h3><p>Aynı geliştiricinin diğer uygulamalarıyla verilerini paylaşabilir (kullanımdan kaldırılmış özellik).</p><div class="kanit">com.termux</div></div><h2>İZİNLER (15)</h2><div class="kaydir"><table><tr><th>Risk</th><th>İzin</th><th>Koruma</th><th>Kategori</th><th>Açıklama</th></tr><tr><td class="risk r-y">9</td><td><b>Güvenli ayarları değiştirme</b><br><code>android.permission.WRITE_SECURE_SETTINGS</code></td><td>Sistem</td><td>Sistem</td><td>Erişilebilirlik servislerini açmak dahil kritik ayarları değiştirebilir (ADB ile verilebilir).</td></tr><tr><td class="risk r-y">8</td><td><b>Tüm dosyalara erişim</b><br><code>android.permission.MANAGE_EXTERNAL_STORAGE</code></td><td>Özel erişim (Ayarlar)</td><td>Depolama</td><td>Telefondaki neredeyse tüm dosyalara erişir. Dosya yöneticisi dışındaki uygulamalarda şüphelidir.</td></tr><tr><td class="risk r-y">8</td><td><b>Sistem günlüklerini okuma</b><br><code>android.permission.READ_LOGS</code></td><td>Sistem</td><td>Sistem</td><td>Diğer uygulamaların günlük (log) kayıtlarını okuyabilir; içlerinde hassas veri olabilir.</td></tr><tr><td class="risk r-y">8</td><td><b>Diğer uygulamaların üzerinde gösterme (overlay)</b><br><code>android.permission.SYSTEM_ALERT_WINDOW</code></td><td>Özel erişim (Ayarlar)</td><td>Sistem</td><td>Başka uygulamaların üstüne pencere çizebilir. Bankacılık trojanları banka uygulamasının üstüne sahte giriş ekranı (overlay) koyarak şifreni çalar.</td></tr><tr><td class="risk r-o">7</td><td><b>Sistem durumu dökümü</b><br><code>android.permission.DUMP</code></td><td>Sistem</td><td>Sistem</td><td>Sistem servislerinin iç durumunu okur.</td></tr><tr><td class="risk r-o">7</td><td><b>Uygulama yükleme isteği</b><br><code>android.permission.REQUEST_INSTALL_PACKAGES</code></td><td>Özel erişim (Ayarlar)</td><td>Kurulum</td><td>Başka APK&#x27;lar indirip kurulum başlatabilir. &#x27;Dropper&#x27; zararlılar asıl zararlıyı sonradan böyle indirir.</td></tr><tr><td class="risk r-o">6</td><td><b>Kullanım istatistikleri</b><br><code>android.permission.PACKAGE_USAGE_STATS</code></td><td>Özel erişim (Ayarlar)</td><td>Sistem</td><td>Hangi uygulamayı ne zaman, ne kadar kullandığını görür; ön plandaki uygulamayı tespit edip overlay saldırısı zamanlamak için kullanılır.</td></tr><tr><td class="risk r-o">6</td><td><b>Depolamaya yazma</b><br><code>android.permission.WRITE_EXTERNAL_STORAGE</code></td><td>Tehlikeli (sorulur)</td><td>Depolama</td><td>Paylaşılan depolamadaki dosyaları değiştirebilir/silebilir.</td></tr><tr><td class="risk r-d">4</td><td><b>Pil optimizasyonunu atlama</b><br><code>android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Normal</td><td>Sistem</td><td>Sistemin onu uyutmasını engelleyerek sürekli arka planda çalışabilir.</td></tr><tr><td class="risk r-g">2</td><td><b>Ön plan servisi</b><br><code>android.permission.FOREGROUND_SERVICE</code></td><td>Normal</td><td>Sistem</td><td>Bildirimle sürekli çalışan servis başlatabilir.</td></tr><tr><td class="risk r-g">1</td><td><b>İnternet erişimi</b><br><code>android.permission.INTERNET</code></td><td>Normal</td><td>Ağ</td><td>İnternete bağlanabilir. Tek başına zararsız ama topladığı veriyi dışarı göndermenin yoludur.</td></tr><tr><td class="risk r-g">1</td><td><b>Uykuyu engelleme</b><br><code>android.permission.WAKE_LOCK</code></td><td>Normal</td><td>Sistem</td><td>Ekran kapalıyken işlemciyi uyanık tutabilir.</td></tr><tr><td class="risk r-g">1</td><td><b>SET_ALARM</b><br><code>com.android.alarm.permission.SET_ALARM</code></td><td>Uygulama tanımlı</td><td>Diğer</td><td>Üçüncü taraf (uygulama/üretici) tanımlı izin.</td></tr><tr><td class="risk r-g">0</td><td><b>Ağ durumunu görme</b><br><code>android.permission.ACCESS_NETWORK_STATE</code></td><td>Normal</td><td>Ağ</td><td>Bağlantı olup olmadığını görür.</td></tr><tr><td class="risk r-g">0</td><td><b>Titreşim</b><br><code>android.permission.VIBRATE</code></td><td>Normal</td><td>Cihaz</td><td>Telefonu titretebilir.</td></tr></table></div><h2>İZLEYİCİLER (0)</h2><div class="kart eksi">✔ Bilinen izleyici SDK bulunmadı (Exodus yöntemi).</div><h2>AĞ</h2><div class="izgara"><div class="kart"><div class="soluk">Alan adları (5)</div><span class="rozet">f-droid.org</span><span class="rozet">github.com</span><span class="rozet">termux.dev</span><span class="rozet">wiki.termux.com</span><span class="rozet">www.reddit.com</span></div><div class="kart"><div class="soluk">Şifresiz HTTP adresleri (0)</div>—</div></div><div class="kart"><div class="soluk">IP adresleri / e-postalar</div> <span class="rozet">su***@termux.dev</span></div><h2>İMZA &amp; SERTİFİKA</h2><div class="kart"><table><tr><th style="width:190px">Sahip</th><td class="mono">C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid</td></tr><tr><th style="width:190px">Yayıncı</th><td class="mono">C=UK, ST=ORG, L=ORG, O=fdroid.org, OU=FDroid, CN=FDroid</td></tr><tr><th style="width:190px">Algoritma</th><td class="mono">SHA256withRSA</td></tr><tr><th style="width:190px">Anahtar</th><td class="mono">RSA 2048 bit</td></tr><tr><th style="width:190px">Geçerlilik</th><td class="mono">2015-10-26T07:35:59Z → 2043-03-13T07:35:59Z</td></tr><tr><th style="width:190px">SHA-256</th><td class="mono">228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42</td></tr><tr><th style="width:190px">SHA-1</th><td class="mono">e8754a2c614392071d27021bbcdfb8dda7e0711c</td></tr><tr><th style="width:190px">Seri no</th><td class="mono">0xcd73f88</td></tr><tr><th style="width:190px">Öz-imzalı</th><td class="mono">evet</td></tr></table></div><h2>BİLEŞENLER (12)</h2><div class="kart"><span class="rozet">activity: 5</span><span class="rozet">activity-alias: 1</span><span class="rozet">service: 2</span><span class="rozet">receiver: 2</span><span class="rozet">provider: 2</span><div class="soluk" style="margin-top:10px">Dışa açık ve izinle korunmayan:</div><div><b>activity</b>: <code>com.termux.app.activities.SettingsActivity</code> <code>com.termux.filepicker.TermuxFileReceiverActivity</code></div><div><b>activity-alias</b>: <code>com.termux.HomeActivity</code></div></div><details><summary>Çözülmüş AndroidManifest.xml (87 satır)</summary><pre class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest android:sharedUserId=&quot;com.termux&quot; android:versionCode=&quot;1002&quot; android:versionName=&quot;0.118.3&quot; android:sharedUserLabel=&quot;@0x7f1000c5&quot; android:installLocation=&quot;1&quot; android:compileSdkVersion=&quot;30&quot; android:compileSdkVersionCodename=&quot;11&quot; package=&quot;com.termux&quot; platformBuildVersionCode=&quot;30&quot; platformBuildVersionName=&quot;11&quot; xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+  &lt;uses-sdk android:minSdkVersion=&quot;24&quot; android:targetSdkVersion=&quot;28&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.hardware.touchscreen&quot; android:required=&quot;false&quot;/&gt;
+  &lt;uses-feature android:name=&quot;android.software.leanback&quot; android:required=&quot;false&quot;/&gt;
+  &lt;permission android:label=&quot;@0x7f1000bf&quot; android:icon=&quot;@0x7f0d0000&quot; android:name=&quot;com.termux.permission.RUN_COMMAND&quot; android:protectionLevel=&quot;0x00000001&quot; android:description=&quot;@0x7f1000be&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.MANAGE_EXTERNAL_STORAGE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.VIBRATE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.SYSTEM_ALERT_WINDOW&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.READ_LOGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.DUMP&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.WRITE_SECURE_SETTINGS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.REQUEST_INSTALL_PACKAGES&quot;/&gt;
+  &lt;uses-permission android:name=&quot;android.permission.PACKAGE_USAGE_STATS&quot;/&gt;
+  &lt;uses-permission android:name=&quot;com.android.alarm.permission.SET_ALARM&quot;/&gt;
+  &lt;application android:theme=&quot;@0x7f1101f5&quot; android:label=&quot;@0x7f100039&quot; android:icon=&quot;@0x7f0d0000&quot; android:name=&quot;com.termux.app.TermuxApplication&quot; android:allowBackup=&quot;false&quot; android:supportsRtl=&quot;false&quot; android:banner=&quot;@0x7f070057&quot; android:extractNativeLibs=&quot;true&quot; android:roundIcon=&quot;@0x7f0d0001&quot; android:appComponentFactory=&quot;androidx.core.app.CoreComponentFactory&quot;&gt;
+    &lt;activity android:label=&quot;@0x7f100039&quot; android:name=&quot;com.termux.app.TermuxActivity&quot; android:launchMode=&quot;2&quot; android:configChanges=&quot;0x00001ff0&quot; android:resizeableActivity=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LEANBACK_LAUNCHER&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;meta-data android:name=&quot;android.app.shortcuts&quot; android:resource=&quot;@0x7f130001&quot;/&gt;
+    &lt;/activity&gt;
+    &lt;activity-alias android:name=&quot;com.termux.HomeActivity&quot; android:targetActivity=&quot;com.termux.app.TermuxActivity&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.IOT_LAUNCHER&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity-alias&gt;
+    &lt;activity android:theme=&quot;@0x01030238&quot; android:label=&quot;@0x7f100039&quot; android:name=&quot;com.termux.app.activities.HelpActivity&quot; android:exported=&quot;false&quot; android:parentActivityName=&quot;com.termux.app.TermuxActivity&quot; android:resizeableActivity=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f1101b4&quot; android:label=&quot;@0x7f1000ef&quot; android:name=&quot;com.termux.app.activities.SettingsActivity&quot; android:exported=&quot;true&quot;/&gt;
+    &lt;activity android:theme=&quot;@0x7f1101bb&quot; android:name=&quot;com.termux.shared.activities.ReportActivity&quot; android:documentLaunchMode=&quot;1&quot;/&gt;
+    &lt;activity android:label=&quot;@0x7f100039&quot; android:name=&quot;com.termux.filepicker.TermuxFileReceiverActivity&quot; android:taskAffinity=&quot;com.termux.filereceiver&quot; android:excludeFromRecents=&quot;true&quot; android:noHistory=&quot;true&quot; android:resizeableActivity=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.SEND&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;application/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;audio/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;image/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;message/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;multipart/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;text/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;video/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.DEFAULT&quot;/&gt;
+        &lt;data android:mimeType=&quot;application/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;audio/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;image/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;text/*&quot;/&gt;
+        &lt;data android:mimeType=&quot;video/*&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+    &lt;provider android:name=&quot;com.termux.filepicker.TermuxDocumentsProvider&quot; android:permission=&quot;android.permission.MANAGE_DOCUMENTS&quot; android:exported=&quot;true&quot; android:authorities=&quot;com.termux.documents&quot; android:grantUriPermissions=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.content.action.DOCUMENTS_PROVIDER&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/provider&gt;
+    &lt;provider android:name=&quot;com.termux.app.TermuxOpenReceiver$ContentProvider&quot; android:permission=&quot;com.termux.permission.RUN_COMMAND&quot; android:exported=&quot;true&quot; android:authorities=&quot;com.termux.files&quot; android:grantUriPermissions=&quot;true&quot;/&gt;
+    &lt;receiver android:name=&quot;com.termux.app.TermuxOpenReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;receiver android:name=&quot;com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;com.termux.app.TermuxService&quot; android:exported=&quot;false&quot;/&gt;
+    &lt;service android:name=&quot;com.termux.app.RunCommandService&quot; android:permission=&quot;com.termux.permission.RUN_COMMAND&quot; android:exported=&quot;true&quot;&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.termux.RUN_COMMAND&quot;/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/service&gt;
+    &lt;meta-data android:name=&quot;android.max_aspect&quot; android:value=&quot;10.0&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.samsung.android.keepalive.density&quot; android:value=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.samsung.android.multidisplay.keep_process_alive&quot; android:value=&quot;true&quot;/&gt;
+    &lt;meta-data android:name=&quot;com.sec.android.support.multiwindow&quot; android:value=&quot;true&quot;/&gt;
+    &lt;uses-library android:name=&quot;androidx.window.extensions&quot; android:required=&quot;false&quot;/&gt;
+    &lt;uses-library android:name=&quot;androidx.window.sidecar&quot; android:required=&quot;false&quot;/&gt;
+  &lt;/application&gt;
+&lt;/manifest&gt;
+</pre></details><details><summary>Ham JSON</summary><pre class="xml">{
+  &quot;puan&quot;: {
+    &quot;gizlilik&quot;: {
+      &quot;puan&quot;: 94,
+      &quot;harf&quot;: &quot;AA&quot;,
+      &quot;yorum&quot;: &quot;Örnek davranış. Gizliliğine ve güvenliğine saygılı.&quot;
+    },
+    &quot;guvenlik&quot;: {
+      &quot;puan&quot;: 80,
+      &quot;harf&quot;: &quot;BB&quot;,
+      &quot;yorum&quot;: &quot;İyi. Birkaç noktaya dikkat.&quot;
+    }
+  },
+  &quot;sayim&quot;: {
+    &quot;KRİTİK&quot;: 0,
+    &quot;YÜKSEK&quot;: 0,
+    &quot;ORTA&quot;: 5,
+    &quot;DÜŞÜK&quot;: 7,
+    &quot;BİLGİ&quot;: 2
+  },
+  &quot;karar&quot;: &quot;GÜVENLİ&quot;
+}</pre></details><div class="soluk kucuk" style="margin-top:20px">Analiz tarihi: 2026-12-15T14:37:38 · süre: 0.72 sn</div><footer>AlperDroid v1.0.0 · Eren Yılmaz (@YasuoBey32) · <a href="https://github.com/YasuoBey32/AlperDroid">github.com/YasuoBey32/AlperDroid</a><br>Statik analiz sonuçları bir göstergedir; kesin hüküm değildir. Yalnızca savunma ve eğitim amaçlıdır.</footer></div><script>
+document.querySelectorAll('.etk[data-s]').forEach(function(e){e.addEventListener('click',function(){
+e.classList.toggle('kapali');var s=e.dataset.s,k=e.classList.contains('kapali');
+document.querySelectorAll('.bulgu.'+s).forEach(function(b){b.style.display=k?'none':''});});});
+var ara=document.getElementById('ara');if(ara){ara.addEventListener('input',function(){var q=ara.value.toLowerCase();
+document.querySelectorAll('.bulgu').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'});});}
+</script></body></html>
